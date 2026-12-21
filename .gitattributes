@@ -1,0 +1,8 @@
+# Keep line endings consistent (LF) for everyone, on Windows, Mac and Linux,
+# so edits from different computers don't show up as whole-file changes.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
