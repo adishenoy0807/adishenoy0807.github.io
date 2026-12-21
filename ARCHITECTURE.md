@@ -60,7 +60,7 @@ Script sections and their main functions:
 | Snake | `openSnake()`, `tickSnake()`, `drawSnake()` |
 | Modals | `openM()`/`closeM()`, passport `openPassport()`, boarding pass `openPass()`, shortcuts `openKeys()` |
 | Ticker, departures board, reviews | Ticker fill, split-flap `flap()`, clock |
-| Seasonal touches | `SEASON`, `season()` map snow/lights, `depSeason()` |
+| Seasonal touches | `SEASON`, `season()` map snow/lights, `depSeason()`, `depSnow()` interactive departures snow (piles on the board, cursor brushes it off; static flakes when reduced motion is on) |
 | Express backdrop | Mouse-follow drift of the snow/lights behind Express |
 | Résumé | `askResume()` |
 | Splash / boot | `splash()`, `boot()` restores preferences, deep link, starts everything |

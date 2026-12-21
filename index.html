@@ -809,8 +809,37 @@ function season(){const m=SEASON;let o='';
   else if(m==='lights'){o+='<path d="M0 6 Q300 40 600 6 T1200 6" stroke="#1b1b2f" stroke-width="3" fill="none"/>';const c=['#ffd23f','#e04848','#2fae5c','#3a7bd5','#f08a24'];for(let i=0;i<24;i++){const x=25+i*48,y=6+34*Math.sin(Math.PI*((x%600)/600))*0.9;o+=`<rect class="bulb" x="${x-5}" y="${y}" width="10" height="12" fill="${c[i%5]}" stroke="#1b1b2f" stroke-width="2" style="animation-delay:${(i%3)*.4}s"/>`}}
   return o?`<g id="pSnow" pointer-events="none" aria-hidden="true">${o}</g>`:''}
 
+/* Departures snow: pixel flakes fall behind the board, pile up on its top edge, and the cursor pushes them around and brushes the pile off */
+function depSnow(fx){const dep=$('dep'),board=$('board'),cv=document.createElement('canvas'),x=cv.getContext&&cv.getContext('2d');if(!x||!window.ResizeObserver)return false;
+  cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';fx.appendChild(cv);
+  const PX=4,MAXH=12,R=70,F=[],m={x:-999,y:-999,vx:0,vy:0};let W=0,H=0,bx=0,by=0,cols=[],run=0,vis=false,last=0,base=0;
+  const flake=top=>({x:Math.random()*W,y:top?-10:Math.random()*H,vx:0,vy:0,s:Math.random()<.33?6:4,w:Math.random()*6.28,f:.6+Math.random()*.9,z:Math.random()<.45});
+  const size=()=>{const r=dep.getBoundingClientRect(),b=board.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);
+    bx=b.left-r.left;by=b.top-r.top;const old=cols;cols=Array.from({length:Math.ceil(b.width/PX)},(_,i)=>old[i]??6);base=Math.min(110,Math.round(W/11));while(F.length<base)F.push(flake(false))};
+  const settle=c=>{for(const j of [c-1,c+1]){if(j<0||j>=cols.length)continue;const df=cols[c]-cols[j];if(df>PX){const mv=(df-PX)/2;cols[c]-=mv;cols[j]+=mv}}cols[c]=Math.min(cols[c],MAXH)};
+  const respawn=(p,i)=>{if(p.tmp||F.length>base)F.splice(i,1);else Object.assign(p,flake(true))};
+  const step=k=>{
+    if(Math.hypot(m.vx,m.vy)>1.5)for(let i=0;i<cols.length;i++){const cx=bx+i*PX+PX/2,top=by-cols[i];if(cols[i]<=0||Math.abs(cx-m.x)>22||Math.abs(m.y-top)>22)continue;
+      const take=Math.min(cols[i],PX/2);cols[i]-=take;if(F.length<230&&Math.random()<.7)F.push({x:cx,y:top-3,vx:m.vx*.5+(Math.random()-.5)*2,vy:-1.5-Math.random()*2.5+m.vy*.3,s:4,w:0,f:.6+Math.random()*.9,z:true,tmp:1})}
+    for(let i=F.length-1;i>=0;i--){const p=F[i],dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);
+      if(d<R&&d>0){const f=1-d/R;p.vx+=(dx/d*1.8+m.vx*.25)*f*k;p.vy+=(dy/d*1.8+m.vy*.25)*f*k}
+      p.w+=.03*k;p.vx+=(Math.sin(p.w)*.4-p.vx)*.04*k;p.vy+=(p.f-p.vy)*.04*k;const py=p.y;p.x+=p.vx*k;p.y+=p.vy*k;
+      if(p.z&&p.vy>0&&p.x>=bx&&p.x<bx+cols.length*PX){const c=Math.floor((p.x-bx)/PX),surf=by-cols[c];if(py<=surf&&p.y>=surf){if(cols[c]<MAXH)cols[c]+=p.s*.35;settle(c);respawn(p,i);continue}}
+      if(p.y>H+10||p.x<-20||p.x>W+20)respawn(p,i)}
+    m.vx*=.85;m.vy*=.85};
+  const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.8)';for(const p of F)x.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);
+    const b0=Math.round(by);for(let i=0;i<cols.length;i++){const h=Math.round(cols[i]/2)*2;if(h<=0)continue;const cx=Math.round(bx)+i*PX;x.fillStyle='#eef4ff';x.fillRect(cx,b0-h,PX,h);x.fillStyle='#c9d6f0';x.fillRect(cx,b0-2,PX,2)}};
+  const loop=now=>{const k=Math.min(3,(now-last)/16.67)||1;last=now;step(k);draw();run=vis&&!document.hidden?requestAnimationFrame(loop):0};
+  const start=()=>{if(!run&&vis&&!document.hidden){last=performance.now();run=requestAnimationFrame(loop)}};
+  new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis){size();start()}}).observe(dep);
+  new ResizeObserver(size).observe(dep);document.addEventListener('visibilitychange',start);
+  const clamp=v=>Math.max(-25,Math.min(25,v)),away=()=>{m.x=m.y=-999;m.vx=m.vy=0};
+  dep.addEventListener('pointermove',e=>{const r=dep.getBoundingClientRect(),nx=e.clientX-r.left,ny=e.clientY-r.top;if(m.x>-900){m.vx=clamp(nx-m.x);m.vy=clamp(ny-m.y)}m.x=nx;m.y=ny},{passive:true});
+  dep.addEventListener('pointerleave',away);dep.addEventListener('pointercancel',away);
+  return true}
+
 function depSeason(){const fx=$('depfx');let o='';
-  if(SEASON==='snow'){for(let i=0;i<70;i++){const sz=i%3?4:6,du=6+(i*7)%8;o+=`<i class="dflake" style="left:${(i*137)%100}%;--y:${(i*53)%100}%;width:${sz}px;height:${sz}px;animation-duration:${du}s;animation-delay:-${((i*1.7)%du).toFixed(1)}s"></i>`}$('dep').classList.add('snowy')}
+  if(SEASON==='snow'){if(!RM&&depSnow(fx))return;for(let i=0;i<70;i++){const sz=i%3?4:6,du=6+(i*7)%8;o+=`<i class="dflake" style="left:${(i*137)%100}%;--y:${(i*53)%100}%;width:${sz}px;height:${sz}px;animation-duration:${du}s;animation-delay:-${((i*1.7)%du).toFixed(1)}s"></i>`}$('dep').classList.add('snowy')}
   else if(SEASON==='lights'){const c=['#ffd23f','#e04848','#2fae5c','#3a7bd5','#f08a24'];o=`<div class="dlights">${Array.from({length:26},(_,i)=>`<i style="background:${c[i%5]};animation-delay:${(i%3)*.4}s"></i>`).join('')}</div>`}
   fx.innerHTML=o}
 depSeason();
