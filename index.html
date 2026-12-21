@@ -899,7 +899,7 @@ function splash(){const sp=$('splash'),sc=$('spScenic'),ex=$('spExpress');let se
 function boot(saved){
   let pref={};try{pref=JSON.parse(localStorage.getItem('zm')||'{}')}catch(e){}
   Object.assign(S,saved||{});
-  if(!saved||saved.night===undefined){const hr=new Date().getHours();S.night=pref.night??(hr>=19||hr<6)}
+  if(!saved||saved.night===undefined)S.night=pref.night??true; /* night mode by default; a visitor's own day/night choice is remembered */
   S.touring=false;const deep=BYSLUG[location.hash.slice(1)];if(deep)S.at=deep;
   if(pref.sound)S.sound=false;
   draw();setNight(S.night);setSoundUI();hud();
