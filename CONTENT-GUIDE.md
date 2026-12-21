@@ -33,9 +33,11 @@ Tips that apply everywhere:
 Optional extras you can add to the same block:
 - `available:'Open to summer 2027 internships',` changes the green "live" pill in Express.
 - `contactText:'Drop me a line…',` changes the Express contact text. Without it, the Contact station's text is used.
-- `season:'snow',` forces the seasonal effect: `'snow'`, `'lights'` or `''` for none. Without it, the effect follows the month.
+- `season:'rain',` forces one seasonal effect all year (see section 2b). Without it, the effect follows the month.
 
 ## 2. Ticker, fun facts, activity, reviews
+
+(Seasons are in section 2b below.)
 
 ```js
 ticker:['Now learning: Next.js and Three.js','Next stop: a summer internship'],
@@ -48,6 +50,30 @@ reviews:[['Zych shipped our club site in a weekend.','Priya S.','Club lead · Co
 - `facts` are what the **?** question block on the map shows, one picked at random.
 - `activity` rows feed the Departures board and the Express "Activity" cards, as `[destination, details, status]`.
 - `reviews` are `[quote, name, role · where you worked together]`. When the list is empty (`reviews:[]`), the reviews sections are hidden. Only add real testimonials.
+
+## 2b. Seasons
+
+The background effect changes with the month. It shows on the map, on the departures board (where it reacts to the cursor) and faintly behind Express mode.
+
+```js
+seasons:['snow','petals','petals','fireflies','fireflies','rain','rain','rain','rain','leaves','leaves','snow'],
+lightsMonths:[10,11],
+```
+
+- `seasons` has 12 entries, January → December. Each one is one of:
+
+| Effect | What it looks like | On the departures board |
+|---|---|---|
+| `'snow'` | Pixel snowflakes | Piles up on the board; the cursor pushes flakes and brushes the pile off |
+| `'petals'` | Pink blossom petals tumbling | A thin layer of petals collects; the cursor blows them around |
+| `'fireflies'` | Glowing dots drifting around | They wander and blink, and scatter away from the cursor |
+| `'rain'` | Rain streaks | A puddle forms with splashes; the cursor works like an umbrella |
+| `'leaves'` | Autumn leaves tumbling | A colourful pile builds up; the cursor kicks leaves off |
+| `''` | Nothing | Nothing |
+
+- `lightsMonths` lists months (1 = January … 12 = December) that also get festive string lights across the top of the map and the departures board.
+- **Preview any season** without editing anything: add `?season=rain` (or `petals`, `fireflies`, `leaves`, `snow`, `lights`) to the address, e.g. `https://adishenoy0807.github.io/?season=leaves`.
+- People with "reduce motion" turned on get a still version (no falling rain).
 
 ## 3. Stations
 

@@ -60,7 +60,7 @@ Script sections and their main functions:
 | Snake | `openSnake()`, `tickSnake()`, `drawSnake()` |
 | Modals | `openM()`/`closeM()`, passport `openPassport()`, boarding pass `openPass()`, shortcuts `openKeys()` |
 | Ticker, departures board, reviews | Ticker fill, split-flap `flap()`, clock |
-| Seasonal touches | `SEASON`, `season()` map snow/lights, `depSeason()`, `depSnow()` interactive departures snow (piles on the board, cursor brushes it off; static flakes when reduced motion is on) |
+| Seasonal touches | `SEASON` (from `D.seasons` by month, `D.season`, or `?season=` in the URL), `LIGHTS` (from `D.lightsMonths`), `SEASON_COLS`. `season()` draws the map effect (snow, petals, fireflies, rain, leaves, lights). `DFX` + `depFx()` run the interactive departures canvas for every season (piles, puddles, cursor reactions); `depSeason()` picks it or a still fallback for reduced motion. Express backdrop variants are in `renderX()`. |
 | Express backdrop | Mouse-follow drift of the snow/lights behind Express |
 | Résumé | `askResume()` |
 | Splash / boot | `splash()` route chooser: once per visit (sessionStorage `zmRoute`), skipped for deep links; S/Esc = Scenic, E = Express. `boot()` restores preferences, deep link, starts everything |
