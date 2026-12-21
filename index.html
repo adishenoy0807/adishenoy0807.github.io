@@ -141,6 +141,12 @@ button{font:inherit;cursor:pointer}
 .ffly{animation:ffly ease-in-out infinite alternate,ffglow ease-in-out infinite alternate}
 @keyframes ffly{to{transform:translate(var(--dx),var(--dy))}}
 @keyframes ffglow{from{opacity:.2}to{opacity:1}}
+html.s-snow{--grass:#f4f8ff}html.night.s-snow{--grass:#cdd8ee}
+html.s-petals{--grass:#5ccf4a}html.night.s-petals{--grass:#2f8a3a}
+html.s-fireflies{--grass:#3fb43a}html.night.s-fireflies{--grass:#26802e}
+html.s-rain{--grass:#2f9a52;--ground:#a65e2e}html.night.s-rain{--grass:#1f6e3c;--ground:#4a2c1a}
+html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
+.flick{animation:flick 1.6s ease-in-out infinite alternate}@keyframes flick{to{opacity:.75}}
 .bulb{animation:tw 1.2s steps(2) infinite}
 @keyframes tw{50%{opacity:.25}}
 .express-btn{background:#ff6f3c;color:#fff}
@@ -474,7 +480,7 @@ const S={focus:'',night:false,express:false,sound:false,visited:[],got:[],coins:
 let T=300,moving=false,pending=null,ac=null,trainDir=1;
 
 /* ======= Pixel sprites ======= */
-const P={k:'#1b1b2f',w:'#ffffff',g:'#9aa4b8',d:'#4a5068',y:'#f8c838',Y:'#fff1a8',o:'#f08a24',r:'#e04848',b:'#3a7bd5',l:'#8fd0ff',n:'#7a4a22',N:'#b0743e',G:'#3aa048',L:'#86d670',p:'#8a5cd8',m:'#e9e6c9',c:'var(--cloud)',C:'var(--cloud2)'};
+const P={k:'#1b1b2f',w:'#ffffff',g:'#9aa4b8',d:'#4a5068',y:'#f8c838',Y:'#fff1a8',o:'#f08a24',r:'#e04848',b:'#3a7bd5',l:'#8fd0ff',n:'#7a4a22',N:'#b0743e',G:'#3aa048',L:'#86d670',p:'#8a5cd8',m:'#e9e6c9',c:'var(--cloud)',C:'var(--cloud2)',S:'#f4f8ff',B:'#c9d6f0',P:'#ff8fbf',Q:'#ffd6e6',R:'#b0302a',U:'#6b3e1a',W:'#5f9cf0',V:'#b6d4ff'};
 const SP={
  coin:['..kkkk..','.kyyyyk.','kyyYyyyk','kyyYyyyk','kyyYyyyk','kyyyyyyk','.kyyyyk.','..kkkk..'],
  q:['kkkkkkkk','kooooook','kowwwwok','koooowok','kooowwok','kooooook','kooowook','kooooook','kkkkkkkk'],
@@ -491,10 +497,20 @@ const SP={
  sun:['...yyyy...','..yyyyyy..','.yyYYyyyy.','yyYYyyyyyy','yyyyyyyyyy','yyyyyyyyyy','yyyyyyyyyy','.yyyyyyyy.','..yyyyyy..','...yyyy...'],
  moon:['...mmmm...','..mmmm....','.mmmm.....','mmmm......','mmmm......','mmmm......','mmmmm.....','.mmmmm....','..mmmmmm..','...mmmm...'],
  cloud:['.....cccc.......','...cccccccc.cc..','.cccccccccccccc.','cccccccccccccccc','cccccccccccccccc','.CCCCCCCCCCCCCC.'],
- tree:['..GGGG..','.GGLGGG.','GGGGGLGG','GLGGGGGG','GGGGGGGG','.GGGGGG.','...nn...','...nn...','...nn...','...nn...','...nn...','...nn...']
+ tree:['..GGGG..','.GGLGGG.','GGGGGLGG','GLGGGGGG','GGGGGGGG','.GGGGGG.','...nn...','...nn...','...nn...','...nn...','...nn...','...nn...'],
+ /* seasonal ground props */
+ snowman:['...kkk...','..kkkkk..','...SSS...','..SkSkS..','..SSSoo..','...SSS...','..rrrrr..','.SSSkSSS.','SSSSSSSSB','SSSSkSSSB','SSSSSSSSB','.SSSSSSB.'],
+ snowpile:['..SSSS..','.SSSSSSB','SSSSSSSB'],
+ tulips:['.P.....r.','PPP...rrr','PPP.Q.rrr','.G.QQQ.G.','.G..G..G.','GG..G.GG.','.G..GG.G.'],
+ sunflower:['..yyy..','.yUUUy.','yUUUUUy','.yUUUy.','..yyy..','...G...','.GGG...','...G...','...GGG.','...G...','...G...'],
+ mushroom:['..rrr..','.rwrrr.','rrrrwrr','rwrrrrr','..mmm..','..mmm..','..mmm..'],
+ puddle:['..WWWWWW..','.WVWWWWVW.','WWWWWWWWWW'],
+ leafpile:['...oR...','..oRyo..','.yRoyoRo','oyoRoyoR'],
+ pumpkin:['...nG...','.oooooo.','ooRooRoo','oooooooo','ooRooRoo','.oooooo.'],
+ diya:['...y...','..yYy..','...o...','NNNNNNN','.NnnnN.','..NNN..']
 };
 function hit(n,cx,cy,s,p){const R=SP[n],w=Math.max(...R.map(r=>r.length))*s+p*2,h=R.length*s+p*2;return `<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" fill="transparent"/>`}
-function spr(n,cx,cy,s){const R=SP[n],w=Math.max(...R.map(r=>r.length))*s,h=R.length*s,x0=cx-w/2,y0=cy-h/2;let o='';R.forEach((r,j)=>{let i=0;while(i<r.length){const c=r[i];if(c==='.'){i++;continue}let k=i;while(k<r.length&&r[k]===c)k++;o+=`<rect x="${x0+i*s}" y="${y0+j*s}" width="${(k-i)*s}" height="${s}" fill="${P[c]}"/>`;i=k}});return o}
+function spr(n,cx,cy,s,pal){const R=SP[n],w=Math.max(...R.map(r=>r.length))*s,h=R.length*s,x0=cx-w/2,y0=cy-h/2;let o='';R.forEach((r,j)=>{let i=0;while(i<r.length){const c=r[i];if(c==='.'){i++;continue}let k=i;while(k<r.length&&r[k]===c)k++;o+=`<rect x="${x0+i*s}" y="${y0+j*s}" width="${(k-i)*s}" height="${s}" fill="${(pal&&pal[c])||P[c]}"/>`;i=k}});return o}
 
 /* ======= Map drawing ======= */
 const pt=v=>typeof v==='string'?[D.st[v].x,D.st[v].y]:v;
@@ -512,7 +528,7 @@ function draw(){
   s+='</g>';s+=season();
   s+=`<rect x="0" y="656" width="1200" height="44" fill="var(--ground)"/><rect x="0" y="652" width="1200" height="10" fill="var(--grass)"/>`;
   for(let x=14;x<1200;x+=46)s+=`<rect x="${x}" y="${672+(x%3)*7}" width="8" height="6" fill="var(--dirt)"/>`;
-  s+=spr('tree',40,622,5)+spr('tree',1155,622,5)+spr('tree',1105,632,4);
+  const tp=TREE_PAL[SEASON];s+=spr('tree',40,622,5,tp)+spr('tree',1155,622,5,tp)+spr('tree',1105,632,4,tp)+groundDecor();
   [[150,170,4],[390,545,4],[870,560,5]].forEach(([x,y,n],i)=>{s+=`<rect class="brick" data-b="${i}" x="${x}" y="${y}" width="${n*32}" height="32" fill="url(#brick)" stroke="#3a180a" stroke-width="3"/>`});
   const coins=[[166,128],[198,128],[230,128],[262,128],[414,503],[446,503],[478,503],[894,518],[934,518],[974,518],[1014,518]];
   coins.forEach(([x,y],i)=>{const g=S.got.includes(i);s+=`<g class="coin${g?' got':''}" data-c="${i}" role="button" tabindex="${g?-1:0}" aria-label="Collect coin">${hit('coin',x,y,3,8)}${spr('coin',x,y,3)}</g>`});
@@ -857,6 +873,17 @@ if(D.reviews.length)$('revs').innerHTML=`<h2 style="margin-top:28px">Passenger r
 const MONTH=new Date().getMonth(),SEASON_Q=(()=>{try{return new URLSearchParams(location.search).get('season')}catch(e){return null}})();
 const SEASON=SEASON_Q??D.season??(D.seasons||[])[MONTH]??'';
 const LIGHTS=SEASON==='lights'||(SEASON_Q==null&&D.season==null&&(D.lightsMonths||[]).includes(MONTH+1));
+if(SEASON)document.documentElement.classList.add('s-'+SEASON); /* seasonal grass/ground colours live in CSS (html.s-snow etc.) */
+/* Seasonal trees (palette swaps of the tree sprite) and ground props: [sprite, x, y, scale] */
+const TREE_PAL={snow:{G:'#2f7d44',L:'#f4f8ff'},petals:{G:'#ff9cc6',L:'#ffd6e6'},fireflies:{G:'#2f9a3a',L:'#7fd65a'},rain:{G:'#2c8a46',L:'#5fbf6f'},leaves:{G:'#e07a2a',L:'#f2b33d'}};
+const DECOR={snow:[['snowpile',330,645,5],['snowpile',470,646,4],['snowman',905,628,4],['snowpile',990,645,5]],
+  petals:[['tulips',420,638,4],['tulips',880,638,4],['tulips',985,638,4]],
+  fireflies:[['tulips',430,638,4],['sunflower',880,630,4],['sunflower',920,626,4],['sunflower',990,630,4]],
+  rain:[['puddle',420,658,5],['mushroom',870,638,4],['mushroom',898,642,3],['puddle',985,658,5]],
+  leaves:[['leafpile',410,642,5],['pumpkin',900,640,4],['leafpile',985,642,5]]};
+function groundDecor(){let o=(DECOR[SEASON]||[]).map(([n,x,y,s])=>spr(n,x,y,s)).join('');
+  if(LIGHTS)o+=[340,480,800,1040].map(x=>`<g class="flick">${spr('diya',x,640,4)}</g>`).join('');
+  return o?`<g aria-hidden="true" pointer-events="none">${o}</g>`:''}
 const SEASON_COLS={snow:['#ffffff'],petals:['#ffb7d5','#ff8fbf','#ffd6e6'],leaves:['#e8742a','#d94a2b','#c8932f','#b5651d'],rain:['#9fc6ff'],fireflies:['#fff27a']};
 function season(){const m=SEASON,c=SEASON_COLS[m],ry=i=>RM?(i*137)%600:0;let o='';
   if(m==='snow'){for(let i=0;i<30;i++){const x=(i*263)%1200,sz=i%3?3:5,du=10+(i*7)%9;o+=`<rect class="flake" x="${x}" y="${ry(i)}" width="${sz}" height="${sz}" fill="#fff" opacity=".5" style="animation-duration:${du}s;animation-delay:-${(i*1.3)%du}s"/>`}}
