@@ -62,14 +62,17 @@ lightsMonths:[10,11],
 
 - `seasons` has 12 entries, January → December. Each one is one of:
 
-| Effect | What it looks like | On the departures board |
-|---|---|---|
-| `'snow'` | Pixel snowflakes | Piles up on the board; the cursor pushes flakes and brushes the pile off |
-| `'petals'` | Pink blossom petals tumbling | A thin layer of petals collects; the cursor blows them around |
-| `'fireflies'` | Glowing dots drifting around | They wander and blink, and scatter away from the cursor |
-| `'rain'` | Rain streaks | A puddle forms with splashes; the cursor works like an umbrella |
-| `'leaves'` | Autumn leaves tumbling | A colourful pile builds up; the cursor kicks leaves off |
-| `''` | Nothing | Nothing |
+| Effect | In the sky | On the ground | On the departures board |
+|---|---|---|---|
+| `'snow'` | Pixel snowflakes | Snow-covered grass, snowy trees, a snowman and snow mounds | Piles up on the board; the cursor pushes flakes and brushes the pile off |
+| `'petals'` | Pink blossom petals tumbling | Fresh grass, pink blossom trees, tulips | A thin layer of petals collects; the cursor blows them around |
+| `'fireflies'` | Glowing dots drifting around | Lush green trees, sunflowers, tulips | They wander and blink, and scatter away from the cursor |
+| `'rain'` | Rain streaks | Wet dark grass, puddles, mushrooms | A puddle forms with splashes; the cursor works like an umbrella |
+| `'leaves'` | Autumn leaves tumbling | Golden grass, orange trees, leaf piles, a pumpkin | A colourful pile builds up; the cursor kicks leaves off |
+| `''` | Nothing | The normal green grass and trees | Nothing |
+
+In festive-lights months, small flickering diya lamps also sit on the ground.
+The ground props and their positions are in `DECOR` (seasonal section of the script) if you want to move or swap them.
 
 - `lightsMonths` lists months (1 = January … 12 = December) that also get festive string lights across the top of the map and the departures board.
 - **Preview any season** without editing anything: add `?season=rain` (or `petals`, `fireflies`, `leaves`, `snow`, `lights`) to the address, e.g. `https://adishenoy0807.github.io/?season=leaves`.

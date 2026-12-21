@@ -60,7 +60,7 @@ Script sections and their main functions:
 | Snake | `openSnake()`, `tickSnake()`, `drawSnake()` |
 | Modals | `openM()`/`closeM()`, passport `openPassport()`, boarding pass `openPass()`, shortcuts `openKeys()` |
 | Ticker, departures board, reviews | Ticker fill, split-flap `flap()`, clock |
-| Seasonal touches | `SEASON` (from `D.seasons` by month, `D.season`, or `?season=` in the URL), `LIGHTS` (from `D.lightsMonths`), `SEASON_COLS`. `season()` draws the map effect (snow, petals, fireflies, rain, leaves, lights). `DFX` + `depFx()` run the interactive departures canvas for every season (piles, puddles, cursor reactions); `depSeason()` picks it or a still fallback for reduced motion. Express backdrop variants are in `renderX()`. |
+| Seasonal touches | `SEASON` (from `D.seasons` by month, `D.season`, or `?season=` in the URL), `LIGHTS` (from `D.lightsMonths`), `SEASON_COLS`. `season()` draws the map effect (snow, petals, fireflies, rain, leaves, lights). The `s-<season>` class on `<html>` recolours the grass/ground in CSS; `TREE_PAL` recolours the trees (via `spr()`'s palette argument) and `DECOR` + `groundDecor()` place the seasonal ground props (snowman, tulips, sunflowers, puddles, mushrooms, leaf piles, pumpkin, diyas). `DFX` + `depFx()` run the interactive departures canvas for every season (piles, puddles, cursor reactions); `depSeason()` picks it or a still fallback for reduced motion. Express backdrop variants are in `renderX()`. |
 | Express backdrop | Mouse-follow drift of the snow/lights behind Express |
 | Résumé | `askResume()` |
 | Splash / boot | `splash()` route chooser: once per visit (sessionStorage `zmRoute`), skipped for deep links; S/Esc = Scenic, E = Express. `boot()` restores preferences, deep link, starts everything |
