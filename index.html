@@ -46,22 +46,25 @@ button{font:inherit;cursor:pointer}
 .sphint{margin:0;font:700 17px var(--rd);color:var(--ink)}
 .splash{overflow:auto;place-content:safe center;gap:20px}
 .sproutes{display:grid;grid-template-columns:repeat(2,minmax(0,290px));gap:22px;align-items:stretch}
-.sproute{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;overflow:hidden}
-.sptag{display:inline-flex;align-items:center;gap:8px}
-.scenic{background:var(--card);color:var(--cardink);border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f;padding:0 0 18px;font:16px/1.45 var(--rd);transition:transform .15s,box-shadow .15s}
+/* Both cards share one layout: 72px artwork, then the label, title and description at the same heights */
+.sproute{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;overflow:hidden;padding:0 0 18px}
+.sproute>:not(.spmini):not(.spxart){margin:0 18px}
+.sptag{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin-top:4px!important;box-sizing:border-box}
+.sproute b{display:flex;align-items:center;gap:8px;min-height:28px}
+.scenic{background:var(--card);color:var(--cardink);border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f;font:16px/1.45 var(--rd);transition:transform .15s,box-shadow .15s}
 .scenic:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #1b1b2f}
 .scenic:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #1b1b2f}
-.scenic>:not(.spmini){margin:0 18px}
 .scenic b{font:400 16px/1.3 var(--px)}
-.scenic .sptag{background:#ffcf4a;color:#1b1b2f;border:3px solid #1b1b2f;box-shadow:3px 3px 0 #1b1b2f;font:800 15px/1.2 var(--rd);padding:6px 10px;margin-top:4px}
-.spmini{display:block;width:100%;height:auto;border-bottom:4px solid #1b1b2f}
+.scenic .sptag{background:#ffcf4a;color:#1b1b2f;border:3px solid #1b1b2f;box-shadow:3px 3px 0 #1b1b2f;font:800 15px/1.2 var(--rd);padding:6px 10px}
+.spmini{display:block;flex:none;width:100%;height:72px;border-bottom:4px solid #1b1b2f}
+.spxart{display:grid;place-items:center;flex:none;width:100%;height:75px;padding:0 22px;border-bottom:1px solid var(--xline);background:color-mix(in srgb,var(--xbg) 60%,var(--xcard));box-sizing:border-box}
 .sptrain{animation:sptrain 8s linear infinite}
 @keyframes sptrain{from{transform:translateX(0)}to{transform:translateX(196px)}}
-.xp{background:var(--xcard);color:var(--xink);border:1px solid var(--xline);border-radius:14px;box-shadow:0 18px 40px -20px rgba(0,0,0,.55);padding:20px 20px 18px;font:15px/1.55 Inter,system-ui,sans-serif;transition:transform .25s,box-shadow .25s}
+.xp{background:var(--xcard);color:var(--xink);border:1px solid var(--xline);border-radius:14px;box-shadow:0 18px 40px -20px rgba(0,0,0,.55);font:15px/1.55 Inter,system-ui,sans-serif;transition:transform .25s,box-shadow .25s}
 .xp:hover{transform:translateY(-4px);box-shadow:0 26px 46px -20px rgba(0,0,0,.6)}
 .xp b{font:700 21px/1.2 Inter,system-ui,sans-serif}
 .xp .sptag{background:var(--xink);color:var(--xcard);border-radius:99px;font:600 14px/1.2 Inter,system-ui,sans-serif;padding:7px 13px}
-.spxroute{display:block;width:100%;height:auto;overflow:visible;margin-bottom:2px}
+.spxroute{display:block;width:100%;height:auto;overflow:visible}
 .spxroute path{stroke-width:5;fill:none;stroke-linecap:round}
 .spxroute circle{fill:var(--xcard);stroke:var(--xink);stroke-width:2.5}
 .xp:hover .xar{transform:translateX(3px)}
@@ -412,8 +415,8 @@ button{font:inherit;cursor:pointer}
 <div id="mdl" class="arc" hidden role="dialog" aria-modal="true" aria-labelledby="mdlT"><div class="arcbox mbox"><button class="x" id="mdlX" aria-label="Close">×</button><h2 id="mdlT"></h2><div id="mdlB"></div></div></div>
 <div id="splash" class="splash" hidden role="dialog" aria-modal="true" aria-labelledby="spT"><div class="banner"><h1 id="spT">Zych Metro</h1><p>Now boarding…</p></div><div class="sptrack" id="sptrack"></div><p class="sphint">Choose your route</p>
 <div class="sproutes">
-<button class="sproute scenic" id="spScenic"><svg class="spmini" viewBox="0 0 240 58" aria-hidden="true" shape-rendering="crispEdges"><rect width="240" height="58" fill="var(--sky)"/><g fill="var(--cloud)"><rect x="22" y="9" width="24" height="5"/><rect x="27" y="5" width="13" height="4"/><rect x="168" y="12" width="28" height="5"/><rect x="175" y="8" width="14" height="4"/></g><g fill="#f8c838" stroke="#1b1b2f" stroke-width="1"><rect x="98" y="12" width="5" height="5"/><rect x="108" y="12" width="5" height="5"/><rect x="118" y="12" width="5" height="5"/></g><rect y="46" width="240" height="12" fill="var(--ground)"/><rect y="44" width="240" height="4" fill="var(--grass)"/><path d="M6 34H234" stroke="#1b1b2f" stroke-width="9"/><path d="M6 34H82" stroke="#f0642e" stroke-width="5"/><path d="M82 34H158" stroke="#7d5cf0" stroke-width="5"/><path d="M158 34H234" stroke="#2fae5c" stroke-width="5"/><g fill="#fff" stroke="#1b1b2f" stroke-width="3"><circle cx="12" cy="34" r="5"/><circle cx="82" cy="34" r="5"/><circle cx="158" cy="34" r="5"/><circle cx="228" cy="34" r="5"/></g><g class="sptrain"><g id="spTrain" transform="translate(22,30) scale(.3)"></g></g></svg><span class="sptag">Explore at your own pace</span><b>Scenic route</b><span>Ride the interactive pixel map: projects, journey, skills and hidden games.</span></button>
-<button class="sproute xp" id="spExpress"><svg class="spxroute" viewBox="0 0 240 16" aria-hidden="true"><path d="M7 8H82" stroke="#f0642e"/><path d="M82 8H158" stroke="#7d5cf0"/><path d="M158 8H233" stroke="#2fae5c"/><circle cx="7" cy="8" r="5"/><circle cx="82" cy="8" r="5"/><circle cx="158" cy="8" r="5"/><circle cx="233" cy="8" r="5"/></svg><span class="sptag"><span class="xlive"></span>Best if you're short on time</span><b>Express <span class="xar">→</span></b><span>A clean one-page résumé with everything at a glance.</span></button>
+<button class="sproute scenic" id="spScenic"><svg class="spmini" viewBox="0 0 240 58" preserveAspectRatio="xMidYMax slice" aria-hidden="true" shape-rendering="crispEdges"><rect width="240" height="58" fill="var(--sky)"/><g fill="var(--cloud)"><rect x="22" y="9" width="24" height="5"/><rect x="27" y="5" width="13" height="4"/><rect x="168" y="12" width="28" height="5"/><rect x="175" y="8" width="14" height="4"/></g><g fill="#f8c838" stroke="#1b1b2f" stroke-width="1"><rect x="98" y="12" width="5" height="5"/><rect x="108" y="12" width="5" height="5"/><rect x="118" y="12" width="5" height="5"/></g><rect y="46" width="240" height="12" fill="var(--ground)"/><rect y="44" width="240" height="4" fill="var(--grass)"/><path d="M6 34H234" stroke="#1b1b2f" stroke-width="9"/><path d="M6 34H82" stroke="#f0642e" stroke-width="5"/><path d="M82 34H158" stroke="#7d5cf0" stroke-width="5"/><path d="M158 34H234" stroke="#2fae5c" stroke-width="5"/><g fill="#fff" stroke="#1b1b2f" stroke-width="3"><circle cx="12" cy="34" r="5"/><circle cx="82" cy="34" r="5"/><circle cx="158" cy="34" r="5"/><circle cx="228" cy="34" r="5"/></g><g class="sptrain"><g id="spTrain" transform="translate(22,30) scale(.3)"></g></g></svg><span class="sptag">Explore at your own pace</span><b>Scenic route</b><span>Ride the interactive pixel map: projects, journey, skills and hidden games.</span></button>
+<button class="sproute xp" id="spExpress"><span class="spxart"><svg class="spxroute" viewBox="0 0 240 16" aria-hidden="true"><path d="M7 8H82" stroke="#f0642e"/><path d="M82 8H158" stroke="#7d5cf0"/><path d="M158 8H233" stroke="#2fae5c"/><circle cx="7" cy="8" r="5"/><circle cx="82" cy="8" r="5"/><circle cx="158" cy="8" r="5"/><circle cx="233" cy="8" r="5"/></svg></span><span class="sptag"><span class="xlive"></span>Best if you're short on time</span><b>Express <span class="xar">→</span></b><span>A clean one-page résumé with everything at a glance.</span></button>
 </div>
 <p class="spnote">You can switch any time with the Express button.</p></div>
 <div id="chip" hidden style="position:fixed;right:16px;bottom:16px;z-index:8;display:flex;gap:6px">
