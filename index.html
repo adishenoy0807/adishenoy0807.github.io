@@ -44,6 +44,16 @@ button{font:inherit;cursor:pointer}
 .sptrack svg{position:absolute;bottom:0;width:120px;animation:ride 2.2s linear infinite}
 @keyframes ride{from{left:-130px}to{left:100%}}
 .sphint{margin:0;font:700 17px var(--rd);color:var(--ink)}
+.splash{overflow:auto;place-content:safe center;gap:20px}
+.sproutes{display:grid;grid-template-columns:repeat(2,minmax(0,270px));gap:18px}
+.sproute{display:flex;flex-direction:column;gap:8px;text-align:left;background:#fff;color:#1b1b2f;border:4px solid #1b1b2f;box-shadow:5px 5px 0 #1b1b2f;padding:16px 18px;font:16px/1.45 var(--rd);transition:transform .15s,box-shadow .15s}
+.sproute b{font:400 15px/1.3 var(--px)}
+.sproute small{font:800 14px var(--rd);color:#5a5f73}
+.sproute:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #1b1b2f}
+.sproute:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #1b1b2f}
+.sproute.exp{background:#ff6f3c;color:#fff}.sproute.exp small{color:#fff}
+.spnote{margin:0;font:600 15px var(--rd);color:var(--ink);opacity:.85}
+@media(max-width:560px){.sproutes{grid-template-columns:1fr;width:100%}.sptrack{height:44px}}
 #arcC{display:block;width:100%;height:auto;image-rendering:pixelated;border:3px solid #1b1b2f;touch-action:manipulation;cursor:pointer}
 .arcade{cursor:pointer}
 .ico{cursor:pointer;transform-box:fill-box;transform-origin:center bottom;transition:transform .15s;outline:none}.ico:hover,.ico:focus-visible{transform:translateY(-4px) rotate(-4deg)}
@@ -375,7 +385,9 @@ button{font:inherit;cursor:pointer}
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b1b2f;color:#fff;font:700 16px var(--rd);padding:10px 16px;border:3px solid #ffcf4a;max-width:90vw;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9"></div>
 <div id="arc" class="arc" hidden role="dialog" aria-modal="true" aria-label="Metro Dash arcade game"><div class="arcbox"><button class="x" id="arcX" aria-label="Close">×</button><h2>Metro Dash</h2><canvas id="arcC" width="480" height="200"></canvas><p class="note" id="arcN">Jump over the cones, grab the coins. Space, ↑ or tap to jump.</p><div class="cact"><button class="pxbtn express-btn" id="arcGo">Start</button></div></div></div>
 <div id="mdl" class="arc" hidden role="dialog" aria-modal="true" aria-labelledby="mdlT"><div class="arcbox mbox"><button class="x" id="mdlX" aria-label="Close">×</button><h2 id="mdlT"></h2><div id="mdlB"></div></div></div>
-<div id="splash" class="splash" hidden><div class="banner"><h1>Zych Metro</h1><p>Now boarding…</p></div><div class="sptrack" id="sptrack"></div><p class="sphint">Tap or press any key to start</p></div>
+<div id="splash" class="splash" hidden role="dialog" aria-modal="true" aria-labelledby="spT"><div class="banner"><h1 id="spT">Zych Metro</h1><p>Now boarding…</p></div><div class="sptrack" id="sptrack"></div><p class="sphint">Choose your route</p>
+<div class="sproutes"><button class="sproute" id="spScenic"><b>Scenic route</b><span>Ride the interactive pixel map: projects, journey, skills and hidden games.</span><small>Explore at your own pace</small></button><button class="sproute exp" id="spExpress"><b>Express ▸</b><span>A clean one-page résumé with everything at a glance.</span><small>Best if you're short on time</small></button></div>
+<p class="spnote">You can switch any time with the Express button.</p></div>
 <div id="chip" hidden style="position:fixed;right:16px;bottom:16px;z-index:8;display:flex;gap:6px">
   <button class="pxbtn express-btn" id="chipGo">In a hurry? Take the Express ▸</button>
   <button class="pxbtn" id="chipX" aria-label="Dismiss">×</button>
@@ -857,10 +869,16 @@ function askResume(){const none=!D.resume||D.resume==='#';
   $('resNo').onclick=closeM;$('resGo').onclick=()=>setTimeout(closeM,150);beep(660,.08)}
 
 /* ======= Splash ======= */
-function splash(){const sp=$('splash');let seen=false;try{seen=!!localStorage.getItem('zmSeen');localStorage.setItem('zmSeen','1')}catch(e){}
-  if(seen)return;$('sptrack').innerHTML=`<svg viewBox="-58 -34 116 50" aria-hidden="true">${train()}</svg>`;sp.hidden=false;
-  let gone=false;const out=()=>{if(gone)return;gone=true;sp.classList.add('out');setTimeout(()=>sp.hidden=true,450);removeEventListener('keydown',out);sp.removeEventListener('pointerdown',out)};
-  addEventListener('keydown',out);sp.addEventListener('pointerdown',out);setTimeout(out,RM?1500:2800)}
+/* Route chooser: shown once per visit (browser session) unless the link already points somewhere (#express, #python…) */
+function splash(){const sp=$('splash'),sc=$('spScenic'),ex=$('spExpress');let seen=false;try{seen=!!sessionStorage.getItem('zmRoute');sessionStorage.setItem('zmRoute','1')}catch(e){}
+  if(seen)return;$('sptrack').innerHTML=`<svg viewBox="-58 -34 116 50" aria-hidden="true">${train()}</svg>`;sp.classList.remove('out');sp.hidden=false;sc.focus();
+  let gone=false;const out=express=>{if(gone)return;gone=true;removeEventListener('keydown',key,true);sp.classList.add('out');setTimeout(()=>sp.hidden=true,450);beep(express?1047:784,.1);
+    if(express)setExpress(true);else if(!$('card').hidden)$('card').focus({preventScroll:true})};
+  const key=e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;
+    if(k==='Tab'){e.preventDefault();(document.activeElement===sc?ex:sc).focus();return}
+    if(k==='Enter'||k===' ')return;e.stopImmediatePropagation();
+    if(k==='Escape'||k==='s')out(false);else if(k==='e')out(true)};
+  addEventListener('keydown',key,true);sc.onclick=()=>out(false);ex.onclick=()=>out(true)}
 
 function boot(saved){
   let pref={};try{pref=JSON.parse(localStorage.getItem('zm')||'{}')}catch(e){}
