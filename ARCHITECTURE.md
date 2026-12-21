@@ -18,6 +18,8 @@ The site started life as one big `index.html`. It is being split into small, cle
 ```
 index.html      the whole site: styles, markup and script
 .nojekyll       tells GitHub Pages to serve files as they are
+.gitattributes  keeps line endings the same (LF) on every computer
+.editorconfig   shared editor settings: UTF-8, 2-space indent, final newline
 README.md       what it is, how to run and deploy
 CONTENT-GUIDE.md  how to edit content
 ARCHITECTURE.md   this file
