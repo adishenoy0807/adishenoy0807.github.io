@@ -11,7 +11,7 @@ It is plain HTML, CSS and JavaScript. There is no build step, no framework and n
 
 ## Editing
 
-- To change your details, stations, lines, ticker, facts, activity or reviews, see **[CONTENT-GUIDE.md](CONTENT-GUIDE.md)**.
+- To change your details, stations, lines, ticker, facts, activity, reviews or seasons, edit the small files in the `data/` folder. **[CONTENT-GUIDE.md](CONTENT-GUIDE.md)** explains each one.
 - To learn which file does what, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 
 > The project is being split from one file into smaller, clearly named files over a few days.
@@ -19,7 +19,7 @@ It is plain HTML, CSS and JavaScript. There is no build step, no framework and n
 
 ## Run locally
 
-Browsers block JavaScript modules on pages opened straight from disk (`file://`), so preview the site through a tiny local web server. From this folder, run one of these:
+The site's script is a JavaScript module (`js/app.js`, which loads the `data/` files). Browsers block modules on pages opened straight from disk (`file://`), so double-clicking `index.html` shows a blank map. Preview the site through a tiny local web server instead. From this folder, run one of these:
 
 ```powershell
 python -m http.server 8000
