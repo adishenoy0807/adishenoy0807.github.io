@@ -20,7 +20,7 @@ const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S={focus:'',night:false,express:false,sound:false,visited:[],got:[],coins:0,score:0,at:'central',q:0,f:{}};
-let T=300,moving=false,pending=null,ac=null,trainDir=1;
+let T=300,moving=false,pending=null,ac=null,trainDir=1,trainAng=0;
 
 /* ======= Pixel sprites ======= */
 const P={k:'#1b1b2f',w:'#ffffff',g:'#9aa4b8',d:'#4a5068',y:'#f8c838',Y:'#fff1a8',o:'#f08a24',r:'#e04848',b:'#3a7bd5',l:'#8fd0ff',n:'#7a4a22',N:'#b0743e',G:'#3aa048',L:'#86d670',p:'#8a5cd8',m:'#e9e6c9',c:'var(--cloud)',C:'var(--cloud2)',S:'#f4f8ff',B:'#c9d6f0',P:'#ff8fbf',Q:'#ffd6e6',R:'#b0302a',U:'#6b3e1a',W:'#5f9cf0',V:'#b6d4ff'};
@@ -97,9 +97,14 @@ function train(){
   const bullet='<path d="M-60 -20H18L30 -18L40 -14L50 -8L58 -1L63 5V11H-60Z" fill="#f4f6fb" stroke="#1b1b2f" stroke-width="4" stroke-linejoin="round"/><rect x="-34" y="-27" width="14" height="4" fill="#4a5068"/><rect x="-30" y="-31" width="3" height="5" fill="#4a5068"/><rect x="-52" y="-14" width="72" height="8" fill="var(--win)" stroke="#1b1b2f" stroke-width="2"/><path d="M-34 -14V-6M-16 -14V-6M2 -14V-6" stroke="#f4f6fb" stroke-width="2"/><path d="M28 -14L40 -10L48 -4H28Z" fill="var(--win)" stroke="#1b1b2f" stroke-width="2"/><rect x="-60" y="-1" width="118" height="3" fill="#ffd23f"/><rect x="-60" y="2" width="121" height="5" fill="#2b6fd6"/><rect x="-56" y="11" width="112" height="4" fill="#1b1b2f"/><rect x="56" y="5" width="4" height="3" fill="#ffd23f"/>';
   const std=`<rect x="-50" y="-24" width="100" height="30" fill="#e8ecf2" stroke="#1b1b2f" stroke-width="4"/><rect x="-46" y="-30" width="80" height="6" fill="#9aa4b8" stroke="#1b1b2f" stroke-width="3"/><rect x="-48" y="-2" width="96" height="6" fill="#e04848"/>${[-40,-20,0,20].map(x=>`<rect x="${x}" y="-18" width="14" height="11" fill="var(--win)" stroke="#1b1b2f" stroke-width="2"/>`).join('')}<rect x="38" y="-18" width="8" height="11" fill="#1b1b2f"/><rect x="-38" y="6" width="14" height="8" fill="#1b1b2f"/><rect x="22" y="6" width="14" height="8" fill="#1b1b2f"/><rect x="50" y="-10" width="6" height="6" fill="#ffd23f"/>`;
   return `<g id="tb"><g id="th">${S.egg?bullet:std}</g></g>`}
-function place(x,y){const g=$('train');if(!g)return;g.setAttribute('transform',`translate(${x},${y-4})`);$('tb').setAttribute('transform',`scale(${trainDir},1)`)}
+/* trainAng tilts the train to the track's slope. It turns around the point on the rail, so the wheels stay on the track. */
+function place(x,y){const g=$('train');if(!g)return;g.setAttribute('transform',`translate(${x},${y}) rotate(${+trainAng.toFixed(2)}) translate(0,-4)`);$('tb').setAttribute('transform',`scale(${trainDir},1)`)}
 
 /* ======= Riding ======= */
+/* Angle (degrees) that points the train's nose along a track piece, allowing for it facing left */
+/* Which way (1 right, -1 left) the train faces on a piece; on a vertical piece it already faces where it heads next, so bends turn smoothly */
+const facing=(path,seg)=>{for(let j=seg;j<path.length-1;j++)if(path[j+1][0]!==path[j][0])return path[j+1][0]>path[j][0]?1:-1;for(let j=seg-1;j>=0;j--)if(path[j+1][0]!==path[j][0])return path[j+1][0]>path[j][0]?1:-1;return trainDir};
+const slope=(x1,y1,x2,y2)=>{let a=Math.atan2(y2-y1,x2-x1)*180/Math.PI-(trainDir<0?180:0);return ((a%360)+540)%360-180};
 function route(a,b){const prev={[a]:null},q=[a];while(q.length){const c=q.shift();if(c===b)break;(ADJ[c]||[]).forEach(n=>{if(!(n in prev)){prev[n]=c;q.push(n)}})}const p=[];for(let c=b;c;c=prev[c])p.unshift(c);return p}
 function go(id){
   if(moving){pending=id;return}
@@ -108,9 +113,11 @@ function go(id){
   closeCard(true);
   if(RM||path.length<2){S.at=id;place(...pt(id));arrive(id);return}
   moving=true;beep(523,.06);
-  let seg=0,d=0,last=performance.now();
+  let seg=0,d=0,last=performance.now(),lastDir=trainDir;
   const step=now=>{const dt=now-last;last=now;let adv=dt*.5;
-    while(adv>0&&seg<path.length-1){const [x1,y1]=path[seg],[x2,y2]=path[seg+1],len=Math.hypot(x2-x1,y2-y1);if(x2!==x1)trainDir=x2>x1?1:-1;const rem=len-d;if(adv>=rem){adv-=rem;seg++;d=0}else{d+=adv;adv=0}}
+    while(adv>0&&seg<path.length-1){const [x1,y1]=path[seg],[x2,y2]=path[seg+1],len=Math.hypot(x2-x1,y2-y1);trainDir=facing(path,seg);const rem=len-d;if(adv>=rem){adv-=rem;seg++;d=0}else{d+=adv;adv=0}}
+    {const k=Math.min(seg,path.length-2),[x1,y1]=path[k],[x2,y2]=path[k+1],tgt=slope(x1,y1,x2,y2);
+     if(trainDir!==lastDir){trainAng=tgt;lastDir=trainDir}else if(seg>=path.length-1)trainAng=tgt;else trainAng+=(((tgt-trainAng)%360+540)%360-180)*Math.min(1,dt/80)}
     if(seg>=path.length-1){place(...path[path.length-1]);moving=false;S.at=id;arrive(id);if(pending&&pending!==id){const n=pending;pending=null;go(n)}else pending=null;return}
     const [x1,y1]=path[seg],[x2,y2]=path[seg+1],len=Math.hypot(x2-x1,y2-y1),f=d/len;place(x1+(x2-x1)*f,y1+(y2-y1)*f);requestAnimationFrame(step)};
   requestAnimationFrame(step);
