@@ -2,13 +2,23 @@
 
 How to change what the site says without touching how it works.
 
-> **Where the content lives right now:** a single block near the top of the `<script>` in
-> `index.html`, starting at the comment `/* ======= Your content: edit this block ======= */`.
-> It is one object called `D`, followed by the track layout `L`.
-> On 23 Dec this content moves into small files in a `data/` folder. This guide will then
-> point to those files, but the fields and examples stay the same.
+> **Where the content lives:** small files in the `data/` folder, one per kind of content.
+> You never need to open the code in `js/` to change what the site says.
+>
+> | File | What's in it | Section |
+> |---|---|---|
+> | `data/profile.js` | Name, role, intro, email, résumé link, link buttons, number tiles | 1 |
+> | `data/ticker.js` | "Now boarding" ticker messages | 2 |
+> | `data/facts.js` | Fun facts for the **?** block | 2 |
+> | `data/activity.js` | Departures board rows | 2 |
+> | `data/reviews.js` | Passenger reviews | 2 |
+> | `data/seasons.js` | Seasonal effect per month, festive-lights months | 2b |
+> | `data/stations.js` | Every station: position, icon, board text, tags, links | 3 |
+> | `data/tour.js` | The stops "Take the tour" visits, in order | 3 |
+> | `data/lines.js` | Line names and colours, and the tracks | 4 |
 
-After any edit, preview locally (see README) and check the map, a station board and Express mode.
+After any edit, preview locally (see README: the site must be opened through a local server, not by
+double-clicking `index.html`) and check the map, a station board and Express mode.
 
 Tips that apply everywhere:
 - Text goes in single quotes: `'like this'`. For an apostrophe inside, write `\'`, as in `'I\'m Zych'`.
@@ -20,6 +30,8 @@ Tips that apply everywhere:
 
 ## 1. Your details
 
+In `data/profile.js`:
+
 | Field | What it is | Example |
 |---|---|---|
 | `name` | Your name (HUD, Express, boarding pass) | `name:'Zych',` |
@@ -30,34 +42,51 @@ Tips that apply everywhere:
 | `links` | Buttons in Express: `['Label','URL']` pairs | `links:[['GitHub','https://github.com/you'],['LinkedIn','https://…']],` |
 | `stats` | Number tiles in Express: `['value','label']` | `stats:[['3','Projects built'],['150+','Problems solved']],` |
 
-Optional extras you can add to the same block:
+Optional extras, already in the file as comments. Delete the `//` at the start of a line to turn one on:
 - `available:'Open to summer 2027 internships',` changes the green "live" pill in Express.
 - `contactText:'Drop me a line…',` changes the Express contact text. Without it, the Contact station's text is used.
 - `season:'rain',` forces one seasonal effect all year (see section 2b). Without it, the effect follows the month.
 
 ## 2. Ticker, fun facts, activity, reviews
 
-(Seasons are in section 2b below.)
+(Seasons are in section 2b below.) Each of these is its own file holding one list:
 
 ```js
-ticker:['Now learning: Next.js and Three.js','Next stop: a summer internship'],
-facts:['I learned CSS by remaking old game menus.','Favourite debugging fuel: cutting chai.'],
-activity:[['GitHub','512 contributions this year','On time'],['Streak','23 days in a row','Running']],
-reviews:[['Zych shipped our club site in a weekend.','Priya S.','Club lead · Coding club']],
+// data/ticker.js
+export default [
+  'Now learning: Next.js and Three.js',
+  'Next stop: a summer internship'
+];
+// data/facts.js
+export default [
+  'I learned CSS by remaking old game menus.',
+  'Favourite debugging fuel: cutting chai.'
+];
+// data/activity.js
+export default [
+  ['GitHub', '512 contributions this year', 'On time'],
+  ['Streak', '23 days in a row', 'Running']
+];
+// data/reviews.js
+export default [
+  ['Zych shipped our club site in a weekend.', 'Priya S.', 'Club lead · Coding club']
+];
 ```
 
 - `ticker` is the scrolling "Now boarding" strip. Add or remove strings freely.
 - `facts` are what the **?** question block on the map shows, one picked at random.
 - `activity` rows feed the Departures board and the Express "Activity" cards, as `[destination, details, status]`.
-- `reviews` are `[quote, name, role · where you worked together]`. When the list is empty (`reviews:[]`), the reviews sections are hidden. Only add real testimonials.
+- `reviews` are `[quote, name, role · where you worked together]`. When the list is empty (`export default [];`), the reviews sections are hidden. Only add real testimonials.
 
 ## 2b. Seasons
 
 The background effect changes with the month. It shows on the map, on the departures board (where it reacts to the cursor) and faintly behind Express mode.
 
+In `data/seasons.js`:
+
 ```js
-seasons:['snow','petals','petals','fireflies','fireflies','rain','rain','rain','rain','leaves','leaves','snow'],
-lightsMonths:[10,11],
+export const seasons = ['snow', 'petals', 'petals', 'fireflies', 'fireflies', 'rain', 'rain', 'rain', 'rain', 'leaves', 'leaves', 'snow'];
+export const lightsMonths = [10, 11];
 ```
 
 - `seasons` has 12 entries, January → December. Each one is one of:
@@ -72,7 +101,7 @@ lightsMonths:[10,11],
 | `''` | Nothing | The normal green grass and trees | Nothing |
 
 In festive-lights months, small flickering diya lamps also sit on the ground.
-The ground props and their positions are in `DECOR` (seasonal section of the script) if you want to move or swap them.
+The ground props and their positions are in `DECOR` (seasonal section of `js/app.js`) if you want to move or swap them.
 
 - `lightsMonths` lists months (1 = January … 12 = December) that also get festive string lights across the top of the map and the departures board.
 - **Preview any season** without editing anything: add `?season=rain` (or `petals`, `fireflies`, `leaves`, `snow`, `lights`) to the address, e.g. `https://adishenoy0807.github.io/?season=leaves`.
@@ -80,12 +109,16 @@ The ground props and their positions are in `DECOR` (seasonal section of the scr
 
 ## 3. Stations
 
-Each station is one entry inside `st:{ … }`. The key before the colon (like `p1` or `py`) is its **id**.
+Each station is one entry in `data/stations.js`. The key before the colon (like `p1` or `py`) is its **id**.
+The order of the entries is the order of the passport stamps.
 
 ```js
-p2:{name:'Project two',x:420,y:380,line:'p',icon:'floppy',ix:420,iy:318,lx:420,ly:424,
-    title:'Weather pixel clock',date:'2026',text:'A tiny pixel-art clock that changes with the weather.',
-    tags:['JavaScript','API'],demo:'https://…',code:'https://github.com/…'},
+  p2: {
+    name: 'Project two', x: 420, y: 380, line: 'p', icon: 'floppy', ix: 420, iy: 318, lx: 420, ly: 424,
+    title: 'Weather pixel clock', date: '2026',
+    text: 'A tiny pixel-art clock that changes with the weather.',
+    tags: ['JavaScript', 'API'], demo: 'https://…', code: 'https://github.com/…'
+  },
 ```
 
 | Field | Meaning |
@@ -105,32 +138,39 @@ p2:{name:'Project two',x:420,y:380,line:'p',icon:'floppy',ix:420,iy:318,lx:420,l
 Some icons have an easter egg attached. For example, `snake` opens Snake, `arcade` opens Metro Dash and `brief` opens the résumé.
 
 ### Add a station
-1. Add the entry to `st` (as above), with an id that isn't used yet.
-2. Put its id on a track in `L` (section 4), in the order the train should pass through it.
-3. Optional: add the id to the tour list (`const TOUR=[…]` further down the script) at the point in the tour where it should appear.
+1. Add the entry to `data/stations.js` (as above), with an id that isn't used yet.
+2. Put its id on a track in `data/lines.js` (section 4), in the order the train should pass through it.
+3. Optional: add the id to `data/tour.js` at the point in the tour where it should appear.
 4. Preview. If the label overlaps something, nudge `lx`/`ly`. If the icon overlaps, nudge `ix`/`iy`.
 
 ### Remove a station
-1. Delete its entry from `st`.
-2. Delete its id from every track in `L`.
-3. Delete its id from `TOUR`, if it's there.
+1. Delete its entry from `data/stations.js`.
+2. Delete its id from every track in `data/lines.js`.
+3. Delete its id from `data/tour.js`, if it's there.
 
 Keep these ids: **`central`** (start stop), **`contact`** (contact form, Express contact text) and **`c12`** (the "From" on the boarding pass). You can rename what they *say* freely. Just don't delete or rename the ids.
 
 ## 4. Lines and tracks
 
+Both are in `data/lines.js`.
+
 ```js
-lines:{p:['Projects','#f0642e'],j:['Journey','#7d5cf0'],s:['Skills','#2fae5c'],u:['Under construction','#8a8f9c']},
+export const lines = {
+  p: ['Projects', '#f0642e'],
+  j: ['Journey', '#7d5cf0'],
+  s: ['Skills', '#2fae5c'],
+  u: ['Under construction', '#8a8f9c']
+};
 ```
 Change a line's display name or colour here.
 
-The tracks the train rides are in `L`, just below `D`:
+The tracks the train rides come just below:
 ```js
-const L=[
-  {k:'s',pts:['py','club','ui','web']},
-  {k:'p',pts:[[110,380],'p1','central','hack']},   // [x,y] = a bend or an end point with no station
-  {k:'u',pts:['hack','soon'],dash:1},              // dash:1 = dashed "under construction" track
-  {k:'j',pts:['c12','club','central','intern','contact']}
+export const tracks = [
+  { k: 's', pts: ['py', 'club', 'ui', 'web'] },
+  { k: 'p', pts: [[110, 380], 'p1', 'central', 'hack'] },   // [x, y] = a bend or an end point with no station
+  { k: 'u', pts: ['hack', 'soon'], dash: 1 },               // dash: 1 = dashed "under construction" track
+  { k: 'j', pts: ['c12', 'club', 'central', 'intern', 'contact'] }
 ];
 ```
 - Two lines that share a station id become an interchange the train can change at.
