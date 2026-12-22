@@ -29,3 +29,24 @@ button{font:inherit;cursor:pointer}
 .keys dd{margin:0}
 @media(max-width:560px){.pass{grid-template-columns:1fr}.pstub{border-left:0;border-top:4px dashed #1b1b2f}.pf{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Day/night transition on the scenic map: the colour variables are registered so they blend smoothly, and while
+   html.dn-anim is on (added only when someone switches) the sky passes through sunset orange or dawn peach. */
+@property --sky{syntax:'<color>';inherits:true;initial-value:#7cc8ff}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#1b1b2f}
+@property --halo{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --cloud{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --cloud2{syntax:'<color>';inherits:true;initial-value:#d6e6f5}
+@property --ground{syntax:'<color>';inherits:true;initial-value:#c8743a}
+@property --dirt{syntax:'<color>';inherits:true;initial-value:#9a5226}
+@property --grass{syntax:'<color>';inherits:true;initial-value:#4cbb3c}
+@property --band{syntax:'<color>';inherits:true;initial-value:#1b2140}
+@property --card{syntax:'<color>';inherits:true;initial-value:#fffaf0}
+@property --cardink{syntax:'<color>';inherits:true;initial-value:#1b1b2f}
+@property --muted{syntax:'<color>';inherits:true;initial-value:#5a5f73}
+@property --win{syntax:'<color>';inherits:true;initial-value:#2b4a8a}
+html.dn-anim{transition:--ink 1.4s ease,--halo 1.4s ease,--cloud 1.4s ease,--cloud2 1.4s ease,--ground 1.4s ease,--dirt 1.4s ease,--grass 1.4s ease,--band 1.4s ease,--card 1.4s ease,--cardink 1.4s ease,--muted 1.4s ease,--win 1.4s ease .3s}
+html.dn-anim.night{animation:dusk 1.4s ease}
+html.dn-anim:not(.night){animation:dawn 1.4s ease}
+html.dn-anim body,html.dn-anim .scene{transition:none}
+@keyframes dusk{0%{--sky:#7cc8ff}40%{--sky:#f2a07a}65%{--sky:#6a4a7e}100%{--sky:#141a3a}}
+@keyframes dawn{0%{--sky:#141a3a}40%{--sky:#5a4a86}65%{--sky:#ffb48c}100%{--sky:#7cc8ff}}

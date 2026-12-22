@@ -52,3 +52,14 @@
 .dpad button{min-height:48px;justify-content:center}
 @media (pointer:fine){.dpad{display:none}}
 #snC{display:block;width:100%;max-width:400px;margin:0 auto;image-rendering:pixelated;border:3px solid #1b1b2f;touch-action:none}
+/* Train wipe between Scenic and Express: a curtain in the destination's colour is pulled across by the pixel train,
+   the views swap behind it, then the curtain fades away. .to-s runs right to left. */
+.wipe{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.wcur{position:absolute;inset:0;background:var(--xbg);transform:translateX(-100%);animation:wcover .6s cubic-bezier(.62,0,.38,1) forwards}
+.wipe.to-s .wcur{background:var(--sky);transform:translateX(100%)}
+.wtrain{position:absolute;top:50%;left:100%;width:min(300px,46vw);height:auto;transform:translateY(-50%);overflow:visible}
+.wipe.to-s .wtrain{left:auto;right:100%;transform:translateY(-50%) scaleX(-1)}
+.wcur::after{content:"";position:absolute;top:calc(50% + min(300px,46vw)*.175);left:0;right:0;height:6px;background:#1b1b2f;opacity:.18}
+.wipe.out .wcur{transform:none;animation:wfade .35s ease forwards}
+@keyframes wcover{to{transform:none}}
+@keyframes wfade{from{opacity:1}to{opacity:0}}

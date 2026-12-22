@@ -172,6 +172,30 @@ function save(){try{localStorage.setItem('zm',JSON.stringify({night:S.night,soun
 function setNight(on){S.night=on;document.documentElement.classList.toggle('night',on);const b=$('nightBtn');b.innerHTML=on?ICON.sun:ICON.moon;b.setAttribute('aria-label',on?'Switch to day':'Switch to night');b.setAttribute('aria-pressed',on);const xb=$('xnight');if(xb)xb.textContent=on?'Light mode':'Dark mode';save()}
 function setExpress(on){S.express=on;$('scenic').hidden=on;$('express').hidden=!on;$('chip').hidden=true;if(on)renderX();
   try{if(on)history.replaceState(null,'','#express');else if(location.hash==='#express')history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo(0,0)}
+/* ======= Smooth transitions =======
+   toNight(): sunset/sunrise on the map (css/base.css + css/scenic.css), or a circle reveal from the button in Express (css/express.css).
+   toExpress(): the train wipe between the two views (css/extras.css). Reduced motion switches instantly. */
+function toNight(on,from){
+  if(RM){setNight(on);return}
+  const h=document.documentElement;
+  if(S.express&&document.startViewTransition){
+    const r=(from||$('xnight')).getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    h.classList.add('vt-circle');const vt=document.startViewTransition(()=>setNight(on));
+    vt.ready.then(()=>h.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+    vt.finished.finally(()=>h.classList.remove('vt-circle'));return}
+  h.classList.remove('dn-anim');void h.offsetWidth;h.classList.add('dn-anim');setNight(on);
+  clearTimeout(toNight.t);toNight.t=setTimeout(()=>h.classList.remove('dn-anim'),1700)}
+let wiping=false;
+function toExpress(on){
+  if(RM||on===S.express){setExpress(on);return}
+  if(wiping)return;wiping=true;
+  const w=document.createElement('div');w.className='wipe '+(on?'to-x':'to-s');w.setAttribute('aria-hidden','true');
+  w.innerHTML=`<div class="wcur"><svg class="wtrain" viewBox="-60 -34 122 52">${train().replace(/ id="[^"]*"/g,'')}</svg></div>`;
+  document.body.appendChild(w);beep(on?523:392,.06);
+  w.querySelector('.wcur').addEventListener('animationend',()=>{
+    if(w.classList.contains('out')){w.remove();wiping=false;return}
+    setExpress(on);w.classList.add('out')});
+}
 function renderX(){
   const by=k=>Object.entries(D.st).filter(([i,t])=>(t.line===k||(k==='p'&&t.line==='u'))&&t.kind!=='hub'&&t.kind!=='end');
   const C=k=>D.lines[k][1];
@@ -202,7 +226,7 @@ function renderX(){
   <footer class="xfoot"><div class="xrail">${rail}</div><div class="xfrow"><span>Sample content, swap in your own · Activity figures go live from GitHub and LeetCode in the full build.</span><button class="xlinkbtn" id="xback2">Ride the scenic route ↗</button></div></footer>
   </div>`;
   const X=$('xw');
-  $('xback').onclick=()=>setExpress(false);$('xback2').onclick=()=>setExpress(false);$('xnight').onclick=()=>setNight(!S.night);
+  $('xback').onclick=()=>toExpress(false);$('xback2').onclick=()=>toExpress(false);$('xnight').onclick=e=>toNight(!S.night,e.currentTarget);
   $('xf').onsubmit=e=>{e.preventDefault();sendForm('xn','xe','xm','xfn')};
   X.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.to)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}));
   const countUp=b=>{const t=+b.dataset.n,suf=b.dataset.s||'';if(RM)return;const s0=performance.now();b.textContent='0'+suf;const f=now=>{const p=Math.min(1,(now-s0)/1000);b.textContent=Math.round(t*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
@@ -289,22 +313,22 @@ function act(e){const st=e.target.closest('.st'),cn=e.target.closest('.coin'),qb
   else if(e.target.closest('.brief'))askResume()
   else if(e.target.closest('.ico'))iconEgg(e.target.closest('.ico'))
   else if(e.target.closest('#train')){const h=$('th');h.classList.remove('hop');void h.getBBox();h.classList.add('hop');S.honk=(S.honk||0)+1;beep(330,.15);setTimeout(()=>beep(262,.2),160);if(S.honk===1){S.score+=150;hud()}toast(S.honk%5===0?'The driver politely asks you to stop poking the train.':'Choo choo! All aboard.')}
-  else if(e.target.closest('#sun,#moon')){setNight(!S.night);beep(S.night?440:880,.12);toast(S.night?'You switched off the sun. Night service begins.':'Good morning! Day service resumes.')}
+  else if(e.target.closest('#sun,#moon')){toNight(!S.night);beep(S.night?440:880,.12);toast(S.night?'You switched off the sun. Night service begins.':'Good morning! Day service resumes.')}
   else if(e.target.closest('.brick')){const bk=e.target.closest('.brick');bk.classList.remove('bump');void bk.getBBox();bk.classList.add('bump');beep(200,.06);const i=+bk.dataset.b;S.bk=S.bk||[];if(!S.bk.includes(i)){S.bk.push(i);S.score+=50;hud();if(S.bk.length===3){S.score+=500;hud();toast('All three bricks bumped! +500. You really do read every pixel.')}}}
   else if(qb){qb.classList.remove('bump');void qb.getBBox();qb.classList.add('bump');if(!S.q){S.q=1;S.score+=500;hud()}beep(660,.1);toast('Fun fact: '+D.facts[Math.floor(Math.random()*D.facts.length)])}}
 $('map').addEventListener('click',act);
 $('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCard();closePlanner();closeM();stopTour()}});
 $('veil').onclick=()=>closeCard();
-$('nightBtn').onclick=()=>setNight(!S.night);
+$('nightBtn').onclick=()=>toNight(!S.night);
 $('stage').onclick=()=>{beep(220,.12);toast('Stage 1-2 is locked. It opens when the next project ships.')};
 const KC=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
 document.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;kp=k===KC[kp]?kp+1:(k===KC[0]?1:0);if(kp===KC.length){kp=0;if(S.express)return;boom();if(!S.kon){S.kon=1;S.score+=3000;hud()}toast('Konami code! +30 lives… well, +3000 points.')}});
 try{console.log('%cZych Metro','font:16px monospace;color:#ffcf4a;background:#1b1b2f;padding:4px 8px','\nPeeking under the hood? You\'re my kind of person. Say hi at '+D.email)}catch(e){}
 $('soundBtn').onclick=toggleSound;
-$('expBtn').onclick=()=>setExpress(true);
+$('expBtn').onclick=()=>toExpress(true);
 document.querySelector('.linesel').onclick=e=>{const b=e.target.closest('button');if(b)focusLine(b.dataset.k===S.focus?'':b.dataset.k)};
-$('chipGo').onclick=()=>setExpress(true);
+$('chipGo').onclick=()=>toExpress(true);
 $('chipX').onclick=()=>{$('chip').hidden=true};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='express'){setExpress(true);return}if(S.express)setExpress(false);if(BYSLUG[h]&&BYSLUG[h]!==S.at)go(BYSLUG[h])});
 setInterval(()=>{if(S.express)return;T--;if(T<=0){T=300;toast("Time's up! Short on time? Try the Express line.");if(!S.express)$('chip').hidden=false}hud()},1000);
@@ -417,7 +441,7 @@ function openPass(){const sk=Object.values(D.st).filter(t=>t.line==='s').map(t=>
 function openKeys(){openM('Keyboard shortcuts',`<dl class="keys">${[['/','Search stops'],['T','Start or stop the tour'],['P','Open your passport'],['N','Day or night'],['M','Sound on or off'],['E','Express mode'],['?','This list'],['Esc','Close whatever is open']].map(([k,v])=>`<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join('')}</dl><p class="note">There might be one more secret code. Old gamers will know it.</p>`)}
 $('passBtn').onclick=openPassport;$('keysBtn').onclick=openKeys;
 document.addEventListener('keydown',e=>{const tg=e.target;if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||!$('arc').hidden)return;
-  const k=e.key;if(k==='/'){e.preventDefault();if(!S.express)openPlanner()}else if(k==='?'){openKeys()}else if(k==='n')setNight(!S.night);else if(k==='m')toggleSound();else if(k==='e')setExpress(!S.express);
+  const k=e.key;if(k==='/'){e.preventDefault();if(!S.express)openPlanner()}else if(k==='?'){openKeys()}else if(k==='n')toNight(!S.night);else if(k==='m')toggleSound();else if(k==='e')toExpress(!S.express);
   else if(S.express)return;else if(k==='t')S.touring?stopTour():startTour();else if(k==='p')openPassport()});
 
 /* ======= Ticker, departures board, reviews ======= */

@@ -100,3 +100,6 @@
 }
 @keyframes xdraw{to{stroke-dashoffset:0}}@keyframes xfade{to{opacity:1}}@keyframes xup{from{opacity:0;transform:translateY(12px)}}
 @media(max-width:700px){.xnav{order:3;flex-basis:100%}.xcontact{grid-template-columns:1fr}.xbar{position:static}.xsec{scroll-margin-top:12px}}
+/* Light/dark switch in Express: the new theme grows out of the button in a circle (the browser's View Transitions; js/app.js runs the circle) */
+html.vt-circle::view-transition-old(root),html.vt-circle::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-circle::view-transition-new(root){z-index:2}

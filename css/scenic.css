@@ -85,7 +85,11 @@ html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
 .fw{animation:fw 1.1s ease-out forwards;transform-box:fill-box}
 @keyframes fw{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 #stars{opacity:0;transition:opacity .4s}.night #stars{opacity:1}
-#moon{display:none}.night #moon{display:inline}.night #sun{display:none}
+#moon,.night #sun{opacity:0;transform:translateY(170px);pointer-events:none}.night #moon{opacity:1;transform:none;pointer-events:auto}
+/* While switching (html.dn-anim) the sun sets before the moon rises, and the other way round in the morning */
+.dn-anim #sun,.dn-anim #moon{transition:transform .9s cubic-bezier(.45,0,.3,1),opacity .9s ease}
+.dn-anim.night #moon,.dn-anim:not(.night) #sun{transition-delay:.5s}
+.dn-anim #stars{transition:opacity 1s ease .35s}.dn-anim:not(.night) #stars{transition-delay:0s}
 .veil{position:absolute;inset:0;z-index:3;background:rgba(10,14,36,.5);opacity:0;pointer-events:none;transition:opacity .25s}
 .veil.on{opacity:1;pointer-events:auto}
 .card{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100% - 32px));max-height:calc(100% - 24px);overflow:auto;background:var(--card);color:var(--cardink);border:4px solid #1b1b2f;box-shadow:8px 8px 0 #1b1b2f;animation:popin .3s steps(5)}
