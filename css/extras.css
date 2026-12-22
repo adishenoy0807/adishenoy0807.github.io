@@ -3,7 +3,7 @@
 .splash.out{opacity:0;pointer-events:none}
 .splash[hidden]{display:none}
 .sptrack{width:min(560px,86vw);height:60px;position:relative;overflow:hidden;border-bottom:8px solid var(--ink)}
-.sptrack svg{position:absolute;bottom:0;width:120px;animation:ride 2.2s linear infinite}
+.sptrack svg{position:absolute;bottom:0;width:120px;animation:ride 9s linear infinite}
 @keyframes ride{from{left:-130px}to{left:100%}}
 .sphint{margin:0;font:700 17px var(--rd);color:var(--ink)}
 .splash{overflow:auto;place-content:safe center;gap:20px}
