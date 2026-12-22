@@ -1,0 +1,26 @@
+/* Departures: the live activity board, its seasonal effects and the passenger reviews. */
+.dep{background:var(--band);color:#f4f1ff;padding:30px 18px 10px}
+.depw{position:relative;z-index:1;max-width:1000px;margin:0 auto}
+.dep{position:relative;overflow:hidden}
+.depfx{position:absolute;inset:0;pointer-events:none}
+.dflake{position:absolute;top:-10px;background:#fff;opacity:.8;animation:dfall linear infinite}
+@keyframes dfall{from{transform:translateY(-20px)}to{transform:translateY(640px)}}
+@media (prefers-reduced-motion:reduce){.dflake{top:var(--y)}}
+.dlights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:3px solid #000}
+.dlights i{width:10px;height:13px;border:2px solid #000;margin-top:2px;animation:tw 1.2s steps(2) infinite}
+.dlights i:nth-child(even){margin-top:12px}
+.snowy .board{border-top:8px solid #eef4ff}
+.dephead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dep h2{margin:0;font:400 clamp(16px,2.4vw,22px) var(--px);color:#ffcf4a}
+.clock{font:400 16px var(--px);color:#ffcf4a}
+.board{margin-top:14px;border:4px solid #000;background:#0a0b14;padding:6px 10px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,.9fr);gap:8px;padding:7px 0;border-top:2px dashed #2a2d44}
+.brow:first-child{border-top:0}
+.brow.h{font:600 15px var(--pf);color:#9a9ec4;padding:4px 0}
+.cell{font:600 19px/1.3 var(--pf);color:#ffcf4a;background:#15172a;padding:8px 10px;border:2px solid #000;overflow-wrap:anywhere}
+.cell.s{color:#7ee08a}
+.depnote{font-size:15px;opacity:.75;margin:10px 0 0}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:26px}
+.rev{background:#fffaf0;color:#1b1b2f;border:4px solid #000;padding:16px;margin:0}
+.rev p{margin:0 0 10px;font-size:17px}.rev footer{font:600 15px var(--pf)}
+@media(max-width:600px){.brow{grid-template-columns:1fr auto}.brow .v{grid-column:1/-1}.brow.h{display:none}}
