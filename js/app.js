@@ -1,46 +1,20 @@
 /* Zych Metro app: all of the site's behaviour (map, train, station board, search, tour, passport, departures board,
    seasons, easter eggs, mini-games and Express mode). Loaded by index.html as an ES module.
    It is being split into smaller files: see ARCHITECTURE.md. */
-/* ======= Your content: edit this block ======= */
-const D={
-  name:'Zych',
-  role:'Computer engineering student · web & game developer',
-  summary:'I build playful, fast web experiences and small games. Currently learning full-stack development and looking for internships and collaborations.',
-  email:'zych@example.com',
-  resume:'#',
-  links:[['GitHub','https://github.com/'],['LinkedIn','https://www.linkedin.com/'],['LeetCode','https://leetcode.com/']],
-  stats:[['3','Projects built'],['1','Hackathon'],['150+','Problems solved'],['2027','Next stop: more']],
-  facts:['I learned CSS by remaking old game menus.','Favourite debugging fuel: cutting chai.','This whole map is drawn in code, one pixel at a time.','Ask me about my unfinished game ideas folder.'],
-  ticker:['Now learning: Next.js and Three.js','Next stop: a summer internship','Latest build: campus event finder','Open to collabs on games and web apps'],
-  activity:[['GitHub','512 contributions this year','On time'],['Streak','23 days in a row','Running'],['LeetCode','172 solved · 150 easy · 21 medium · 1 hard','Boarding'],['Latest commit','fix: train honk volume','2h ago'],['Now learning','Next.js and Three.js','Exams delay']],
-  /* Add real testimonials only, e.g. ['Quote here','Name','Role · where you worked together'] */
-  reviews:[],
-  /* Seasonal background for each month, January → December: 'snow' 'petals' 'fireflies' 'rain' 'leaves', or '' for none */
-  seasons:['snow','petals','petals','fireflies','fireflies','rain','rain','rain','rain','leaves','leaves','snow'],
-  /* Months (1–12) that also get festive string lights */
-  lightsMonths:[10,11],
-  lines:{p:['Projects','#f0642e'],j:['Journey','#7d5cf0'],s:['Skills','#2fae5c'],u:['Under construction','#8a8f9c']},
-  st:{
-    central:{name:'Zych central',x:600,y:380,line:'p',kind:'hub',lx:634,ly:432,title:'Welcome aboard',text:'Hi, I\'m Zych. I build playful web experiences and games. Ride any line to explore my projects, journey and skills. In a hurry? The Express button gives you the one-page version.'},
-    p1:{name:'Project one',x:250,y:380,line:'p',icon:'floppy',ix:250,iy:318,lx:250,ly:424,title:'Campus event finder',date:'2026',text:'A web app that gathers college fests and club events in one place, with filters and reminders.',tags:['React','Firebase','Tailwind'],demo:'#',code:'#'},
-    hack:{name:'Hackathon',x:925,y:380,line:'p',icon:'trophy',ix:925,iy:318,lx:925,ly:424,title:'24-hour hackathon build',date:'2026',text:'Built a working prototype with a team of four in one night: idea, UI, backend and pitch.',tags:['JavaScript','Node.js','Figma'],demo:'#',code:'#'},
-    soon:{name:'Opening 2027',x:1095,y:380,line:'u',kind:'soon',icon:'cone',ix:1030,iy:330,lx:1095,ly:424,title:'Track under construction',date:'Coming soon',text:'New projects are being built on this stretch of line. Check back soon: this map grows with every build.'},
-    c12:{name:'Class 12',x:600,y:110,line:'j',icon:'cap',ix:600,iy:56,lx:622,ly:118,title:'Class 12, science stream',date:'2024',text:'Where I wrote my first lines of code and got hooked on making things move on screen.'},
-    club:{name:'Coding club',x:600,y:220,line:'j',kind:'inter',icon:'laptop',ix:520,iy:180,lx:578,ly:256,la:'end',title:'College coding club',date:'2025 – now',text:'Weekly contests, workshops and team projects. This is where my Journey and Skills lines meet.',tags:['Contests','Workshops','Teamwork']},
-    intern:{name:'Internship',x:600,y:520,line:'j',icon:'brief',ix:790,iy:512,lx:622,ly:528,title:'My résumé (first internship loading…)',date:'Next stop',text:'No internship yet: this station is reserved for my first one. Until then, my résumé waits here with my skills, projects and education on one page. Click the briefcase on the map to open it any time.',tags:['Résumé','Open to internships'],resume:1},
-    contact:{name:'Contact',x:600,y:620,line:'j',kind:'end',icon:'arcade',ix:540,iy:606,lx:640,ly:628,title:'End of the line: say hi',text:'Open to internships, freelance work and fun collaborations.'},
-    py:{name:'Python',x:250,y:600,line:'s',icon:'snake',ix:172,iy:584,lx:250,ly:640,title:'Python',text:'Scripting, automation and problem solving.',tags:['Automation','DSA','Pandas']},
-    ui:{name:'UI design',x:860,y:220,line:'s',icon:'palette',ix:860,iy:160,lx:860,ly:262,title:'UI design',text:'Wireframes, pixel art and interfaces that feel good to use.',tags:['Figma','Pixel art','Prototyping']},
-    web:{name:'Web dev',x:1070,y:220,line:'s',icon:'window',ix:1070,iy:158,lx:1070,ly:262,title:'Web development',text:'Responsive sites and web apps, from layout to deployment.',tags:['HTML','CSS','JavaScript','React']}
-  }
-};
-/* ======= Track layout ======= */
-const L=[
-  {k:'s',pts:['py','club','ui','web']},
-  {k:'p',pts:[[110,380],'p1','central','hack']},
-  {k:'u',pts:['hack','soon'],dash:1},
-  {k:'j',pts:['c12','club','central','intern','contact']}
-];
+import profile from '../data/profile.js';
+import stations from '../data/stations.js';
+import { lines, tracks } from '../data/lines.js';
+import ticker from '../data/ticker.js';
+import facts from '../data/facts.js';
+import activity from '../data/activity.js';
+import reviews from '../data/reviews.js';
+import { seasons, lightsMonths } from '../data/seasons.js';
+import tour from '../data/tour.js';
+
+/* ======= Content: assembled from the data/ files (edit those, not this) ======= */
+const D={...profile,facts,ticker,activity,reviews,seasons,lightsMonths,lines,st:stations};
+/* ======= Track layout (data/lines.js) ======= */
+const L=tracks;
 
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -349,7 +323,7 @@ $('pltags').onclick=e=>{const b=e.target.closest('[data-t]');if(b){$('q').value=
 $('plres').onclick=e=>{const b=e.target.closest('[data-r]');if(b){const id=b.dataset.r;closePlanner();go(id)}};
 
 /* ======= Auto-ride tour ======= */
-const TOUR=['p1','hack','soon','c12','club','intern','py','ui','web','contact'];let tourI=0,tourT=0;
+const TOUR=tour; /* stop order lives in data/tour.js */let tourI=0,tourT=0;
 function updPill(){$('tourpill').innerHTML=`<span>Tour · stop ${tourI+1} of ${TOUR.length}</span><button class="pxbtn" id="tourStop">Stop</button>`;$('tourStop').onclick=()=>stopTour()}
 function startTour(){closePlanner();closeM();S.touring=true;tourI=0;$('tourBtn').textContent='Stop the tour';$('tourpill').hidden=false;updPill();go(TOUR[0])}
 function stopTour(msg){if(!S.touring)return;S.touring=false;clearTimeout(tourT);$('tourpill').hidden=true;$('tourBtn').textContent='Take the tour';if(msg)toast(msg)}
