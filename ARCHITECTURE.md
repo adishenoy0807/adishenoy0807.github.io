@@ -58,7 +58,7 @@ js/
     departures-board.js  departures board with split-flap flap(), clock, reviews
     day-night.js      setNight(), toNight() sunset/sunrise, lamp on/off in Express
     seasonal.js       SEASON, LIGHTS, season() map effect, TREE_PAL, DECOR + groundDecor(), DFX + depFx() departures canvas
-    splash.js         route chooser on arrival
+    splash.js         route chooser on arrival (once per visit); choosing Scenic goes straight to the map and focuses the train's station
     resume.js         askResume()
     hint.js           "Psst!" note shown once to new visitors, nudging them to look for secrets (text: secretsHint in data/profile.js)
 .nojekyll       tells GitHub Pages to serve files as they are
@@ -107,7 +107,7 @@ Still in `js/app.js` until stage 4:
 | Events | `act()` handles every map click (stations, coins, bricks, question block, train, sun/moon, icons), Escape, Konami code, timer, console message |
 | Station icon easter eggs | `IL` labels, `iconEgg()` plus `paint()`, `saveGame()`, `confetti()`, `terminal()`, `inspect()` |
 | Snake | `openSnake()`, `tickSnake()`, `drawSnake()` |
-| Boot | `boot()` |
+| Boot | `boot()`: restores saved progress, then opens a station card only for a direct link such as `#python` |
 
 ## Target layout (after stage 4)
 

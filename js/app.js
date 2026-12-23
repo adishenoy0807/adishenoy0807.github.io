@@ -229,7 +229,8 @@ function boot(saved){
   draw();setNight(S.night);setSoundUI();hud();
   if(S.got.length>=11)roundT=setTimeout(newRound,8000);else S.got.forEach((i,n)=>respawnCoin(i,15000+n*700));
   setExpress(location.hash==='#express'||!!(saved&&saved.express));
-  if(!S.express){card(S.at);if(!deep)splash();setTimeout(()=>{if(!S.express)$('chip').hidden=false},20000)}
+  /* Straight to the map: only a direct link (#python…) opens its station card; otherwise the route chooser shows (once per visit) */
+  if(!S.express){if(deep)card(S.at);else splash();setTimeout(()=>{if(!S.express)$('chip').hidden=false},20000)}
   window.claude?.hot?.snapshot?.(()=>S);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
