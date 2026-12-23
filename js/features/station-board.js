@@ -6,7 +6,7 @@ import { hud } from '../core/hud.js';
 import { slug, setHash, share } from '../core/links.js';
 import { focusLine } from '../map/map.js';
 import { go, lineIds } from '../map/train.js';
-import { askResume } from '../app.js';
+import { askResume } from './resume.js';
 
 function closeCard(quiet){const c=$('card');if(c.hidden)return;c.hidden=true;$('veil').classList.remove('on');setHash('');if(!quiet)document.querySelector(`.st[data-id="${S.at}"]`)?.focus()}
 function card(id){

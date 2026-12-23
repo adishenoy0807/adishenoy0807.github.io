@@ -3,7 +3,8 @@ import { D, L, S } from '../core/state.js';
 import { $, esc } from '../core/utils.js';
 import { hit, spr } from '../core/sprites.js';
 import { train, place } from './train.js';
-import { IL, SEASON, TREE_PAL, groundDecor, season } from '../app.js';
+import { SEASON, TREE_PAL, groundDecor, season } from '../features/seasonal.js';
+import { IL } from '../app.js';
 
 /* ======= Map drawing ======= */
 const pt=v=>typeof v==='string'?[D.st[v].x,D.st[v].y]:v;
