@@ -23,5 +23,8 @@ export default {
     ['1', 'Hackathon'],
     ['150+', 'Problems solved'],
     ['2027', 'Next stop: more']
-  ]
+  ],
+  /* Secrets hint: a small note shown once to new visitors on the map, nudging them to click around and find the easter eggs.
+     Set it to '' to turn it off. */
+  secretsHint: 'Almost everything on this map does something. Click whatever catches your eye and see what happens.'
 };

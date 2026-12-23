@@ -60,6 +60,7 @@ js/
     seasonal.js       SEASON, LIGHTS, season() map effect, TREE_PAL, DECOR + groundDecor(), DFX + depFx() departures canvas
     splash.js         route chooser on arrival
     resume.js         askResume()
+    hint.js           "Psst!" note shown once to new visitors, nudging them to look for secrets (text: secretsHint in data/profile.js)
 .nojekyll       tells GitHub Pages to serve files as they are
 .gitattributes  keeps line endings the same (LF) on every computer
 .editorconfig   shared editor settings: UTF-8, 2-space indent, final newline
@@ -114,7 +115,7 @@ js/main.js            entry point: boot()
 js/core/              state, utils, sound, hud/toast, sprites, modal, links
 js/map/               map.js, train.js, parallax.js
 js/features/          station-board, search, tour, passport, departures-board, ticker,
-                      day-night, shortcuts, splash, seasonal, resume
+                      day-night, shortcuts, splash, seasonal, resume, hint
 js/eggs/              coins, konami, question-block, bricks, train-honk, sun-moon, stage,
                       paint, floppy, trophy, cap, laptop, window, cone, console-message
 js/games/             metro-dash.js, snake.js

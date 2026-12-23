@@ -137,3 +137,13 @@ html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
 .legend .samp{font-size:14px;opacity:.75}
 @media(max-width:760px){.hud{grid-template-columns:1fr 1fr}.banner{grid-column:1/-1;order:-1}.hl{gap:16px}.stat{font-size:11px}.ctrls{justify-content:center}.veil{position:fixed;z-index:6}.card{position:fixed;z-index:7;left:0;right:0;bottom:0;top:auto;transform:none;width:100%;max-height:86vh;border-width:4px 0 0;box-shadow:none;animation:sheet .25s}.bbody{grid-template-columns:1fr}.bside{padding:0;border:0}.strip .sn{display:none}.strip .cur .sn{display:block;overflow:visible}.swipe{display:block!important}}
 .swipe{display:none;text-align:center;font-size:15px;padding:4px 0 0;color:var(--ink)}
+/* Secrets hint (js/features/hint.js): a note in the corner of the map, shown once, nudging visitors to click around */
+.hint{position:absolute;z-index:5;left:12px;bottom:12px;max-width:min(380px,calc(100% - 24px));display:flex;gap:12px;align-items:center;background:#1b1b2f;color:#fff;font:600 16px/1.35 var(--pf);padding:10px 10px 10px 12px;border:3px solid #ffcf4a;box-shadow:4px 4px 0 rgba(0,0,0,.35);animation:hintIn .45s steps(5) both}
+.hint p{margin:0}.hint b{color:#ffcf4a}
+.hint .pxbtn{flex:none;min-height:36px;padding:6px 10px;font-size:14px}
+.hint-q{flex:none;width:30px;height:30px;display:grid;place-items:center;background:#ffcf4a;color:#1b1b2f;font:700 20px/1 var(--pf);border:3px solid #1b1b2f;box-shadow:inset -3px -3px 0 #e0a21c;animation:hintBob 1.4s steps(2) infinite}
+.hint.out{animation:hintOut .3s steps(3) forwards}
+@keyframes hintIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes hintOut{to{opacity:0;transform:translateY(16px)}}
+@keyframes hintBob{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.hint,.hint-q,.hint.out{animation:none}}

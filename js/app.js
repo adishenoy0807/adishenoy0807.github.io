@@ -20,6 +20,7 @@ import './features/passport.js';
 import './features/shortcuts.js';
 import './features/ticker.js';
 import './features/departures-board.js';
+import './features/hint.js';
 
 /* ======= Express mode ======= */
 function setExpress(on){S.express=on;$('scenic').hidden=on;$('express').hidden=!on;$('chip').hidden=true;if(on)renderX();

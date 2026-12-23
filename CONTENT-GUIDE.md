@@ -47,6 +47,8 @@ Optional extras, already in the file as comments. Delete the `//` at the start o
 - `contactText:'Drop me a line…',` changes the Express contact text. Without it, the Contact station's text is used.
 - `season:'rain',` forces one seasonal effect all year (see section 2b). Without it, the effect follows the month.
 
+`secretsHint` is the little "Psst!" note shown once to new visitors in the corner of the map, nudging them to click around and find the secrets. Change the text, or set it to `''` to turn it off.
+
 ## 2. Ticker, fun facts, activity, reviews
 
 (Seasons are in section 2b below.) Each of these is its own file holding one list:
