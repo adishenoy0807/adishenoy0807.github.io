@@ -100,6 +100,15 @@
 }
 @keyframes xdraw{to{stroke-dashoffset:0}}@keyframes xfade{to{opacity:1}}@keyframes xup{from{opacity:0;transform:translateY(12px)}}
 @media(max-width:700px){.xnav{order:3;flex-basis:100%}.xcontact{grid-template-columns:1fr}.xbar{position:static}.xsec{scroll-margin-top:12px}}
-/* Light/dark switch in Express: the new theme grows out of the button in a circle (the browser's View Transitions; js/app.js runs the circle) */
-html.vt-circle::view-transition-old(root),html.vt-circle::view-transition-new(root){animation:none;mix-blend-mode:normal}
-html.vt-circle::view-transition-new(root){z-index:2}
+/* Light/dark switch in Express: a lamp switching on and off (js/features/day-night.js runs it).
+   On: the light flickers up and settles. Off: it dims, flickers, goes dark, then the dark theme fades in. A warm glow spreads from the button. */
+html.lamp-on{animation:lampOn .9s linear}
+html.lamp-off{animation:lampOff 1.2s ease-out}
+@keyframes lampOn{0%{filter:brightness(.3)}8%{filter:brightness(1.15)}14%{filter:brightness(.45)}26%{filter:brightness(1.2)}34%{filter:brightness(.7)}48%{filter:brightness(1.12)}100%{filter:brightness(1)}}
+@keyframes lampOff{0%{filter:brightness(1)}10%{filter:brightness(.7)}17%{filter:brightness(1.05)}30%,36%{filter:brightness(.06)}100%{filter:brightness(1)}}
+.lampglow{position:fixed;inset:0;z-index:60;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle at var(--lx) var(--ly),rgba(255,214,140,.55),rgba(255,190,100,.18) 22%,transparent 55%)}
+.lamp-on .lampglow{animation:glowOn 1.2s ease-out}
+.lamp-off .lampglow{animation:glowOff 1.2s ease-in}
+@keyframes glowOn{0%{opacity:0}8%{opacity:1}14%{opacity:.2}26%{opacity:1}34%{opacity:.5}50%{opacity:.9}100%{opacity:0}}
+@keyframes glowOff{0%{opacity:.8}10%{opacity:.4}17%{opacity:.8}30%{opacity:.25}100%{opacity:0}}

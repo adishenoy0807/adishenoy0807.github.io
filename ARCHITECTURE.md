@@ -56,7 +56,7 @@ js/
     shortcuts.js      shortcut keys and openKeys()
     ticker.js         "Now boarding" ticker
     departures-board.js  departures board with split-flap flap(), clock, reviews
-    day-night.js      setNight(), toNight() sunset/sunrise and circle reveal
+    day-night.js      setNight(), toNight() sunset/sunrise, lamp on/off in Express
     seasonal.js       SEASON, LIGHTS, season() map effect, TREE_PAL, DECOR + groundDecor(), DFX + depFx() departures canvas
     splash.js         route chooser on arrival
     resume.js         askResume()
