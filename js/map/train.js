@@ -6,7 +6,7 @@ import { hud } from '../core/hud.js';
 import { pt, ADJ } from './map.js';
 import { closeCard, card } from '../features/station-board.js';
 import { tourNext } from '../features/tour.js';
-import { stamped } from '../app.js';
+import { stamped } from '../features/passport.js';
 
 let moving=false,pending=null,trainDir=1,trainAng=0,trainSx=1;
 function train(){

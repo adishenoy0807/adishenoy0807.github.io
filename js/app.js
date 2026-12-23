@@ -4,16 +4,18 @@ import { D, S, V, save } from './core/state.js';
 import { $, RM, esc } from './core/utils.js';
 import { spr } from './core/sprites.js';
 import { ICON } from './core/icons.js';
-import { beep, setSoundUI, toggleSound } from './core/sound.js';
+import { beep, setSoundUI } from './core/sound.js';
 import { hud, toast } from './core/hud.js';
 import { openM, closeM, onCloseM } from './core/modal.js';
 import { BYSLUG } from './core/links.js';
 import { pt, draw } from './map/map.js';
 import { train, place, go } from './map/train.js';
 import { closeCard, card, sendForm } from './features/station-board.js';
-import { openPlanner, closePlanner } from './features/search.js';
-import { startTour, stopTour } from './features/tour.js';
+import { closePlanner } from './features/search.js';
+import { stopTour } from './features/tour.js';
 import './map/parallax.js';
+import './features/passport.js';
+import './features/shortcuts.js';
 
 /* ======= Day and night ======= */
 function setNight(on){S.night=on;document.documentElement.classList.toggle('night',on);const b=$('nightBtn');b.innerHTML=on?ICON.sun:ICON.moon;b.setAttribute('aria-label',on?'Switch to day':'Switch to night');b.setAttribute('aria-pressed',on);const xb=$('xnight');if(xb)xb.textContent=on?'Light mode':'Dark mode';save()}
@@ -218,28 +220,6 @@ function drawSnake(msg){const c=$('snC');if(!c)return;const x=c.getContext('2d')
   if(msg){x.textAlign='center';x.font='16px "Press Start 2P", monospace';x.fillText(msg,160,166)}}
 document.addEventListener('keydown',e=>{if(!SN.iv||$('mdl').hidden)return;const k=e.key.length===1?e.key.toLowerCase():e.key;const m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[k];if(!m)return;e.preventDefault();e.stopImmediatePropagation();setDir(...m)},true);
 
-/* ======= Passport and boarding pass ======= */
-const TOT=()=>Object.keys(D.st).length;
-function stamped(id){const n=S.visited.length;if(n===TOT()){S.score+=2000;hud();boom();toast('Passport complete! +2000 · your boarding pass is unlocked.')}else toast('Stamp collected: '+D.st[id].name+' · '+n+'/'+TOT())}
-function openPassport(){const n=S.visited.length,ids=Object.keys(D.st);
-  openM('Your passport',`<p>${n} of ${TOT()} stops stamped. ${n===TOT()?'Every stop visited. Nice riding!':'Visit every station to fill it up.'}</p>
-  <div class="stamps">${ids.map((id,i)=>{const t=D.st[id],ok=S.visited.includes(id);return `<button class="stamp${ok?'':' no'}" data-s="${id}" style="--c:${D.lines[t.line][1]};--r:${(i*37)%15-7}deg" aria-label="${ok?'Stamped':'Not visited yet'}: ${esc(t.name)}">${ok?esc(t.name):'?'}<small>${ok?esc(D.lines[t.line][0]):esc(t.name)}</small></button>`}).join('')}</div>
-  <div class="cact"><button class="pxbtn express-btn" id="toPass">${n===TOT()?'Open your boarding pass':'Preview the boarding pass'}</button></div>`);
-  $('mdlB').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{closeM();go(b.dataset.s)});$('toPass').onclick=openPass}
-function openPass(){const sk=Object.values(D.st).filter(t=>t.line==='s').map(t=>t.name).join(' · ');let x=0,bars='';
-  [...(D.name+D.email)].forEach((ch,i)=>{const w=1+ch.charCodeAt(0)%3;bars+=`<rect x="${x}" y="0" width="${w}" height="40" fill="#1b1b2f"/>`;x+=w+1+(i%2)});
-  openM('Boarding pass',`<div class="pass"><div class="passh">Zych Metro · boarding pass</div>
-  <div class="pf"><div><span>Passenger</span><b>${esc(D.name)}</b></div><div><span>Class</span><b>Scenic &amp; Express</b></div><div><span>From</span><b>${esc(D.st.c12.name)}</b></div><div><span>To</span><b>Your team</b></div><div style="grid-column:1/-1"><span>Route</span><b>${esc(sk)}</b></div><div style="grid-column:1/-1"><span>Role</span><b>${esc(D.role)}</b></div></div>
-  <div class="pstub"><div><span style="font:600 14px var(--pf);color:#5a5f73">Gate</span><br><b style="font:800 22px var(--rd)">Contact</b></div><svg viewBox="0 0 ${x} 40" width="100%" height="46" preserveAspectRatio="none" aria-hidden="true">${bars}</svg><a class="pxbtn express-btn" href="${D.resume}">Download résumé</a></div></div>
-  <p class="note">Tip: open Express mode and print the page for a one-page résumé.</p>`)}
-$('passBtn').onclick=openPassport;
-/* ======= Keyboard shortcuts ======= */
-function openKeys(){openM('Keyboard shortcuts',`<dl class="keys">${[['/','Search stops'],['T','Start or stop the tour'],['P','Open your passport'],['N','Day or night'],['M','Sound on or off'],['E','Express mode'],['?','This list'],['Esc','Close whatever is open']].map(([k,v])=>`<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join('')}</dl><p class="note">There might be one more secret code. Old gamers will know it.</p>`)}
-$('keysBtn').onclick=openKeys;
-document.addEventListener('keydown',e=>{const tg=e.target;if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||!$('arc').hidden)return;
-  const k=e.key;if(k==='/'){e.preventDefault();if(!S.express)openPlanner()}else if(k==='?'){openKeys()}else if(k==='n')toNight(!S.night);else if(k==='m')toggleSound();else if(k==='e')toExpress(!S.express);
-  else if(S.express)return;else if(k==='t')S.touring?stopTour():startTour();else if(k==='p')openPassport()});
-
 /* ======= Ticker ======= */
 $('tk').innerHTML=[...D.ticker,...D.ticker].map(t=>`<span>▸ ${esc(t)}</span>`).join('');
 /* ======= Departures board and reviews ======= */
@@ -375,4 +355,4 @@ function boot(saved){
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 
-export { IL, stamped, SEASON, TREE_PAL, groundDecor, season, askResume };
+export { toExpress, boom, IL, toNight, SEASON, TREE_PAL, groundDecor, season, askResume };
