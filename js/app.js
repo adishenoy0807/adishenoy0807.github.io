@@ -1,59 +1,15 @@
-/* Zych Metro app: all of the site's behaviour (map, train, station board, search, tour, passport, departures board,
-   seasons, easter eggs, mini-games and Express mode). Loaded by index.html as an ES module.
-   It is being split into smaller files: see ARCHITECTURE.md. */
-import profile from '../data/profile.js';
-import stations from '../data/stations.js';
-import { lines, tracks } from '../data/lines.js';
-import ticker from '../data/ticker.js';
-import facts from '../data/facts.js';
-import activity from '../data/activity.js';
-import reviews from '../data/reviews.js';
-import { seasons, lightsMonths } from '../data/seasons.js';
-import tour from '../data/tour.js';
+/* Zych Metro app: entry point, loaded by index.html as an ES module. The parts already split out live in js/core/;
+   this file holds the rest until it moves out too (see ARCHITECTURE.md) and starts everything with boot(). */
+import { D, L, S, V, save, tour } from './core/state.js';
+import { $, RM, esc } from './core/utils.js';
+import { hit, spr } from './core/sprites.js';
+import { ICON } from './core/icons.js';
+import { beep, setSoundUI, toggleSound } from './core/sound.js';
+import { hud, toast } from './core/hud.js';
+import { openM, closeM, onCloseM } from './core/modal.js';
+import { slug, BYSLUG, setHash, share } from './core/links.js';
 
-/* ======= Content: assembled from the data/ files (edit those, not this) ======= */
-const D={...profile,facts,ticker,activity,reviews,seasons,lightsMonths,lines,st:stations};
-/* ======= Track layout (data/lines.js) ======= */
-const L=tracks;
-
-const $=id=>document.getElementById(id);
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={focus:'',night:false,express:false,sound:false,visited:[],got:[],coins:0,score:0,at:'central',q:0,f:{}};
-let T=300,moving=false,pending=null,ac=null,trainDir=1,trainAng=0,trainSx=1;
-
-/* ======= Pixel sprites ======= */
-const P={k:'#1b1b2f',w:'#ffffff',g:'#9aa4b8',d:'#4a5068',y:'#f8c838',Y:'#fff1a8',o:'#f08a24',r:'#e04848',b:'#3a7bd5',l:'#8fd0ff',n:'#7a4a22',N:'#b0743e',G:'#3aa048',L:'#86d670',p:'#8a5cd8',m:'#e9e6c9',c:'var(--cloud)',C:'var(--cloud2)',S:'#f4f8ff',B:'#c9d6f0',P:'#ff8fbf',Q:'#ffd6e6',R:'#b0302a',U:'#6b3e1a',W:'#5f9cf0',V:'#b6d4ff'};
-const SP={
- coin:['..kkkk..','.kyyyyk.','kyyYyyyk','kyyYyyyk','kyyYyyyk','kyyyyyyk','.kyyyyk.','..kkkk..'],
- q:['kkkkkkkk','kooooook','kowwwwok','koooowok','kooowwok','kooooook','kooowook','kooooook','kkkkkkkk'],
- floppy:['kkkkkkkkk.','kbbgggbbbk','kbbgdgbbbk','kbbgggbbbk','kbbbbbbbbk','kbwwwwwwbk','kbwddddwbk','kbwwwwwwbk','kbwddddwbk','kkkkkkkkkk'],
- trophy:['yyyyyyyyyy','y.yYyyyy.y','yyyYyyyyyy','.yyyyyyyy.','..yyyyyy..','...yyyy...','....yy....','....yy....','..oooooo..','..oooooo..'],
- cap:['....dddd....','..dgggggdd..','dddddddddddd','..dkkkkkkd.y','..dkkkkkkd.y','...dddddd..y','..........yy'],
- brief:['...nnnn...','...n..n...','nnnnnnnnnn','nNNNNNNNNn','nNNNyyNNNn','nNNNNNNNNn','nNNNNNNNNn','nnnnnnnnnn'],
- palette:['..NNNNNN..','.NNrNNbNN.','NNNNNNNNNN','NyNNN..NNN','NNNN....NN','NGNNN..NN.','.NNNNNNN..','..NNNNN...'],
- window:['kkkkkkkkkkkk','kryGbbbbbbbk','kkkkkkkkkkkk','kwwwwwwwwwwk','kwllllwgggwk','kwllllwwwwwk','kwllllwgggwk','kwwwwwwwwwwk','kkkkkkkkkkkk'],
- laptop:['..kkkkkkkk..','..kllllllk..','..kllGllLk..','..kllllllk..','..kkkkkkkk..','kggggggggggk','kddddddddddk'],
- snake:['......GGG.','.....GkGGr','.....GGG..','..GGGGG...','.GG.......','.GGGGGG...','......GG..','GGGGGGG...'],
- arcade:['pppppppp','pyyyyyyp','pkkkkkkp','pkLlLlkp','pkllllkp','pkkkkkkp','pppppppp','pprpbppp','pppppppp','pp.kk.pp','pppppppp','pppppppp'],
- cone:['...oo...','...oo...','..owwo..','..oooo..','.owwwwo.','.oooooo.','oooooooo','kkkkkkkk'],
- sun:['...yyyy...','..yyyyyy..','.yyYYyyyy.','yyYYyyyyyy','yyyyyyyyyy','yyyyyyyyyy','yyyyyyyyyy','.yyyyyyyy.','..yyyyyy..','...yyyy...'],
- moon:['...mmmm...','..mmmm....','.mmmm.....','mmmm......','mmmm......','mmmm......','mmmmm.....','.mmmmm....','..mmmmmm..','...mmmm...'],
- cloud:['.....cccc.......','...cccccccc.cc..','.cccccccccccccc.','cccccccccccccccc','cccccccccccccccc','.CCCCCCCCCCCCCC.'],
- tree:['..GGGG..','.GGLGGG.','GGGGGLGG','GLGGGGGG','GGGGGGGG','.GGGGGG.','...nn...','...nn...','...nn...','...nn...','...nn...','...nn...'],
- /* seasonal ground props */
- snowman:['...kkk...','..kkkkk..','...SSS...','..SkSkS..','..SSSoo..','...SSS...','..rrrrr..','.SSSkSSS.','SSSSSSSSB','SSSSkSSSB','SSSSSSSSB','.SSSSSSB.'],
- snowpile:['..SSSS..','.SSSSSSB','SSSSSSSB'],
- tulips:['.P.....r.','PPP...rrr','PPP.Q.rrr','.G.QQQ.G.','.G..G..G.','GG..G.GG.','.G..GG.G.'],
- sunflower:['..yyy..','.yUUUy.','yUUUUUy','.yUUUy.','..yyy..','...G...','.GGG...','...G...','...GGG.','...G...','...G...'],
- mushroom:['..rrr..','.rwrrr.','rrrrwrr','rwrrrrr','..mmm..','..mmm..','..mmm..'],
- puddle:['..WWWWWW..','.WVWWWWVW.','WWWWWWWWWW'],
- leafpile:['...oR...','..oRyo..','.yRoyoRo','oyoRoyoR'],
- pumpkin:['...nG...','.oooooo.','ooRooRoo','oooooooo','ooRooRoo','.oooooo.'],
- diya:['...y...','..yYy..','...o...','NNNNNNN','.NnnnN.','..NNN..']
-};
-function hit(n,cx,cy,s,p){const R=SP[n],w=Math.max(...R.map(r=>r.length))*s+p*2,h=R.length*s+p*2;return `<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" fill="transparent"/>`}
-function spr(n,cx,cy,s,pal){const R=SP[n],w=Math.max(...R.map(r=>r.length))*s,h=R.length*s,x0=cx-w/2,y0=cy-h/2;let o='';R.forEach((r,j)=>{let i=0;while(i<r.length){const c=r[i];if(c==='.'){i++;continue}let k=i;while(k<r.length&&r[k]===c)k++;o+=`<rect x="${x0+i*s}" y="${y0+j*s}" width="${(k-i)*s}" height="${s}" fill="${(pal&&pal[c])||P[c]}"/>`;i=k}});return o}
+let moving=false,pending=null,trainDir=1,trainAng=0,trainSx=1;
 
 /* ======= Map drawing ======= */
 const pt=v=>typeof v==='string'?[D.st[v].x,D.st[v].y]:v;
@@ -162,19 +118,14 @@ function sendForm(n,e,m,out){const ok=$(n).value.trim()&&/\S+@\S+\.\S+/.test($(e
   $(out).textContent=ok?'Message ready! In the full build this goes straight to my inbox.':'Please fill in your name, a valid email and a message.';
   if(ok){S.f={};[n,e,m].forEach(i=>$(i).value='');beep(1319,.15);S.score+=300;hud()}}
 
-/* ======= HUD, coins, toast, sound ======= */
-function hud(){if($('stampN'))$('stampN').textContent=S.visited.length+'/'+Object.keys(D.st).length;$('score').textContent=String(S.score).padStart(6,'0');$('coins').textContent='×'+String(S.coins).padStart(2,'0');$('time').textContent=String(T).padStart(3,'0')}
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2800)}
-function beep(f,d){if(!S.sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function save(){try{localStorage.setItem('zm',JSON.stringify({night:S.night,sound:S.sound}))}catch(e){}}
-
-/* ======= Modes ======= */
+/* ======= Day and night ======= */
 function setNight(on){S.night=on;document.documentElement.classList.toggle('night',on);const b=$('nightBtn');b.innerHTML=on?ICON.sun:ICON.moon;b.setAttribute('aria-label',on?'Switch to day':'Switch to night');b.setAttribute('aria-pressed',on);const xb=$('xnight');if(xb)xb.textContent=on?'Light mode':'Dark mode';save()}
+/* ======= Express mode ======= */
 function setExpress(on){S.express=on;$('scenic').hidden=on;$('express').hidden=!on;$('chip').hidden=true;if(on)renderX();
   try{if(on)history.replaceState(null,'','#express');else if(location.hash==='#express')history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo(0,0)}
-/* ======= Smooth transitions =======
+/* ======= Smooth day/night =======
    toNight(): sunset/sunrise on the map (css/base.css + css/scenic.css), or a circle reveal from the button in Express (css/express.css).
-   toExpress(): the train wipe between the two views (css/extras.css). Reduced motion switches instantly. */
+   Reduced motion switches instantly. */
 function toNight(on,from){
   if(RM){setNight(on);return}
   const h=document.documentElement;
@@ -185,6 +136,7 @@ function toNight(on,from){
     vt.finished.finally(()=>h.classList.remove('vt-circle'));return}
   h.classList.remove('dn-anim');void h.offsetWidth;h.classList.add('dn-anim');setNight(on);
   clearTimeout(toNight.t);toNight.t=setTimeout(()=>h.classList.remove('dn-anim'),1700)}
+/* Train wipe between Scenic and Express (css/extras.css) */
 let wiping=false;
 function toExpress(on){
   if(RM||on===S.express){setExpress(on);return}
@@ -325,29 +277,12 @@ $('stage').onclick=()=>{beep(220,.12);toast('Stage 1-2 is locked. It opens when 
 const KC=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
 document.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;kp=k===KC[kp]?kp+1:(k===KC[0]?1:0);if(kp===KC.length){kp=0;if(S.express)return;boom();if(!S.kon){S.kon=1;S.score+=3000;hud()}toast('Konami code! +30 lives… well, +3000 points.')}});
 try{console.log('%cZych Metro','font:16px monospace;color:#ffcf4a;background:#1b1b2f;padding:4px 8px','\nPeeking under the hood? You\'re my kind of person. Say hi at '+D.email)}catch(e){}
-$('soundBtn').onclick=toggleSound;
 $('expBtn').onclick=()=>toExpress(true);
 document.querySelector('.linesel').onclick=e=>{const b=e.target.closest('button');if(b)focusLine(b.dataset.k===S.focus?'':b.dataset.k)};
 $('chipGo').onclick=()=>toExpress(true);
 $('chipX').onclick=()=>{$('chip').hidden=true};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='express'){setExpress(true);return}if(S.express)setExpress(false);if(BYSLUG[h]&&BYSLUG[h]!==S.at)go(BYSLUG[h])});
-setInterval(()=>{if(S.express)return;T--;if(T<=0){T=300;toast("Time's up! Short on time? Try the Express line.");if(!S.express)$('chip').hidden=false}hud()},1000);
-
-
-/* ======= Icons ======= */
-const pix=(d,c)=>`<svg viewBox="0 0 8 8" width="22" height="22" aria-hidden="true" shape-rendering="crispEdges"><path d="${d}" fill="${c}"/></svg>`;
-const ICON={moon:pix('M3 0h3v1H3zM2 1h2v1H2zM1 2h2v4H1zM2 6h2v1H2zM3 7h3v1H3zM6 6h1v1H6z','#3b3f8f'),sun:pix('M3 0h2v1H3zM3 7h2v1H3zM0 3h1v2H0zM7 3h1v2H7zM2 2h4v4H2zM1 1h1v1H1zM6 1h1v1H6zM1 6h1v1H1zM6 6h1v1H6z','#e09a00'),
-  son:pix('M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 2h1v1H5zM6 3h1v2H6zM5 5h1v1H5z','#1b1b2f'),soff:pix('M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 2h1v1H5zM7 2h1v1H7zM6 3h1v2H6zM5 5h1v1H5zM7 5h1v1H7z','#8a8f9c')};
-function setSoundUI(){const b=$('soundBtn');b.innerHTML=S.sound?ICON.son:ICON.soff;b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off')}
-function toggleSound(){S.sound=!S.sound;setSoundUI();beep(880,.08);save()}
-
-/* ======= Station links ======= */
-const slug=id=>(D.st[id].slug||D.st[id].name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const BYSLUG={};for(const id in D.st)BYSLUG[slug(id)]=id;
-function setHash(h){if(S.express)return;try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
-function share(id){const h=slug(id);let framed=true;try{framed=window.top!==window.self}catch(e){}
-  if(!framed&&navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>toast('Link copied! It opens straight at '+D.st[id].name+'.'),()=>toast('Copy the link from your address bar: it ends in #'+h))}
-  else toast('This stop has its own link: add #'+h+' to the end of the site address.')}
+setInterval(()=>{if(S.express)return;V.T--;if(V.T<=0){V.T=300;toast("Time's up! Short on time? Try the Express line.");if(!S.express)$('chip').hidden=false}hud()},1000);
 
 /* ======= Journey planner (search) ======= */
 const TAGS=[...new Set(Object.values(D.st).flatMap(t=>t.tags||[]))].sort((a,b)=>a.localeCompare(b));
@@ -374,10 +309,10 @@ function tourNext(id){if(!S.touring||TOUR[tourI]!==id)return;clearTimeout(tourT)
 $('tourBtn').onclick=()=>S.touring?stopTour():startTour();
 document.querySelector('.mapwrap').addEventListener('pointerdown',e=>{if(S.touring&&e.isTrusted&&!e.target.closest('#tourpill'))stopTour()},true);
 
-/* ======= Modals: passport, boarding pass, shortcuts ======= */
 /* ======= Station icon easter eggs ======= */
 const IL={arcade:'Play the arcade game',brief:'Open my résumé',snake:'Play Snake',palette:'Splash some paint',floppy:'Save the game',trophy:'Celebrate the hackathon',cap:'Toss the graduation cap',laptop:'Run some code',window:'Open dev tools',cone:'Poke the traffic cone'};
 const SN={iv:0,hi:0};try{SN.hi=+localStorage.getItem('zmSnake')||0}catch(e){}
+onCloseM(()=>{if(SN.iv){clearInterval(SN.iv);SN.iv=0}}); /* stop Snake when its window closes */
 const FXL=document.createElement('div');FXL.className='fxl';FXL.setAttribute('aria-hidden','true');document.body.appendChild(FXL);
 function replay(el,c){el.classList.remove(c);void el.getBBox();el.classList.add(c)}
 function iconEgg(el){const k=['snake','palette','floppy','trophy','cap','laptop','window','cone'].find(c=>el.classList.contains(c));if(!k)return;
@@ -422,9 +357,7 @@ function drawSnake(msg){const c=$('snC');if(!c)return;const x=c.getContext('2d')
   if(msg){x.textAlign='center';x.font='16px "Press Start 2P", monospace';x.fillText(msg,160,166)}}
 document.addEventListener('keydown',e=>{if(!SN.iv||$('mdl').hidden)return;const k=e.key.length===1?e.key.toLowerCase():e.key;const m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[k];if(!m)return;e.preventDefault();e.stopImmediatePropagation();setDir(...m)},true);
 
-function openM(title,html){closeCard(true);closePlanner();$('mdlT').textContent=title;$('mdlB').innerHTML=html;$('mdl').hidden=false;$('mdlX').focus()}
-function closeM(){if(SN.iv){clearInterval(SN.iv);SN.iv=0}if(!$('mdl').hidden)$('mdl').hidden=true}
-$('mdlX').onclick=closeM;$('mdl').addEventListener('click',e=>{if(e.target===$('mdl'))closeM()});
+/* ======= Passport and boarding pass ======= */
 const TOT=()=>Object.keys(D.st).length;
 function stamped(id){const n=S.visited.length;if(n===TOT()){S.score+=2000;hud();boom();toast('Passport complete! +2000 · your boarding pass is unlocked.')}else toast('Stamp collected: '+D.st[id].name+' · '+n+'/'+TOT())}
 function openPassport(){const n=S.visited.length,ids=Object.keys(D.st);
@@ -438,14 +371,17 @@ function openPass(){const sk=Object.values(D.st).filter(t=>t.line==='s').map(t=>
   <div class="pf"><div><span>Passenger</span><b>${esc(D.name)}</b></div><div><span>Class</span><b>Scenic &amp; Express</b></div><div><span>From</span><b>${esc(D.st.c12.name)}</b></div><div><span>To</span><b>Your team</b></div><div style="grid-column:1/-1"><span>Route</span><b>${esc(sk)}</b></div><div style="grid-column:1/-1"><span>Role</span><b>${esc(D.role)}</b></div></div>
   <div class="pstub"><div><span style="font:600 14px var(--pf);color:#5a5f73">Gate</span><br><b style="font:800 22px var(--rd)">Contact</b></div><svg viewBox="0 0 ${x} 40" width="100%" height="46" preserveAspectRatio="none" aria-hidden="true">${bars}</svg><a class="pxbtn express-btn" href="${D.resume}">Download résumé</a></div></div>
   <p class="note">Tip: open Express mode and print the page for a one-page résumé.</p>`)}
+$('passBtn').onclick=openPassport;
+/* ======= Keyboard shortcuts ======= */
 function openKeys(){openM('Keyboard shortcuts',`<dl class="keys">${[['/','Search stops'],['T','Start or stop the tour'],['P','Open your passport'],['N','Day or night'],['M','Sound on or off'],['E','Express mode'],['?','This list'],['Esc','Close whatever is open']].map(([k,v])=>`<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join('')}</dl><p class="note">There might be one more secret code. Old gamers will know it.</p>`)}
-$('passBtn').onclick=openPassport;$('keysBtn').onclick=openKeys;
+$('keysBtn').onclick=openKeys;
 document.addEventListener('keydown',e=>{const tg=e.target;if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||!$('arc').hidden)return;
   const k=e.key;if(k==='/'){e.preventDefault();if(!S.express)openPlanner()}else if(k==='?'){openKeys()}else if(k==='n')toNight(!S.night);else if(k==='m')toggleSound();else if(k==='e')toExpress(!S.express);
   else if(S.express)return;else if(k==='t')S.touring?stopTour():startTour();else if(k==='p')openPassport()});
 
-/* ======= Ticker, departures board, reviews ======= */
+/* ======= Ticker ======= */
 $('tk').innerHTML=[...D.ticker,...D.ticker].map(t=>`<span>▸ ${esc(t)}</span>`).join('');
+/* ======= Departures board and reviews ======= */
 $('board').innerHTML=`<div class="brow h" role="row"><span role="columnheader">Destination</span><span role="columnheader">Details</span><span role="columnheader">Status</span></div>`+D.activity.map(([a,b,c])=>`<div class="brow" role="row"><span class="cell" role="cell" data-t="${esc(a)}"></span><span class="cell v" role="cell" data-t="${esc(b)}"></span><span class="cell s" role="cell" data-t="${esc(c)}"></span></div>`).join('');
 function flap(el){const t=el.dataset.t,A='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';if(RM){el.textContent=t;return}let f=0;const n=Math.min(t.length,18)+6;
   const iv=setInterval(()=>{f++;const done=Math.floor(f/n*t.length);el.textContent=t.slice(0,done)+[...t.slice(done)].map(ch=>ch===' '?' ':A[Math.floor(Math.random()*A.length)]).join('');if(f>=n){clearInterval(iv);el.textContent=t}},50)}
@@ -547,6 +483,7 @@ if(matchMedia('(pointer: fine)').matches&&!RM){
   document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&S.express){tx=ty=0;if(!xraf)xraf=requestAnimationFrame(drift)}});
 }
 
+/* ======= Résumé ======= */
 function askResume(){const none=!D.resume||D.resume==='#';
   openM('Open my résumé?',`<p>It opens in a new tab, so the map stays right where you left it.</p>${none?'<p class="note">The résumé link isn\'t added yet: put it in the resume field of the data block.</p>':''}<div class="cact"><a class="pxbtn express-btn" id="resGo" href="${D.resume}" target="_blank" rel="noopener">Open résumé ↗</a><button class="pxbtn" id="resNo">Stay on the map</button></div>`);
   $('resNo').onclick=closeM;$('resGo').onclick=()=>setTimeout(closeM,150);beep(660,.08)}
@@ -576,3 +513,5 @@ function boot(saved){
   window.claude?.hot?.snapshot?.(()=>S);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+
+export { closeCard, closePlanner };
