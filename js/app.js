@@ -1,6 +1,6 @@
 /* Zych Metro app: entry point, loaded by index.html as an ES module. The parts already split out live in js/core/ and js/features/ and js/map/;
    this file holds the rest until it moves out too (see ARCHITECTURE.md) and starts everything with boot(). */
-import { D, S, V, save, tour } from './core/state.js';
+import { D, S, V, save } from './core/state.js';
 import { $, RM, esc } from './core/utils.js';
 import { spr } from './core/sprites.js';
 import { ICON } from './core/icons.js';
@@ -11,6 +11,8 @@ import { BYSLUG } from './core/links.js';
 import { pt, draw } from './map/map.js';
 import { train, place, go } from './map/train.js';
 import { closeCard, card, sendForm } from './features/station-board.js';
+import { openPlanner, closePlanner } from './features/search.js';
+import { startTour, stopTour } from './features/tour.js';
 import './map/parallax.js';
 
 /* ======= Day and night ======= */
@@ -167,31 +169,6 @@ $('chipGo').onclick=()=>toExpress(true);
 $('chipX').onclick=()=>{$('chip').hidden=true};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='express'){setExpress(true);return}if(S.express)setExpress(false);if(BYSLUG[h]&&BYSLUG[h]!==S.at)go(BYSLUG[h])});
 setInterval(()=>{if(S.express)return;V.T--;if(V.T<=0){V.T=300;toast("Time's up! Short on time? Try the Express line.");if(!S.express)$('chip').hidden=false}hud()},1000);
-
-/* ======= Journey planner (search) ======= */
-const TAGS=[...new Set(Object.values(D.st).flatMap(t=>t.tags||[]))].sort((a,b)=>a.localeCompare(b));
-function openPlanner(){closeCard(true);stopTour();closeM();$('planner').hidden=false;$('q').value='';runQ('');$('q').focus()}
-function closePlanner(){if($('planner').hidden)return;$('planner').hidden=true;$('map').classList.remove('search');document.querySelectorAll('#map .hit').forEach(e=>e.classList.remove('hit'))}
-function runQ(raw){const q=raw.trim().toLowerCase();
-  const ids=q?Object.keys(D.st).filter(id=>{const t=D.st[id];return [t.name,t.title,t.text,...(t.tags||[])].join(' ').toLowerCase().includes(q)}):[];
-  $('map').classList.toggle('search',!!q);
-  document.querySelectorAll('#map [data-sid]').forEach(e=>e.classList.toggle('hit',ids.includes(e.dataset.sid)));
-  $('pltags').innerHTML=q?'':TAGS.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('');
-  $('plres').innerHTML=!q?'':ids.length?ids.map(id=>{const t=D.st[id];return `<li><button data-r="${id}"><i style="background:${D.lines[t.line][1]}"></i><span><b>${esc(t.name)}</b> · ${esc(t.title)}</span><small>${esc(D.lines[t.line][0])}</small></button></li>`}).join(''):`<li class="note">No stops match “${esc(raw.trim())}”. Try a skill like React or Python.</li>`}
-$('findBtn').onclick=openPlanner;$('plX').onclick=closePlanner;
-$('q').addEventListener('input',e=>runQ(e.target.value));
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('plres').querySelector('[data-r]');if(b)b.click()}});
-$('pltags').onclick=e=>{const b=e.target.closest('[data-t]');if(b){$('q').value=b.dataset.t;runQ(b.dataset.t);$('q').focus()}};
-$('plres').onclick=e=>{const b=e.target.closest('[data-r]');if(b){const id=b.dataset.r;closePlanner();go(id)}};
-
-/* ======= Auto-ride tour ======= */
-const TOUR=tour; /* stop order lives in data/tour.js */let tourI=0,tourT=0;
-function updPill(){$('tourpill').innerHTML=`<span>Tour · stop ${tourI+1} of ${TOUR.length}</span><button class="pxbtn" id="tourStop">Stop</button>`;$('tourStop').onclick=()=>stopTour()}
-function startTour(){closePlanner();closeM();S.touring=true;tourI=0;$('tourBtn').textContent='Stop the tour';$('tourpill').hidden=false;updPill();go(TOUR[0])}
-function stopTour(msg){if(!S.touring)return;S.touring=false;clearTimeout(tourT);$('tourpill').hidden=true;$('tourBtn').textContent='Take the tour';if(msg)toast(msg)}
-function tourNext(id){if(!S.touring||TOUR[tourI]!==id)return;clearTimeout(tourT);tourT=setTimeout(()=>{if(!S.touring)return;tourI++;if(tourI>=TOUR.length){stopTour('Tour complete! That was the whole network.');return}updPill();go(TOUR[tourI])},RM?7000:5500)}
-$('tourBtn').onclick=()=>S.touring?stopTour():startTour();
-document.querySelector('.mapwrap').addEventListener('pointerdown',e=>{if(S.touring&&e.isTrusted&&!e.target.closest('#tourpill'))stopTour()},true);
 
 /* ======= Station icon easter eggs ======= */
 const IL={arcade:'Play the arcade game',brief:'Open my résumé',snake:'Play Snake',palette:'Splash some paint',floppy:'Save the game',trophy:'Celebrate the hackathon',cap:'Toss the graduation cap',laptop:'Run some code',window:'Open dev tools',cone:'Poke the traffic cone'};
@@ -398,4 +375,4 @@ function boot(saved){
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 
-export { IL, closePlanner, tourNext, stamped, SEASON, TREE_PAL, groundDecor, season, askResume };
+export { IL, stamped, SEASON, TREE_PAL, groundDecor, season, askResume };
