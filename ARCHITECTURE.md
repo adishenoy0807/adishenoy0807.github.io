@@ -10,10 +10,10 @@ The site started life as one big `index.html`. It is being split into small, cle
 |---|---|---|
 | 1 | 22 Dec 2026 | Site goes live as a single file, plus docs ✅ |
 | 2 | 23 Dec 2026 | Styles → `css/`, content → `data/`, script → `js/app.js` module ✅ |
-| 3 | 24 Dec 2026 | Scenic route features → `js/core/`, `js/map/`, `js/features/` |
+| 3 | 24 Dec 2026 | Scenic route features → `js/core/`, `js/map/`, `js/features/` ✅ |
 | 4 | 25 Dec 2026 | Easter eggs, mini-games, Express → `js/eggs/`, `js/games/`, `js/express/`; `js/main.js` becomes the entry point |
 
-## Current layout (stage 2)
+## Current layout (stage 3)
 
 ```
 index.html      page layout only: links the CSS files and loads js/app.js
@@ -34,7 +34,32 @@ data/
   seasons.js      seasonal effect per month, festive-lights months
   tour.js         auto-ride tour order
 js/
-  app.js          all behaviour, as one ES module (split up in stages 3 and 4)
+  app.js          entry point: easter eggs, Metro Dash, Snake, Express mode and boot() (these move out in stage 4)
+  core/
+    state.js        content D (built from data/), tracks L, visitor progress S, runtime values V, save()
+    utils.js        $ (element by id), RM (reduced motion?), esc (escape HTML)
+    sprites.js      pixel palette P, sprites SP, spr() and hit()
+    icons.js        HUD button icons (sun, moon, sound on/off)
+    sound.js        beep(), sound on/off button
+    hud.js          hud() score/coins/timer/passport counter, toast()
+    modal.js        shared pop-up window: openM(), closeM(), onCloseM() clean-up hooks
+    links.js        station links: slug(), BYSLUG, setHash(), share()
+  map/
+    map.js          draw() builds the whole map SVG, focusLine() highlights a line
+    train.js        train sprite, place() with tilt, route(), go() eased ride, arrive()
+    parallax.js     sky layers drift with the cursor
+  features/
+    station-board.js  card(), closeCard(), sendForm() contact form
+    search.js         journey planner: openPlanner(), runQ()
+    tour.js           auto-ride tour: startTour(), tourNext(), stopTour()
+    passport.js       stamps, openPassport(), boarding pass openPass()
+    shortcuts.js      shortcut keys and openKeys()
+    ticker.js         "Now boarding" ticker
+    departures-board.js  departures board with split-flap flap(), clock, reviews
+    day-night.js      setNight(), toNight() sunset/sunrise and circle reveal
+    seasonal.js       SEASON, LIGHTS, season() map effect, TREE_PAL, DECOR + groundDecor(), DFX + depFx() departures canvas
+    splash.js         route chooser on arrival
+    resume.js         askResume()
 .nojekyll       tells GitHub Pages to serve files as they are
 .gitattributes  keeps line endings the same (LF) on every computer
 .editorconfig   shared editor settings: UTF-8, 2-space indent, final newline
@@ -56,37 +81,27 @@ Inside `index.html`, in order:
 | Overlays | Toast, Metro Dash arcade dialog, general modal (`#mdl`), splash screen / route chooser (Scenic or Express), "Take the Express" chip |
 | `<script type="module">` | Loads `js/app.js` |
 
-`js/app.js` imports the `data/` files, builds the content object `D` and the tracks `L` from them, then runs the features, each under a `/* ======= Name ======= */` banner.
+`js/app.js` is the entry point. It imports the files above, so each one loads in turn and sets up its buttons and listeners,
+and then `boot()` restores preferences, follows a deep link such as `#python` or `#express`, draws the map and starts everything.
 Module scripts run after the page has been read, so every element already exists when the script starts.
 
-Script sections and their main functions:
+How the files talk to each other:
+- Each file `export`s what others need and `import`s what it uses, e.g. `map.js` imports `train()` from `train.js`.
+- Shared values that change live in objects so every file sees the same thing: `S` (progress, mode, sound…) and `V` (the HUD timer).
+- The pop-up window doesn't know about Snake: Snake registers its clean-up with `onCloseM()`.
+- A few Scenic files still call into `js/app.js` for the parts that move in stage 4 (`setExpress()`, `toExpress()`, `boom()`, the icon labels `IL`).
+
+Still in `js/app.js` until stage 4:
 
 | Section | Main functions |
 |---|---|
-| Content / Track layout | `D` (all content, built from `data/`), `L` (tracks, from `data/lines.js`) |
-| Pixel sprites | `P` palette, `SP` sprites, `spr()` draws a sprite as SVG rects, `hit()` click area |
-| Map drawing | `draw()` builds the whole map SVG, `focusLine()` dims other lines, `ks()` |
-| Train | `train()` sprite (normal / bullet), `place()` |
-| Riding | `route()` shortest path, `go()` animates the ride, `arrive()` stamps, scores and opens the board |
-| Station board | `card()`, `closeCard()`, `sendForm()` contact form |
-| HUD, toast, sound | `hud()`, `toast()`, `beep()`, `save()` |
-| Modes | `setNight()`, `setExpress()`, `renderX()` builds Express mode |
+| Express mode | `setExpress()`, `toExpress()` train wipe, `renderX()` builds Express mode, backdrop drift |
 | Easter egg: all coins | `celebrate()`, `newRound()`, `respawnCoin()`, `boom()` fireworks |
-| Cursor parallax | `par()` |
 | Arcade: Metro Dash | `openGame()`, `startGame()`, `stepGame()`, `drawGame()` |
-| Events | `act()` handles every map click (stations, coins, bricks, question block, train, sun/moon, icons), Konami code, timer |
-| Icons | Day/night and sound button icons |
-| Station links | `slug()`, `BYSLUG`, `setHash()`, `share()`: deep links like `#python` |
-| Journey planner | Search: `openPlanner()`, `runQ()` |
-| Auto-ride tour | `TOUR` (from `data/tour.js`), `startTour()`, `tourNext()` |
-| Station icon easter eggs | `iconEgg()` plus `paint()`, `saveGame()`, `confetti()`, `terminal()`, `inspect()` |
+| Events | `act()` handles every map click (stations, coins, bricks, question block, train, sun/moon, icons), Escape, Konami code, timer, console message |
+| Station icon easter eggs | `IL` labels, `iconEgg()` plus `paint()`, `saveGame()`, `confetti()`, `terminal()`, `inspect()` |
 | Snake | `openSnake()`, `tickSnake()`, `drawSnake()` |
-| Modals | `openM()`/`closeM()`, passport `openPassport()`, boarding pass `openPass()`, shortcuts `openKeys()` |
-| Ticker, departures board, reviews | Ticker fill, split-flap `flap()`, clock |
-| Seasonal touches | `SEASON` (from `D.seasons` by month, `D.season`, or `?season=` in the URL), `LIGHTS` (from `D.lightsMonths`), `SEASON_COLS`. `season()` draws the map effect (snow, petals, fireflies, rain, leaves, lights). The `s-<season>` class on `<html>` recolours the grass/ground in CSS; `TREE_PAL` recolours the trees (via `spr()`'s palette argument) and `DECOR` + `groundDecor()` place the seasonal ground props (snowman, tulips, sunflowers, puddles, mushrooms, leaf piles, pumpkin, diyas). `DFX` + `depFx()` run the interactive departures canvas for every season (piles, puddles, cursor reactions); `depSeason()` picks it or a still fallback for reduced motion. Express backdrop variants are in `renderX()`. |
-| Express backdrop | Mouse-follow drift of the snow/lights behind Express |
-| Résumé | `askResume()` |
-| Splash / boot | `splash()` route chooser: once per visit (sessionStorage `zmRoute`), skipped for deep links; S/Esc = Scenic, E = Express. `boot()` restores preferences, deep link, starts everything |
+| Boot | `boot()` |
 
 ## Target layout (after stage 4)
 

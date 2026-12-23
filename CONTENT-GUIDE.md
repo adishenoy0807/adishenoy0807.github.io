@@ -101,7 +101,7 @@ export const lightsMonths = [10, 11];
 | `''` | Nothing | The normal green grass and trees | Nothing |
 
 In festive-lights months, small flickering diya lamps also sit on the ground.
-The ground props and their positions are in `DECOR` (seasonal section of `js/app.js`) if you want to move or swap them.
+The ground props and their positions are in `DECOR` in `js/features/seasonal.js` if you want to move or swap them.
 
 - `lightsMonths` lists months (1 = January … 12 = December) that also get festive string lights across the top of the map and the departures board.
 - **Preview any season** without editing anything: add `?season=rain` (or `petals`, `fireflies`, `leaves`, `snow`, `lights`) to the address, e.g. `https://adishenoy0807.github.io/?season=leaves`.
