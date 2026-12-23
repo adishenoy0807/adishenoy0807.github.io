@@ -1,13 +1,13 @@
 /* Zych Metro app: entry point, loaded by index.html as an ES module. The parts already split out live in js/core/, js/map/ and js/features/;
    this file holds the rest until it moves out too (see ARCHITECTURE.md) and starts everything with boot(). */
-import { D, S, V } from './core/state.js';
+import { D, S, V, loadSaved } from './core/state.js';
 import { $, RM, esc } from './core/utils.js';
 import { beep, setSoundUI } from './core/sound.js';
 import { hud, toast } from './core/hud.js';
 import { openM, closeM, onCloseM } from './core/modal.js';
 import { BYSLUG } from './core/links.js';
 import { pt, draw } from './map/map.js';
-import { train, place, go } from './map/train.js';
+import { train, place, go, dropRide } from './map/train.js';
 import { closeCard, card, sendForm } from './features/station-board.js';
 import { closePlanner } from './features/search.js';
 import { stopTour } from './features/tour.js';
@@ -20,10 +20,11 @@ import './features/passport.js';
 import './features/shortcuts.js';
 import './features/ticker.js';
 import './features/departures-board.js';
-import './features/hint.js';
+import { hideHint } from './features/hint.js';
 
 /* ======= Express mode ======= */
-function setExpress(on){S.express=on;$('scenic').hidden=on;$('express').hidden=!on;$('chip').hidden=true;if(on)renderX();
+/* Going to Express stops the tour, closes whatever is open and drops any queued ride; a ride under way finishes silently */
+function setExpress(on){if(on){stopTour();closeM();closePlanner();closeCard(true);closeGame();hideHint();dropRide()}S.express=on;$('scenic').hidden=on;$('express').hidden=!on;$('chip').hidden=true;if(on)renderX();
   try{if(on)history.replaceState(null,'','#express');else if(location.hash==='#express')history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo(0,0)}
 /* Train wipe between Scenic and Express (css/extras.css) */
 let wiping=false;
@@ -106,10 +107,12 @@ const G={on:false,raf:0,hi:0};
 try{G.hi=+localStorage.getItem('zmArcade')||0}catch(e){}
 function resetGame(){Object.assign(G,{y:0,vy:0,obs:[],t:0,sc:0,spd:4,next:50})}
 function openGame(){G.prev=document.activeElement;$('arc').hidden=false;resetGame();G.on=false;$('arcGo').textContent='Start';drawGame('PRESS START');$('arcGo').focus();beep(660,.08)}
-function closeGame(){G.on=false;cancelAnimationFrame(G.raf);$('arc').hidden=true;G.prev?.focus?.()}
+function closeGame(){if($('arc').hidden)return;G.on=false;cancelAnimationFrame(G.raf);$('arc').hidden=true;G.prev?.focus?.()}
 function startGame(){resetGame();G.on=true;$('arcGo').textContent='Restart';$('arcN').textContent='Space, ↑ or tap to jump. High score: '+G.hi;let last=performance.now();cancelAnimationFrame(G.raf);
   const loop=now=>{if(!G.on)return;const k=Math.min(3,(now-last)/16.67);last=now;stepGame(k);if(G.on){drawGame();G.raf=requestAnimationFrame(loop)}};G.raf=requestAnimationFrame(loop)}
-function jump(){if(!G.on){startGame();return}if(G.y===0){G.vy=10.5;beep(660,.05)}}
+/* After a crash, ignore start/jump input for 700ms so the final score stays readable */
+const cooling=()=>performance.now()-(G.overAt||0)<700;
+function jump(){if(!G.on){if(!cooling())startGame();return}if(G.y===0){G.vy=10.5;beep(660,.05)}}
 function stepGame(k){G.vy-=.55*k;G.y=Math.max(0,G.y+G.vy*k);if(G.y===0&&G.vy<0)G.vy=0;G.t+=k;G.spd=4+G.t/700;G.next-=k;
   if(G.next<=0){const r=Math.random();if(r<.3)G.obs.push({x:480,c:1,y:84+Math.floor(Math.random()*3)*14});else G.obs.push({x:480,w:r<.75?16:32});G.next=45+Math.random()*55-Math.min(20,G.t/200)}
   G.obs.forEach(o=>o.x-=G.spd*k);G.obs=G.obs.filter(o=>o.x>-40&&!o.gone);
@@ -117,7 +120,7 @@ function stepGame(k){G.vy-=.55*k;G.y=Math.max(0,G.y+G.vy*k);if(G.y===0&&G.vy<0)G
   for(const o of G.obs){if(o.c){if(o.x<90&&o.x+12>40&&bot>o.y&&top<o.y+12){o.gone=1;G.sc+=10;beep(1319,.06)}}
     else if(o.x<86&&o.x+o.w>46&&G.y<20){over();return}}
   G.score=Math.floor(G.t/6)+G.sc}
-function over(){G.on=false;beep(200,.25);const s=G.score||0;let m='Game over! Score '+s+'.';
+function over(){G.on=false;G.overAt=performance.now();beep(200,.25);const s=G.score||0;let m='Game over! Score '+s+'.';
   if(s>G.hi){G.hi=s;m+=' New high score!';try{localStorage.setItem('zmArcade',s)}catch(e){}}
   S.score+=s*10;hud();$('arcN').textContent=m+' +'+s*10+' points added to your 1UP.';drawGame('GAME OVER')}
 function drawGame(msg){const c=$('arcC'),x=c.getContext('2d'),n=S.night;
@@ -132,10 +135,10 @@ function drawGame(msg){const c=$('arcC'),x=c.getContext('2d'),n=S.night;
     else for(let p=0;p<o.w;p+=16){const cx=o.x+p;x.fillStyle='#f08a24';x.fillRect(cx+6,150,4,4);x.fillRect(cx+4,154,8,4);x.fillRect(cx+2,160,12,4);x.fillRect(cx,164,16,4);x.fillStyle='#fff';x.fillRect(cx+3,158,10,2);x.fillStyle='#1b1b2f';x.fillRect(cx,168,16,2)}}
   x.fillStyle=n?'#f4f1ff':'#1b1b2f';x.font='12px "Press Start 2P", monospace';x.textAlign='right';x.fillText(String(G.score||0).padStart(5,'0'),470,22);x.textAlign='left';x.fillText('HI '+String(G.hi).padStart(5,'0'),10,22);
   if(msg){x.textAlign='center';x.font='16px "Press Start 2P", monospace';x.fillText(msg,240,100)}}
-$('arcGo').onclick=startGame;$('arcX').onclick=closeGame;
+$('arcGo').onclick=()=>{if(!cooling())startGame()};$('arcX').onclick=closeGame;
 $('arcC').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 $('arc').addEventListener('click',e=>{if(e.target===$('arc'))closeGame()});
-document.addEventListener('keydown',e=>{if($('arc').hidden)return;if(e.key==='Escape')closeGame();else if((e.key===' '||e.key==='ArrowUp')&&e.target!==$('arcX')){e.preventDefault();jump()}});
+document.addEventListener('keydown',e=>{if($('arc').hidden)return;if(e.key==='Escape')closeGame();else if((e.key===' '||e.key==='ArrowUp')&&e.target!==$('arcX')){e.preventDefault();if(e.repeat&&!G.on)return;jump()}});   /* a held key never restarts */
 
 /* ======= Events ======= */
 function act(e){const st=e.target.closest('.st'),cn=e.target.closest('.coin'),qb=e.target.closest('.qb');
@@ -218,11 +221,11 @@ if(matchMedia('(pointer: fine)').matches&&!RM){
 }
 
 function boot(saved){
-  let pref={};try{pref=JSON.parse(localStorage.getItem('zm')||'{}')}catch(e){}
+  const pref=loadSaved();   /* checked saved data: only the parts that are valid */
   Object.assign(S,saved||{});
+  if(!saved){if(pref.visited)S.visited=pref.visited;if(pref.score!==undefined)S.score=pref.score;if(pref.coins!==undefined)S.coins=pref.coins;if(pref.sound!==undefined)S.sound=pref.sound}
   if(!saved||saved.night===undefined)S.night=pref.night??true; /* night mode by default; a visitor's own day/night choice is remembered */
   S.touring=false;const deep=BYSLUG[location.hash.slice(1)];if(deep)S.at=deep;
-  if(pref.sound)S.sound=false;
   draw();setNight(S.night);setSoundUI();hud();
   if(S.got.length>=11)roundT=setTimeout(newRound,8000);else S.got.forEach((i,n)=>respawnCoin(i,15000+n*700));
   setExpress(location.hash==='#express'||!!(saved&&saved.express));

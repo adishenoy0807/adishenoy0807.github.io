@@ -12,11 +12,12 @@ function showHint(){
   document.querySelector('.mapwrap').appendChild(el);
   try{localStorage.setItem('zmHint','1')}catch(e){}
   $('hintOk').onclick=hideHint;setTimeout(hideHint,16000);
-  const iv=setInterval(()=>{if(!$('hint')){clearInterval(iv);return}if(S.express||S.touring)hideHint()},400)}
-/* Wait until the visitor is actually looking at the map (route chooser closed, no tour, no pop-up) for 3 seconds */
+  const iv=setInterval(()=>{if(!$('hint')){clearInterval(iv);return}if(!clear())hideHint()},300)}
+/* Nothing else in the way: Scenic route, no tour, and no route chooser, station card, search panel, pop-up or arcade game open */
+const clear=()=>!S.express&&!S.touring&&$('splash').hidden&&$('card').hidden&&$('planner').hidden&&$('mdl').hidden&&$('arc').hidden;
+/* Wait until the visitor has been looking at the clear map for 3 seconds */
 if(D.secretsHint&&!seen()){
   let calm=0;const iv=setInterval(()=>{
-    const ready=!S.express&&!S.touring&&$('splash').hidden&&$('mdl').hidden&&!document.hidden;
-    calm=ready?calm+1:0;if(calm>=6){clearInterval(iv);showHint()}},500)}
+    calm=clear()&&!document.hidden?calm+1:0;if(calm>=6){clearInterval(iv);showHint()}},500)}
 
 export { showHint, hideHint };

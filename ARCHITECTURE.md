@@ -36,11 +36,11 @@ data/
 js/
   app.js          entry point: easter eggs, Metro Dash, Snake, Express mode and boot() (these move out in stage 4)
   core/
-    state.js        content D (built from data/), tracks L, visitor progress S, runtime values V, save()
+    state.js        content D (built from data/), tracks L, visitor progress S, runtime values V, save() and loadSaved()
     utils.js        $ (element by id), RM (reduced motion?), esc (escape HTML)
     sprites.js      pixel palette P, sprites SP, spr() and hit()
     icons.js        HUD button icons (sun, moon, sound on/off)
-    sound.js        beep(), sound on/off button
+    sound.js        beep() (silent until the visitor's first click, tap or key press), sound on/off button
     hud.js          hud() score/coins/timer/passport counter, toast()
     modal.js        shared pop-up window: openM(), closeM(), onCloseM() clean-up hooks
     links.js        station links: slug(), BYSLUG, setHash(), share()
@@ -89,6 +89,11 @@ Module scripts run after the page has been read, so every element already exists
 How the files talk to each other:
 - Each file `export`s what others need and `import`s what it uses, e.g. `map.js` imports `train()` from `train.js`.
 - Shared values that change live in objects so every file sees the same thing: `S` (progress, mode, sound…) and `V` (the HUD timer).
+- Saved between visits in localStorage `zm`: day/night, sound, visited stations, score and coins, with a format version `v`.
+  `save()` runs from `hud()` and only writes when something changed; `loadSaved()` ignores anything missing, corrupt,
+  outdated or for stations that no longer exist. (`zmHint`, `zmArcade` and `zmSnake` hold the hint and high scores; `zmRoute` in sessionStorage
+  means the route chooser was already shown this visit.)
+- Switching to Express (`setExpress()`) stops the tour, closes anything open and drops a queued ride; a ride under way finishes quietly.
 - The pop-up window doesn't know about Snake: Snake registers its clean-up with `onCloseM()`.
 - A few Scenic files still call into `js/app.js` for the parts that move in stage 4 (`setExpress()`, `toExpress()`, `boom()`, the icon labels `IL`).
 

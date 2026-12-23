@@ -25,6 +25,7 @@ const tiltOf=([x1,y1],[x2,y2],dir)=>{const a=Math.atan2(y2-y1,x2-x1)*180/Math.PI
 const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 function route(a,b){const prev={[a]:null},q=[a];while(q.length){const c=q.shift();if(c===b)break;(ADJ[c]||[]).forEach(n=>{if(!(n in prev)){prev[n]=c;q.push(n)}})}const p=[];for(let c=b;c;c=prev[c])p.unshift(c);return p}
 function go(id){
+  if(S.express){pending=null;return}   /* no rides while Express is showing */
   if(moving){pending=id;return}
   if(id===S.at){arrive(id);return}
   const path=route(S.at,id).map(i=>[D.st[i].x,D.st[i].y]);
@@ -46,15 +47,18 @@ function go(id){
   let s=0,last=performance.now();
   const step=now=>{const dt=Math.min(now-last,50);last=now;
     s+=dt*.5*(.28+.72*smooth(Math.min(s,total-s)/ends));
-    if(s>=total-.5){trainAng=0;trainDir=dirs[n-1];trainSx=trainDir;place(...path[n]);moving=false;S.at=id;arrive(id);if(pending&&pending!==id){const m=pending;pending=null;go(m)}else pending=null;return}
+    if(s>=total-.5){trainAng=0;trainDir=dirs[n-1];trainSx=trainDir;place(...path[n]);moving=false;S.at=id;if(S.express){pending=null;arrive(id,true);return}arrive(id);if(pending&&pending!==id){const m=pending;pending=null;go(m)}else pending=null;return}
     const [x,y,t,f]=pose(s);trainAng=t;trainSx=f;trainDir=f<0?-1:1;place(x,y);requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
-function arrive(id){
-  if(!S.visited.includes(id)){S.visited.push(id);S.score+=100;document.querySelector(`.st[data-id="${id}"]`)?.classList.add('seen');stamped(id)}
+/* quiet: the visitor switched to Express mid-ride, so record the stop without a toast, sound or station card */
+function arrive(id,quiet){
+  if(!S.visited.includes(id)){S.visited.push(id);S.score+=100;document.querySelector(`.st[data-id="${id}"]`)?.classList.add('seen');if(!quiet)stamped(id)}
+  if(quiet){hud();save();return}
   beep(784,.08);setTimeout(()=>beep(1047,.12),90);hud();card(id);save();tourNext(id);
 }
+function dropRide(){pending=null}
 function nextOf(id){const l=L.find(l=>l.k===D.st[id].line),ids=l.pts.filter(v=>typeof v==='string');return ids[(ids.indexOf(id)+1)%ids.length]}
 function lineIds(k){const o=[];L.filter(l=>l.k===k||(k==='p'&&l.k==='u')).forEach(l=>l.pts.forEach(v=>{if(typeof v==='string'&&!o.includes(v))o.push(v)}));return o}
 
-export { train, place, facing, tiltOf, smooth, route, go, arrive, nextOf, lineIds };
+export { train, place, facing, tiltOf, smooth, route, go, arrive, dropRide, nextOf, lineIds };
