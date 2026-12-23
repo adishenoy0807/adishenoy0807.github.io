@@ -183,3 +183,11 @@ export const tracks = [
 ## 5. Things that count stations or coins
 
 A few messages are written for the current map: the "Inspect mode: 11 stations, 3 lines" toast, and the 11 coins. If you change the number of stations, the passport counter updates itself. Those two toasts are just jokes and can stay as they are.
+
+## 6. How the site looks when shared, and its icon
+
+- The description and sharing tags are at the top of `index.html` (`description`, `og:…`, `twitter:…`). If you change your name or the
+  site's title, update them there too. The `og:url` and image addresses must stay full addresses starting `https://adishenoy0807.github.io/`.
+- `og-image.png` is the preview picture (1200 × 630). It shows "ZYCH METRO", so replace it with a new 1200 × 630 PNG of the same name if the title changes.
+- The site icon is `favicon.svg` (with `favicon.png` and `apple-touch-icon.png` for older browsers and phones).
+- `404.html` is the "Station not found" page and `express/index.html` makes `/express` open Express mode. Neither needs editing.

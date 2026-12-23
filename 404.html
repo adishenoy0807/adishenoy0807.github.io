@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- 404 page: GitHub Pages shows this for any address that doesn't exist. Asset paths start with / so it works at any depth. -->
+<html lang="en" class="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station not found · Zych Metro</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/base.css">
+<script>/* Same day/night as the visitor chose on the map (night by default) */try{const p=JSON.parse(localStorage.getItem('zm'));if(p&&p.night===false)document.documentElement.classList.remove('night')}catch(e){}</script>
+<style>
+body{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.lost{width:min(640px,100%);text-align:center}
+.banner{display:inline-block;background:#ffcf4a;border:4px solid #1b1b2f;box-shadow:5px 5px 0 #1b1b2f;padding:10px 18px 8px;color:#1b1b2f}
+.banner p{margin:6px 0 0;font:700 15px/1.2 var(--rd)}
+.banner a{color:inherit;text-decoration:none;font:400 clamp(14px,3vw,22px)/1.2 var(--px)}
+.sign{margin:28px auto 0;background:#111326;border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f;padding:18px 16px 16px;color:#ffcf4a}
+.sign b{display:block;font:400 clamp(36px,10vw,64px)/1 var(--px);letter-spacing:4px}
+.sign span{display:block;margin-top:12px;font:400 clamp(11px,2.6vw,15px)/1.4 var(--px);color:#f4f1ff}
+.lost p.say{margin:22px 0 0;color:var(--ink);text-shadow:2px 2px 0 var(--halo)}
+.track{display:block;width:100%;height:auto;margin:22px 0 0}
+.go{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.express-btn{background:#ff6f3c;color:#1b1b2f}
+</style>
+</head>
+<body>
+<main class="lost">
+  <div class="banner"><a href="/">Zych Metro</a><p>Transit network · portfolio edition</p></div>
+  <div class="sign" role="img" aria-label="Departures board: 404, station not found"><b>404</b><span>Station not found</span></div>
+  <p class="say">This stop isn't on the network. The track may have moved, or the link has a typo.</p>
+  <svg class="track" viewBox="0 0 320 44" aria-hidden="true" shape-rendering="crispEdges">
+    <rect x="0" y="30" width="190" height="6" fill="#f0642e" stroke="#1b1b2f" stroke-width="2"/>
+    <g fill="#8a8f9c"><rect x="196" y="31" width="14" height="4"/><rect x="216" y="31" width="14" height="4"/><rect x="236" y="31" width="14" height="4"/><rect x="256" y="31" width="14" height="4"/></g>
+    <rect x="272" y="20" width="6" height="18" fill="#1b1b2f"/><rect x="270" y="20" width="14" height="5" fill="#e04848" stroke="#1b1b2f" stroke-width="2"/>
+    <g transform="translate(296 14)"><rect x="6" y="0" width="4" height="4" fill="#f08a24"/><rect x="4" y="4" width="8" height="4" fill="#f08a24"/><rect x="3" y="8" width="10" height="2" fill="#fff"/><rect x="2" y="10" width="12" height="6" fill="#f08a24"/><rect x="0" y="16" width="16" height="4" fill="#1b1b2f"/></g>
+    <g transform="translate(70 8)"><rect x="0" y="0" width="64" height="22" fill="#e8ecf2" stroke="#1b1b2f" stroke-width="3"/><rect x="2" y="14" width="60" height="4" fill="#e04848"/><g fill="var(--win)" stroke="#1b1b2f" stroke-width="1.5"><rect x="6" y="4" width="10" height="7"/><rect x="20" y="4" width="10" height="7"/><rect x="34" y="4" width="10" height="7"/></g><rect x="50" y="4" width="6" height="7" fill="#1b1b2f"/><rect x="8" y="22" width="10" height="4" fill="#1b1b2f"/><rect x="44" y="22" width="10" height="4" fill="#1b1b2f"/></g>
+  </svg>
+  <div class="go"><a class="pxbtn" href="/">◂ Back to the map</a><a class="pxbtn express-btn" href="/#express">Take the Express ▸</a></div>
+</main>
+</body>
+</html>

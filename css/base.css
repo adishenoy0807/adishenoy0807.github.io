@@ -20,7 +20,7 @@ button{font:inherit;cursor:pointer}
 .stamp small{display:block;font:700 13px/1.3 var(--rd);margin-top:4px}
 .stamp.no{border-style:dashed;--c:var(--muted);transform:none}
 .pass{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:4px solid #1b1b2f;background:#fffaf0;color:#1b1b2f;margin-top:6px}
-.passh{grid-column:1/-1;background:#ff6f3c;color:#fff;font:600 18px var(--pf);padding:10px 16px;border-bottom:4px solid #1b1b2f;text-shadow:2px 2px 0 #1b1b2f}
+.passh{grid-column:1/-1;background:#ff6f3c;color:#1b1b2f;font:600 18px var(--pf);padding:10px 16px;border-bottom:4px solid #1b1b2f}
 .pf{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:14px 16px}
 .pf span{display:block;font:600 14px var(--pf);color:#5a5f73}.pf b{font:800 17px/1.3 var(--rd)}
 .pstub{border-left:4px dashed #1b1b2f;padding:14px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}

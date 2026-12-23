@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zych Metro portfolio</title>
+<meta name="description" content="A pixel-art metro map portfolio: ride the train to projects, journey milestones and skills, or take the Express for the one-page version.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#141a3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zych Metro">
+<meta property="og:title" content="Zych Metro portfolio">
+<meta property="og:description" content="A pixel-art metro map portfolio: ride the train to projects, journey milestones and skills, or take the Express for the one-page version.">
+<meta property="og:url" content="https://adishenoy0807.github.io/">
+<meta property="og:image" content="https://adishenoy0807.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zych Metro: a pixel-art metro map with three lines and a train, under a night sky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zych Metro portfolio">
+<meta name="twitter:description" content="A pixel-art metro map portfolio: ride the train to projects, journey milestones and skills, or take the Express for the one-page version.">
+<meta name="twitter:image" content="https://adishenoy0807.github.io/og-image.png">
+<meta name="twitter:image:alt" content="Zych Metro: a pixel-art metro map with three lines and a train, under a night sky">
 <meta name="claude:search" content="A playful portfolio prototype drawn as a pixel-art metro map in a retro platformer sky. Visitors click stations to ride a train to projects, journey milestones and skills, read each stop on a station board, search stops by skill, take an auto-ride tour, collect passport stamps, play Snake and other hidden icon surprises, watch a departures board of coding activity, collect coins and switch between day and night. An Express mode turns the same content into a clean, recruiter-friendly one-page résumé layout with a section bar and gentle scroll-in animations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap">
@@ -46,7 +65,7 @@
   <div class="ticker" role="marquee" aria-label="Now boarding"><span class="tk-l">Now boarding</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
   <p class="swipe">Swipe the map sideways to explore →</p>
   <div class="mapwrap">
-    <div class="mapscroll"><svg id="map" viewBox="0 0 1200 700" role="img" aria-label="Metro map with stations for projects, journey and skills"></svg></div>
+    <div class="mapscroll"><svg id="map" viewBox="0 0 1200 700" role="group" aria-label="Metro map with stations for projects, journey and skills"></svg></div>
     <div id="planner" class="planner" role="search" hidden><div class="plhead"><label for="q">Journey planner</label><button class="x" id="plX" aria-label="Close search">×</button></div><input id="q" type="search" placeholder="Try React, Python, hackathon…" autocomplete="off"><div class="pltags" id="pltags"></div><ul class="plres" id="plres"></ul></div><div id="tourpill" class="tourpill" hidden></div><div id="veil" class="veil"></div><div id="card" class="card" role="dialog" aria-labelledby="bt" tabindex="-1" hidden></div>
   </div>
 </section>

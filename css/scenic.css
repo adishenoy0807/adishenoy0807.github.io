@@ -14,7 +14,7 @@
 .ibtn{width:44px;height:44px;display:grid;place-items:center;background:#fff;color:#1b1b2f;border:3px solid #1b1b2f;box-shadow:3px 3px 0 #1b1b2f;font:600 20px var(--pf);padding:0}
 .ibtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1b2f}
 .ticker{display:flex;max-width:1204px;margin:16px auto 0;border:4px solid #1b1b2f;background:#111326;box-shadow:4px 4px 0 #1b1b2f}
-.tk-l{background:#ff6f3c;color:#fff;font:600 16px/1 var(--pf);padding:10px 12px;white-space:nowrap;border-right:4px solid #1b1b2f;display:flex;align-items:center}
+.tk-l{background:#ff6f3c;color:#1b1b2f;font:600 16px/1 var(--pf);padding:10px 12px;white-space:nowrap;border-right:4px solid #1b1b2f;display:flex;align-items:center}
 .tk-w{overflow:hidden;flex:1;display:flex;align-items:center}
 .tk{display:flex;gap:56px;white-space:nowrap;color:#ffcf4a;font:600 18px var(--pf);padding-left:28px;animation:tick 45s linear infinite}
 .tk,.tk>span{flex:none}
@@ -51,7 +51,7 @@ html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
 .flick{animation:flick 1.6s ease-in-out infinite alternate}@keyframes flick{to{opacity:.75}}
 .bulb{animation:tw 1.2s steps(2) infinite}
 @keyframes tw{50%{opacity:.25}}
-.express-btn{background:#ff6f3c;color:#fff}
+.express-btn{background:#ff6f3c;color:#1b1b2f}
 .linesel{display:flex;gap:8px;flex-wrap:wrap}
 .linesel .pxbtn[aria-pressed="true"]{background:#ffcf4a}
 .linesel i{display:inline-block;width:18px;height:10px;border:2px solid #1b1b2f}
@@ -101,6 +101,8 @@ html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
 .bk{font:600 16px/1.4 var(--pf);text-shadow:2px 2px 0 #1b1b2f}
 .bhead h2{margin:8px 0 0;font:800 clamp(26px,3.4vw,34px)/1.1 var(--pf);text-shadow:3px 3px 0 #1b1b2f}
 .bhead .x{color:#fff;top:10px;right:10px}
+/* Light line colours (where white text would be under 4.5:1) get dark header text */
+.bhead.dk{color:#1b1b2f}.bhead.dk .bk,.bhead.dk h2{text-shadow:none}.bhead.dk .x{color:#1b1b2f}
 .strip{list-style:none;margin:0;padding:18px 16px 4px;display:flex}
 .strip li{flex:1;position:relative}
 .strip li+li::before{content:"";position:absolute;z-index:0;top:6px;right:50%;width:100%;height:8px;background:var(--lc);border-block:2px solid #1b1b2f}

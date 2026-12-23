@@ -1,7 +1,7 @@
 /* Zych Metro app: entry point, loaded by index.html as an ES module. The parts already split out live in js/core/, js/map/ and js/features/;
    this file holds the rest until it moves out too (see ARCHITECTURE.md) and starts everything with boot(). */
 import { D, S, V, loadSaved } from './core/state.js';
-import { $, RM, esc } from './core/utils.js';
+import { $, RM, esc, trapTab } from './core/utils.js';
 import { beep, setSoundUI } from './core/sound.js';
 import { hud, toast } from './core/hud.js';
 import { openM, closeM, onCloseM } from './core/modal.js';
@@ -144,7 +144,7 @@ function drawGame(msg){const c=$('arcC'),x=c.getContext('2d'),n=S.night;
 $('arcGo').onclick=()=>{if(!cooling())startGame()};$('arcX').onclick=closeGame;
 $('arcC').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 $('arc').addEventListener('click',e=>{if(e.target===$('arc'))closeGame()});
-document.addEventListener('keydown',e=>{if($('arc').hidden)return;if(e.key==='Escape')closeGame();else if((e.key===' '||e.key==='ArrowUp')&&e.target!==$('arcX')){e.preventDefault();if(e.repeat&&!G.on)return;jump()}});   /* a held key never restarts */
+document.addEventListener('keydown',e=>{if($('arc').hidden)return;trapTab(e,$('arc'));if(e.key==='Escape')closeGame();else if((e.key===' '||e.key==='ArrowUp')&&e.target!==$('arcX')){e.preventDefault();if(e.repeat&&!G.on)return;jump()}});   /* a held key never restarts */
 
 /* ======= Events ======= */
 function act(e){const st=e.target.closest('.st'),cn=e.target.closest('.coin'),qb=e.target.closest('.qb');

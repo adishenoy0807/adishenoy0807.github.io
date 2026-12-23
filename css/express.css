@@ -36,7 +36,7 @@
 .xbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--xbg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--xline)}
 .xbar-in{max-width:980px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
 .xlogo{background:none;border:0;color:var(--xink);font:700 17px Inter,sans-serif;display:flex;gap:8px;align-items:center;padding:0;min-height:44px}
-.xlogo span{font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:99px;background:#ff6f3c;color:#fff}
+.xlogo span{font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:99px;background:#ff6f3c;color:#1b1b2f}
 .xnav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
 .xnav button{background:none;border:0;color:var(--xmuted);font:600 14px Inter,sans-serif;padding:8px 10px;min-height:40px;position:relative;white-space:nowrap;transition:color .2s}
 .xnav button::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:2px;border-radius:2px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .3s}

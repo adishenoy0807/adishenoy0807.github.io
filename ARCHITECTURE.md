@@ -16,7 +16,11 @@ The site started life as one big `index.html`. It is being split into small, cle
 ## Current layout (stage 3)
 
 ```
-index.html      page layout only: links the CSS files and loads js/app.js
+index.html      page layout only: links the CSS files and loads js/app.js; description, sharing (Open Graph / Twitter) tags and icons
+404.html        "Station not found" page that GitHub Pages shows for unknown addresses (asset paths start with / so it works at any depth)
+express/index.html  makes /express work: redirects to /#express, with a plain link as fallback
+og-image.png    1200x630 preview picture shown when the site is shared
+favicon.svg, favicon.png, apple-touch-icon.png  the site icon (pixel Z on the banner's yellow)
 css/
   base.css        fonts, day/night colour variables, resets, pixel buttons, pop-up windows, passport, shortcut list
   extras.css      splash / route chooser, easter-egg effects, Metro Dash and Snake canvases
@@ -37,12 +41,12 @@ js/
   app.js          entry point: easter eggs, Metro Dash, Snake, Express mode and boot() (these move out in stage 4)
   core/
     state.js        content D (built from data/), tracks L, visitor progress S, runtime values V, save() and loadSaved()
-    utils.js        $ (element by id), RM (reduced motion?), esc (escape HTML)
+    utils.js        $ (element by id), RM (reduced motion?), esc (escape HTML), inkOn() readable text on a colour, trapTab() focus trap
     sprites.js      pixel palette P, sprites SP, spr() and hit()
     icons.js        HUD button icons (sun, moon, sound on/off)
     sound.js        beep() (silent until the visitor's first click, tap or key press), sound on/off button
     hud.js          hud() score/coins/timer/passport counter, toast()
-    modal.js        shared pop-up window: openM(), closeM(), onCloseM() clean-up hooks
+    modal.js        shared pop-up window: openM(), closeM(), onCloseM() clean-up hooks; keeps Tab inside and returns focus to the opener
     links.js        station links: slug(), BYSLUG, setHash(), share()
   map/
     map.js          draw() builds the whole map SVG, focusLine() highlights a line
@@ -94,6 +98,9 @@ How the files talk to each other:
   outdated or for stations that no longer exist. (`zmHint`, `zmArcade` and `zmSnake` hold the hint and high scores; `zmRoute` in sessionStorage
   means the route chooser was already shown this visit.)
 - Switching to Express (`setExpress()`) stops the tour, closes anything open and drops a queued ride; a ride under way finishes quietly.
+- Accessibility: the map is `role="group"` and every station, coin and icon egg is a focusable `role="button"` (Enter or Space).
+  The pop-up window and the arcade game keep Tab inside while open and give focus back on close. Station card headers and
+  "Change here" chips use `inkOn()` so text on a line colour is at least 4.5:1; the orange buttons use dark text.
 - The pop-up window doesn't know about Snake: Snake registers its clean-up with `onCloseM()`.
 - A few Scenic files still call into `js/app.js` for the parts that move in stage 4 (`setExpress()`, `toExpress()`, `boom()`, the icon labels `IL`).
 
