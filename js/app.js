@@ -38,6 +38,12 @@ function toExpress(on){
     if(w.classList.contains('out')){w.remove();wiping=false;return}
     setExpress(on);w.classList.add('out')});
 }
+/* Phones: how much of the Express header scrolls away before the section menu sticks (see css/express.css) */
+let barRO=null;
+function fitBar(){const bar=document.querySelector('.xbar'),nav=bar?.querySelector('.xnav');if(!nav)return;
+  const set=()=>{const phone=innerWidth<=700;bar.style.setProperty('--xhide',phone?Math.max(0,nav.offsetTop-4)+'px':'0px');
+    document.documentElement.style.setProperty('--xnavh',phone?nav.offsetHeight+28+'px':'')};
+  set();barRO?.disconnect();barRO=new ResizeObserver(set);barRO.observe(bar)}
 function renderX(){
   const by=k=>Object.entries(D.st).filter(([i,t])=>(t.line===k||(k==='p'&&t.line==='u'))&&t.kind!=='hub'&&t.kind!=='end');
   const C=k=>D.lines[k][1];
@@ -63,11 +69,11 @@ function renderX(){
   <section class="xsec" id="xskills">${head('xskills','s')}<div class="xgrid">${by('s').map(([i,t],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><i></i>Skills line</div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${tags(t)}</article>`).join('')}</div></section>
   <section class="xsec" id="xactivity">${head('xactivity','s')}<div class="xgrid xact">${D.activity.map(([a,b,c],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><span class="xlive"></span>${esc(a)}</div><h3>${esc(b)}</h3><div class="xmeta">${esc(c)}</div></article>`).join('')}</div></section>
   ${D.reviews.length?`<section class="xsec" id="xreviews">${head('xreviews','p')}<div class="xgrid">${D.reviews.map(([q,n,w],k)=>`<figure class="xcard rv" data-d="${k}" style="margin:0;--c:${C('p')}"><p>“${esc(q)}”</p><figcaption class="xmeta">${esc(n)} · ${esc(w)}</figcaption></figure>`).join('')}</div></section>`:''}
-  <section class="xsec" id="xcontact">${head('xcontact','j')}<div class="xcontact"><div class="rv"><p>${esc(D.contactText||D.st.contact.text)}</p><p class="xmail">${esc(D.email)}</p><div class="xrow">${D.links.map(([n,u])=>`<a class="xbtn" href="${u}">${esc(n)} <span class="xar">↗</span></a>`).join('')}</div></div>
+  <section class="xsec" id="xcontact">${head('xcontact','j')}<div class="xcontact"><div class="rv"><p>${esc(D.contactText||D.st.contact.text)}</p><p class="xmail"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p><div class="xrow">${D.links.map(([n,u])=>`<a class="xbtn" href="${u}">${esc(n)} <span class="xar">↗</span></a>`).join('')}</div></div>
   <form class="xform rv" data-d="1" id="xf" novalidate><input id="xn" placeholder="Your name" aria-label="Your name"><input id="xe" type="email" placeholder="Your email" aria-label="Your email"><textarea id="xm" rows="4" placeholder="Message" aria-label="Message"></textarea><button class="xbtn pri">Send message <span class="xar">→</span></button><div class="xmeta" id="xfn"></div></form></div></section>
   <footer class="xfoot"><div class="xrail">${rail}</div><div class="xfrow"><span>Sample content, swap in your own · Activity figures go live from GitHub and LeetCode in the full build.</span><button class="xlinkbtn" id="xback2">Ride the scenic route ↗</button></div></footer>
   </div>`;
-  const X=$('xw');
+  const X=$('xw');fitBar();
   $('xback').onclick=()=>toExpress(false);$('xback2').onclick=()=>toExpress(false);$('xnight').onclick=e=>toNight(!S.night,e.currentTarget);
   $('xf').onsubmit=e=>{e.preventDefault();sendForm('xn','xe','xm','xfn')};
   X.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.to)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}));

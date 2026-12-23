@@ -135,6 +135,7 @@ html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{display:inline-block;width:34px;height:10px;border:2px solid #000}
 .legend .samp{font-size:14px;opacity:.75}
+.bform .mail{color:inherit;text-decoration:underline dotted 2px;text-underline-offset:3px}.bform .mail:hover{text-decoration-style:solid}
 @media(max-width:760px){
   /* Compact phone header: banner + buttons on one row, the four stats on the next, then one swipeable row of controls
      with Express pinned to its right edge, so most of the map shows without scrolling */

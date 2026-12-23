@@ -37,7 +37,7 @@ In `data/profile.js`:
 | `name` | Your name (HUD, Express, boarding pass) | `name:'Zych',` |
 | `role` | One-line title | `role:'Computer engineering student · web & game developer',` |
 | `summary` | Short intro paragraph in Express mode | `summary:'I build playful…',` |
-| `email` | Shown on the contact stop and in Express | `email:'you@example.com',` |
+| `email` | Shown as a clickable mailto link on the contact stop and in Express | `email:'you@example.com',` |
 | `resume` | Link to your résumé PDF (`'#'` = not added yet) | `resume:'https://…/resume.pdf',` |
 | `links` | Buttons in Express: `['Label','URL']` pairs | `links:[['GitHub','https://github.com/you'],['LinkedIn','https://…']],` |
 | `stats` | Number tiles in Express: `['value','label']` | `stats:[['3','Projects built'],['150+','Problems solved']],` |

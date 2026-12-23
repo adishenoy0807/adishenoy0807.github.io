@@ -101,7 +101,7 @@ Still in `js/app.js` until stage 4:
 
 | Section | Main functions |
 |---|---|
-| Express mode | `setExpress()`, `toExpress()` train wipe, `renderX()` builds Express mode, backdrop drift |
+| Express mode | `setExpress()`, `toExpress()` train wipe, `renderX()` builds Express mode, `fitBar()` keeps a slim section menu at the top on phones, backdrop drift |
 | Easter egg: all coins | `celebrate()`, `newRound()`, `respawnCoin()`, `boom()` fireworks |
 | Arcade: Metro Dash | `openGame()`, `startGame()`, `stepGame()`, `drawGame()` |
 | Events | `act()` handles every map click (stations, coins, bricks, question block, train, sun/moon, icons), Escape, Konami code, timer, console message |
