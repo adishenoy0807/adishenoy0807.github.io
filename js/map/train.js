@@ -4,7 +4,8 @@ import { $, RM } from '../core/utils.js';
 import { beep } from '../core/sound.js';
 import { hud } from '../core/hud.js';
 import { pt, ADJ } from './map.js';
-import { closeCard, card, tourNext, stamped } from '../app.js';
+import { closeCard, card } from '../features/station-board.js';
+import { tourNext, stamped } from '../app.js';
 
 let moving=false,pending=null,trainDir=1,trainAng=0,trainSx=1;
 function train(){
