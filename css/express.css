@@ -100,15 +100,32 @@
 }
 @keyframes xdraw{to{stroke-dashoffset:0}}@keyframes xfade{to{opacity:1}}@keyframes xup{from{opacity:0;transform:translateY(12px)}}
 @media(max-width:700px){.xnav{order:3;flex-basis:100%}.xcontact{grid-template-columns:1fr}.xbar{position:static}.xsec{scroll-margin-top:12px}}
-/* Light/dark switch in Express: a lamp switching on and off (js/features/day-night.js runs it).
-   On: the light flickers up and settles. Off: it dims, flickers, goes dark, then the dark theme fades in. A warm glow spreads from the button. */
-html.lamp-on{animation:lampOn .9s linear}
-html.lamp-off{animation:lampOff 1.2s ease-out}
-@keyframes lampOn{0%{filter:brightness(.3)}8%{filter:brightness(1.15)}14%{filter:brightness(.45)}26%{filter:brightness(1.2)}34%{filter:brightness(.7)}48%{filter:brightness(1.12)}100%{filter:brightness(1)}}
-@keyframes lampOff{0%{filter:brightness(1)}10%{filter:brightness(.7)}17%{filter:brightness(1.05)}30%,36%{filter:brightness(.06)}100%{filter:brightness(1)}}
-.lampglow{position:fixed;inset:0;z-index:60;pointer-events:none;mix-blend-mode:screen;opacity:0;
-  background:radial-gradient(circle at var(--lx) var(--ly),rgba(255,214,140,.55),rgba(255,190,100,.18) 22%,transparent 55%)}
-.lamp-on .lampglow{animation:glowOn 1.2s ease-out}
-.lamp-off .lampglow{animation:glowOff 1.2s ease-in}
-@keyframes glowOn{0%{opacity:0}8%{opacity:1}14%{opacity:.2}26%{opacity:1}34%{opacity:.5}50%{opacity:.9}100%{opacity:0}}
-@keyframes glowOff{0%{opacity:.8}10%{opacity:.4}17%{opacity:.8}30%{opacity:.25}100%{opacity:0}}
+/* Light/dark switch in Express: a pendant lamp (js/features/day-night.js runs it). It drops in above the button, the cord is pulled,
+   and the new theme spreads from the bulb as a soft-edged pool of light (switching on) or the light pulls back into the bulb (switching off). */
+@property --lr{syntax:'<length>';inherits:true;initial-value:0px}
+.xlamp{position:fixed;top:0;left:0;z-index:4;width:120px;height:195px;margin-left:-60px;pointer-events:none;clip-path:inset(0 -100vw -100vh -100vw)}
+.xlamp-in{transform:translateY(-101%);transform-origin:60px 0}
+.xlamp svg{display:block;overflow:visible}
+.xlamp .wire,.xlamp .pull line{stroke:var(--xmuted);stroke-width:1.5}
+.xlamp .pull circle,.xlamp .cap{fill:var(--xink)}
+.xlamp .shade{fill:var(--xcard);stroke:var(--xink);stroke-width:1.6}.xlamp .rim{stroke:var(--xink);stroke-width:2.4;stroke-linecap:round}
+.xlamp .bulb{fill:var(--xline);transition:fill .35s}
+.xlamp .cone{opacity:0;transition:opacity .45s}
+.xlamp.lit .bulb{fill:#ffe2a3;filter:drop-shadow(0 0 5px #ffd27a) drop-shadow(0 0 16px rgba(255,200,110,.75))}
+.xlamp.lit .cone{opacity:1}
+.xlamp.down .xlamp-in{animation:lampDrop .56s cubic-bezier(.3,1.25,.55,1) forwards}
+.xlamp.up .xlamp-in{animation:lampUp .45s cubic-bezier(.5,0,.75,0) forwards}
+.xlamp.tug .pull{animation:lampTug .3s ease}
+@keyframes lampDrop{0%{transform:translateY(-101%) rotate(5deg)}70%{transform:translateY(0) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes lampUp{from{transform:translateY(0)}to{transform:translateY(-101%)}}
+@keyframes lampTug{40%{transform:translateY(9px)}100%{transform:none}}
+.vt-lamp .xlamp{view-transition-name:xlamp}
+::view-transition-group(xlamp){animation-duration:.4s}
+html.vt-lamp::view-transition-old(root),html.vt-lamp::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.lamp-on::view-transition-new(root),html.lamp-off::view-transition-old(root){z-index:2;
+  -webkit-mask-image:radial-gradient(circle at var(--bx) var(--by),#000 calc(var(--lr) - 220px),transparent var(--lr));
+  mask-image:radial-gradient(circle at var(--bx) var(--by),#000 calc(var(--lr) - 220px),transparent var(--lr))}
+html.lamp-on::view-transition-new(root){animation:lampGrow 1s cubic-bezier(.35,0,.25,1) both}
+html.lamp-off::view-transition-old(root){animation:lampShrink .9s cubic-bezier(.55,0,.6,1) both}
+@keyframes lampGrow{from{--lr:0px}to{--lr:200vmax}}
+@keyframes lampShrink{from{--lr:200vmax}to{--lr:0px}}
