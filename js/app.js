@@ -1,54 +1,18 @@
-/* Zych Metro app: entry point, loaded by index.html as an ES module. The parts already split out live in js/core/;
+/* Zych Metro app: entry point, loaded by index.html as an ES module. The parts already split out live in js/core/ and js/map/;
    this file holds the rest until it moves out too (see ARCHITECTURE.md) and starts everything with boot(). */
 import { D, L, S, V, save, tour } from './core/state.js';
 import { $, RM, esc } from './core/utils.js';
-import { hit, spr } from './core/sprites.js';
+import { spr } from './core/sprites.js';
 import { ICON } from './core/icons.js';
 import { beep, setSoundUI, toggleSound } from './core/sound.js';
 import { hud, toast } from './core/hud.js';
 import { openM, closeM, onCloseM } from './core/modal.js';
 import { slug, BYSLUG, setHash, share } from './core/links.js';
+import { pt, ADJ, focusLine, draw } from './map/map.js';
+import './map/parallax.js';
 
 let moving=false,pending=null,trainDir=1,trainAng=0,trainSx=1;
 
-/* ======= Map drawing ======= */
-const pt=v=>typeof v==='string'?[D.st[v].x,D.st[v].y]:v;
-const ADJ={};
-L.forEach(l=>{const ids=l.pts.filter(v=>typeof v==='string');ids.forEach((a,i)=>{const b=ids[i+1];if(!b)return;(ADJ[a]=ADJ[a]||[]).push(b);(ADJ[b]=ADJ[b]||[]).push(a)})});
-
-const ks=id=>{const a=new Set([D.st[id].line,...L.filter(l=>l.pts.includes(id)).map(l=>l.k)]);if(a.has('u'))a.add('p');return [...a].join(' ')};
-function focusLine(k){S.focus=k||'';document.querySelectorAll('#map [data-ks]').forEach(el=>el.classList.toggle('dim',!!S.focus&&!el.dataset.ks.split(' ').includes(S.focus)));document.querySelectorAll('.linesel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.focus))}
-function draw(){
-  let s=`<defs><pattern id="brick" width="32" height="16" patternUnits="userSpaceOnUse"><rect width="32" height="16" fill="#c8642c"/><rect width="32" height="2" fill="#6e2f12"/><rect y="8" width="32" height="2" fill="#6e2f12"/><rect width="2" height="8" fill="#6e2f12"/><rect x="16" y="8" width="2" height="8" fill="#6e2f12"/><rect x="3" y="3" width="8" height="2" fill="#e8925a"/></pattern></defs>`;
-  let st='';const seed=[37,211,90,402,515,688,744,830,905,1010,1122,168,295,470,560,640,960,1160,60,1080];
-  seed.forEach((x,i)=>{st+=`<rect x="${x}" y="${(i*53)%300+20}" width="${i%3?4:6}" height="${i%3?4:6}" fill="#fff"/>`});
-  s+=`<g id="pStars"><g id="stars">${st}</g></g><g id="pSky"><g id="sun">${hit('sun',150,70,6,10)}${spr('sun',150,70,6)}</g><g id="moon">${hit('moon',150,70,6,10)}${spr('moon',150,70,6)}</g></g><g id="pClouds">`;
-  [[90,96],[340,80],[930,70],[1110,140],[730,40],[420,300]].forEach(([x,y],i)=>{s+=`<g class="cloud" style="animation-delay:-${i*1.7}s">${spr('cloud',x,y,5)}</g>`});
-  s+='</g>';s+=season();
-  s+=`<rect x="0" y="656" width="1200" height="44" fill="var(--ground)"/><rect x="0" y="652" width="1200" height="10" fill="var(--grass)"/>`;
-  for(let x=14;x<1200;x+=46)s+=`<rect x="${x}" y="${672+(x%3)*7}" width="8" height="6" fill="var(--dirt)"/>`;
-  const tp=TREE_PAL[SEASON];s+=spr('tree',40,622,5,tp)+spr('tree',1155,622,5,tp)+spr('tree',1105,632,4,tp)+groundDecor();
-  [[150,170,4],[390,545,4],[870,560,5]].forEach(([x,y,n],i)=>{s+=`<rect class="brick" data-b="${i}" x="${x}" y="${y}" width="${n*32}" height="32" fill="url(#brick)" stroke="#3a180a" stroke-width="3"/>`});
-  const coins=[[166,128],[198,128],[230,128],[262,128],[414,503],[446,503],[478,503],[894,518],[934,518],[974,518],[1014,518]];
-  coins.forEach(([x,y],i)=>{const g=S.got.includes(i);s+=`<g class="coin${g?' got':''}" data-c="${i}" role="button" tabindex="${g?-1:0}" aria-label="Collect coin">${hit('coin',x,y,3,8)}${spr('coin',x,y,3)}</g>`});
-  s+=`<g class="qb" id="qb" role="button" tabindex="0" aria-label="Question block: fun fact">${spr('q',1112,470,4)}</g>`;
-  L.forEach(l=>{const d='M'+l.pts.map(v=>pt(v).join(' ')).join(' L');const c=D.lines[l.k][1];s+=`<g data-ks="${l.k==='u'?'p u':l.k}">`;
-    s+=l.dash?`<path d="${d}" stroke="${c}" stroke-width="9" fill="none" stroke-dasharray="14 10"/>`:`<path d="${d}" stroke="#1b1b2f" stroke-width="22" fill="none" stroke-linejoin="miter"/><path d="${d}" stroke="${c}" stroke-width="13" fill="none" stroke-linejoin="miter"/><path d="${d}" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" transform="translate(0,-3)"/>`;s+='</g>'});
-  for(const id in D.st){const t=D.st[id];if(t.icon)s+=`<g data-sid="${id}" data-ks="${ks(id)}"${IL[t.icon]?` class="ico ${t.icon}" role="button" tabindex="0" aria-label="${IL[t.icon]}"`:''}>${IL[t.icon]?hit(t.icon,t.ix,t.iy,4,16):''}${spr(t.icon,t.ix,t.iy,4)}</g>`}
-  s+=`<g data-ks="p u" transform="translate(1100,316)"><rect x="-44" y="-16" width="88" height="32" fill="#ffcf4a" stroke="#1b1b2f" stroke-width="3"/><text x="0" y="6" text-anchor="middle" style="font:12px var(--px);fill:#1b1b2f">WIP</text><rect x="-36" y="16" width="6" height="22" fill="#1b1b2f"/><rect x="30" y="16" width="6" height="22" fill="#1b1b2f"/></g>`;
-  s+=`<g id="train"${S.egg?' class="gold"':''}>${train()}</g>`;
-  for(const id in D.st){const t=D.st[id],c=D.lines[t.line][1],seen=S.visited.includes(id)?' seen':'';let m;
-    if(t.kind==='hub')m=`<circle class="ring" cx="${t.x}" cy="${t.y}" r="24" fill="#fff" stroke="#1b1b2f" stroke-width="6"/><circle class="dot" cx="${t.x}" cy="${t.y}" r="13" fill="#fff" stroke="#e04848" stroke-width="6"/>`;
-    else if(t.kind==='inter')m=`<circle class="ring" cx="${t.x}" cy="${t.y}" r="19" fill="#fff" stroke="#1b1b2f" stroke-width="6"/><circle class="dot" cx="${t.x}" cy="${t.y}" r="8" fill="#fff" stroke="${c}" stroke-width="5"/>`;
-    else if(t.kind==='soon')m=`<circle class="ring" cx="${t.x}" cy="${t.y}" r="14" fill="var(--sky)" stroke="${c}" stroke-width="5" stroke-dasharray="6 4"/><circle class="dot" cx="${t.x}" cy="${t.y}" r="4" fill="${c}"/>`;
-    else if(t.kind==='end')m=`<rect class="ring" x="${t.x-30}" y="${t.y-9}" width="60" height="18" fill="${c}" stroke="#1b1b2f" stroke-width="4"/><rect class="dot" x="${t.x-6}" y="${t.y-4}" width="12" height="8" fill="#fff"/>`;
-    else m=`<circle class="ring" cx="${t.x}" cy="${t.y}" r="15" fill="${c}" stroke="#1b1b2f" stroke-width="5"/><circle class="dot" cx="${t.x}" cy="${t.y}" r="6" fill="#fff" fill-opacity=".85"/>`;
-    s+=`<g class="st${seen}" data-id="${id}" data-sid="${id}" data-ks="${ks(id)}" role="button" tabindex="0" aria-label="${esc(t.name)} station">${m}</g>`;
-    s+=`<text data-sid="${id}" data-ks="${ks(id)}" class="lbl${t.kind==='hub'?' big':''}" x="${t.lx}" y="${t.ly}" text-anchor="${t.la||(t.lx===t.x?'middle':'start')}">${esc(t.name)}</text>`}
-  $('map').innerHTML=s;
-  place(D.st[S.at].x,D.st[S.at].y);
-  focusLine(S.focus);
-}
 function train(){
   const bullet='<path d="M-60 -20H18L30 -18L40 -14L50 -8L58 -1L63 5V11H-60Z" fill="#f4f6fb" stroke="#1b1b2f" stroke-width="4" stroke-linejoin="round"/><rect x="-34" y="-27" width="14" height="4" fill="#4a5068"/><rect x="-30" y="-31" width="3" height="5" fill="#4a5068"/><rect x="-52" y="-14" width="72" height="8" fill="var(--win)" stroke="#1b1b2f" stroke-width="2"/><path d="M-34 -14V-6M-16 -14V-6M2 -14V-6" stroke="#f4f6fb" stroke-width="2"/><path d="M28 -14L40 -10L48 -4H28Z" fill="var(--win)" stroke="#1b1b2f" stroke-width="2"/><rect x="-60" y="-1" width="118" height="3" fill="#ffd23f"/><rect x="-60" y="2" width="121" height="5" fill="#2b6fd6"/><rect x="-56" y="11" width="112" height="4" fill="#1b1b2f"/><rect x="56" y="5" width="4" height="3" fill="#ffd23f"/>';
   const std=`<rect x="-50" y="-24" width="100" height="30" fill="#e8ecf2" stroke="#1b1b2f" stroke-width="4"/><rect x="-46" y="-30" width="80" height="6" fill="#9aa4b8" stroke="#1b1b2f" stroke-width="3"/><rect x="-48" y="-2" width="96" height="6" fill="#e04848"/>${[-40,-20,0,20].map(x=>`<rect x="${x}" y="-18" width="14" height="11" fill="var(--win)" stroke="#1b1b2f" stroke-width="2"/>`).join('')}<rect x="38" y="-18" width="8" height="11" fill="#1b1b2f"/><rect x="-38" y="6" width="14" height="8" fill="#1b1b2f"/><rect x="22" y="6" width="14" height="8" fill="#1b1b2f"/><rect x="50" y="-10" width="6" height="6" fill="#ffd23f"/>`;
@@ -212,15 +176,6 @@ function boom(){
     h+='</g>';$('map').insertAdjacentHTML('beforeend',h);const g=$('map').lastElementChild;beep(400+dl/2,.12);setTimeout(()=>g.remove(),1200)},dl));
 }
 
-/* ======= Cursor parallax ======= */
-let mx=0,my=0,px=0,py=0,praf=0;
-function par(){px+=(mx-px)*.1;py+=(my-py)*.1;
-  [['pStars',8],['pSky',16],['pClouds',30],['pSnow',20]].forEach(([id,k])=>{const g=$(id);if(g)g.setAttribute('transform',`translate(${(-px*k).toFixed(1)} ${(-py*k*.6).toFixed(1)})`)});
-  praf=Math.abs(mx-px)+Math.abs(my-py)>.002?requestAnimationFrame(par):0}
-if(!RM){const sc=document.querySelector('.scene');
-  sc.addEventListener('pointermove',e=>{const r=$('map').getBoundingClientRect();mx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));my=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));if(!praf)praf=requestAnimationFrame(par)});
-  sc.addEventListener('pointerleave',()=>{mx=my=0;if(!praf)praf=requestAnimationFrame(par)})}
-
 /* ======= Arcade: Metro Dash ======= */
 const G={on:false,raf:0,hi:0};
 try{G.hi=+localStorage.getItem('zmArcade')||0}catch(e){}
@@ -278,7 +233,6 @@ const KC=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','
 document.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;kp=k===KC[kp]?kp+1:(k===KC[0]?1:0);if(kp===KC.length){kp=0;if(S.express)return;boom();if(!S.kon){S.kon=1;S.score+=3000;hud()}toast('Konami code! +30 lives… well, +3000 points.')}});
 try{console.log('%cZych Metro','font:16px monospace;color:#ffcf4a;background:#1b1b2f;padding:4px 8px','\nPeeking under the hood? You\'re my kind of person. Say hi at '+D.email)}catch(e){}
 $('expBtn').onclick=()=>toExpress(true);
-document.querySelector('.linesel').onclick=e=>{const b=e.target.closest('button');if(b)focusLine(b.dataset.k===S.focus?'':b.dataset.k)};
 $('chipGo').onclick=()=>toExpress(true);
 $('chipX').onclick=()=>{$('chip').hidden=true};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='express'){setExpress(true);return}if(S.express)setExpress(false);if(BYSLUG[h]&&BYSLUG[h]!==S.at)go(BYSLUG[h])});
@@ -514,4 +468,4 @@ function boot(saved){
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 
-export { closeCard, closePlanner };
+export { IL, train, place, closeCard, closePlanner, SEASON, TREE_PAL, groundDecor, season };
