@@ -3,7 +3,7 @@ import { S } from '../core/state.js';
 import { $ } from '../core/utils.js';
 import { beep } from '../core/sound.js';
 import { train } from '../map/train.js';
-import { setExpress } from '../app.js';
+import { setExpress } from '../express/express.js';
 
 /* ======= Splash ======= */
 /* Route chooser: shown once per visit (browser session) unless the link already points somewhere (#express, #python…) */

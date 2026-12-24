@@ -23,77 +23,9 @@ import './features/departures-board.js';
 import { hideHint } from './features/hint.js';
 import { collectCoin, resumeCoins } from './eggs/coins.js';
 import { openGame, closeGame } from './games/metro-dash.js';
+import { setExpress } from './express/express.js';
 import { iconEgg } from './eggs/icons.js';
 import { honk, sunMoon, bumpBrick, questionBlock } from './eggs/map-eggs.js';
-
-/* ======= Express mode ======= */
-/* Going to Express stops the tour, closes whatever is open and drops any queued ride; a ride under way finishes silently */
-function setExpress(on){if(on){stopTour();closeM();closePlanner();closeCard(true);closeGame();hideHint();dropRide()}S.express=on;$('scenic').hidden=on;$('express').hidden=!on;$('chip').hidden=true;if(on)renderX();
-  try{if(on)history.replaceState(null,'','#express');else if(location.hash==='#express')history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo(0,0)}
-/* Train wipe between Scenic and Express (css/extras.css) */
-let wiping=false;
-function toExpress(on){
-  if(RM||on===S.express){setExpress(on);return}
-  if(wiping)return;wiping=true;
-  const w=document.createElement('div');w.className='wipe '+(on?'to-x':'to-s');w.setAttribute('aria-hidden','true');
-  w.innerHTML=`<div class="wcur"><svg class="wtrain" viewBox="-60 -34 122 52">${train().replace(/ id="[^"]*"/g,'')}</svg></div>`;
-  document.body.appendChild(w);beep(on?523:392,.06);
-  w.querySelector('.wcur').addEventListener('animationend',()=>{
-    if(w.classList.contains('out')){w.remove();wiping=false;return}
-    setExpress(on);w.classList.add('out')});
-}
-/* Phones: how much of the Express header scrolls away before the section menu sticks (see css/express.css) */
-let barRO=null;
-function fitBar(){const bar=document.querySelector('.xbar'),nav=bar?.querySelector('.xnav');if(!nav)return;
-  const set=()=>{const phone=innerWidth<=700;bar.style.setProperty('--xhide',phone?Math.max(0,nav.offsetTop-4)+'px':'0px');
-    document.documentElement.style.setProperty('--xnavh',phone?nav.offsetHeight+28+'px':'')};
-  set();barRO?.disconnect();barRO=new ResizeObserver(set);barRO.observe(bar)}
-function renderX(){
-  const by=k=>Object.entries(D.st).filter(([i,t])=>(t.line===k||(k==='p'&&t.line==='u'))&&t.kind!=='hub'&&t.kind!=='end');
-  const C=k=>D.lines[k][1];
-  const secs=[['xprojects','Projects','p'],['xjourney','Journey','j'],['xskills','Skills','s'],['xactivity','Activity','s'],['xcontact','Contact','j']];
-  if(D.reviews.length)secs.splice(4,0,['xreviews','Reviews','p']);
-  const head=(id,k)=>{const sc=secs.find(x=>x[0]===id);return `<h2 class="rv"><i class="xst" style="--c:${C(k)}"></i>${esc(sc[1])}<span class="xline" style="--c:${C(k)}"></span></h2>`};
-  const stat=([n,l])=>{const m=String(n).match(/^(\d+)(.*)$/);const cnt=m&&+m[1]<1000;return `<div><b${cnt?` data-n="${m[1]}" data-s="${esc(m[2])}"`:''}>${esc(n)}</b><span>${esc(l)}</span></div>`};
-  const tags=t=>t.tags?`<div class="xtags">${t.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'';
-  let rail='';try{rail=`<svg viewBox="-58 -34 116 50" aria-hidden="true">${train()}</svg>`}catch(e){}
-  $('xw').innerHTML=`<header class="xbar"><div class="xbar-in"><button class="xlogo" data-to="xhome">${esc(D.name)} <span>Express</span></button>
-    <nav class="xnav" aria-label="Sections">${secs.map(([id,n,k])=>`<button data-to="${id}" style="--c:${C(k)}">${n}</button>`).join('')}</nav>
-    <div class="xrow"><button class="xbtn" id="xnight">${S.night?'Light mode':'Dark mode'}</button><button class="xbtn" id="xback">◂ Scenic route</button></div></div></header>
-  <div class="xw2">
-  <section class="xhero xsec" id="xhome">
-    <svg class="xroute" viewBox="0 0 600 40" aria-hidden="true"><path d="M12 20H200" stroke="${C('p')}"/><path d="M200 20H400" stroke="${C('j')}"/><path d="M400 20H588" stroke="${C('s')}"/>${[12,200,400,588].map((x,i)=>`<circle cx="${x}" cy="20" r="8" style="--i:${i}"/>`).join('')}</svg>
-    <div class="xin"><p class="xkick" style="--i:0"><span class="xlive"></span>${esc(D.available||'Open to internships and collaborations')}</p>
-    <h1 style="--i:1">${esc(D.name)}</h1><p class="role" style="--i:2">${esc(D.role)}</p><p style="--i:3">${esc(D.summary)}</p>
-    <div class="xrow" style="--i:4"><a class="xbtn pri" href="${D.resume}">Download résumé <span class="xar">↓</span></a><button class="xbtn" data-to="xcontact">Contact</button>${D.links.map(([n,u])=>`<a class="xbtn" href="${u}">${esc(n)} <span class="xar">↗</span></a>`).join('')}</div></div>
-  </section>
-  <div class="xstats rv">${D.stats.map(stat).join('')}</div>
-  <section class="xsec" id="xprojects">${head('xprojects','p')}<div class="xgrid">${by('p').map(([i,t],n)=>`<article class="xcard rv${t.kind==='soon'?' soon':''}" data-d="${n}" style="--c:${C(t.line)}"><div class="xcat"><i></i>${t.kind==='soon'?'Under construction':'Projects line'}</div><h3>${esc(t.title)}</h3><div class="xmeta">${esc(t.date||'')}</div><p>${esc(t.text)}</p>${tags(t)}${t.demo?`<div class="xlinks"><a href="${t.demo}">Live demo <span class="xar">↗</span></a><a href="${t.code}">Code <span class="xar">↗</span></a></div>`:''}</article>`).join('')}</div></section>
-  <section class="xsec" id="xjourney">${head('xjourney','j')}<ol class="tl rv">${by('j').reverse().map(([i,t],n)=>`<li class="rv" data-d="${n+1}"><h3>${esc(t.title)}</h3><div class="xmeta">${esc(t.date||'')}</div><p>${esc(t.text)}</p></li>`).join('')}</ol></section>
-  <section class="xsec" id="xskills">${head('xskills','s')}<div class="xgrid">${by('s').map(([i,t],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><i></i>Skills line</div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${tags(t)}</article>`).join('')}</div></section>
-  <section class="xsec" id="xactivity">${head('xactivity','s')}<div class="xgrid xact">${D.activity.map(([a,b,c],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><span class="xlive"></span>${esc(a)}</div><h3>${esc(b)}</h3><div class="xmeta">${esc(c)}</div></article>`).join('')}</div></section>
-  ${D.reviews.length?`<section class="xsec" id="xreviews">${head('xreviews','p')}<div class="xgrid">${D.reviews.map(([q,n,w],k)=>`<figure class="xcard rv" data-d="${k}" style="margin:0;--c:${C('p')}"><p>“${esc(q)}”</p><figcaption class="xmeta">${esc(n)} · ${esc(w)}</figcaption></figure>`).join('')}</div></section>`:''}
-  <section class="xsec" id="xcontact">${head('xcontact','j')}<div class="xcontact"><div class="rv"><p>${esc(D.contactText||D.st.contact.text)}</p><p class="xmail"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p><div class="xrow">${D.links.map(([n,u])=>`<a class="xbtn" href="${u}">${esc(n)} <span class="xar">↗</span></a>`).join('')}</div></div>
-  <form class="xform rv" data-d="1" id="xf" novalidate><input id="xn" placeholder="Your name" aria-label="Your name"><input id="xe" type="email" placeholder="Your email" aria-label="Your email"><textarea id="xm" rows="4" placeholder="Message" aria-label="Message"></textarea><button class="xbtn pri">Send message <span class="xar">→</span></button><div class="xmeta" id="xfn"></div></form></div></section>
-  <footer class="xfoot"><div class="xrail">${rail}</div><div class="xfrow"><span>Sample content, swap in your own · Activity figures go live from GitHub and LeetCode in the full build.</span><button class="xlinkbtn" id="xback2">Ride the scenic route ↗</button></div></footer>
-  </div>`;
-  const X=$('xw');fitBar();
-  $('xback').onclick=()=>toExpress(false);$('xback2').onclick=()=>toExpress(false);$('xnight').onclick=e=>toNight(!S.night,e.currentTarget);
-  $('xf').onsubmit=e=>{e.preventDefault();sendForm('xn','xe','xm','xfn')};
-  X.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.to)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}));
-  const countUp=b=>{const t=+b.dataset.n,suf=b.dataset.s||'';if(RM)return;const s0=performance.now();b.textContent='0'+suf;const f=now=>{const p=Math.min(1,(now-s0)/1000);b.textContent=Math.round(t*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target;setTimeout(()=>el.classList.add('in'),(+el.dataset.d||0)*90);if(el.matches('.xstats'))el.querySelectorAll('b[data-n]').forEach(countUp)}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
-  X.querySelectorAll('.rv').forEach(el=>io.observe(el));
-  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)X.querySelectorAll('.xnav button').forEach(b=>b.classList.toggle('on',b.dataset.to===e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-  X.querySelectorAll('.xsec').forEach(sec=>spy.observe(sec));
-  const fx=$('xfx');if(fx&&!fx.innerHTML){let o='';
-    const sc=SEASON_COLS[SEASON];
-    if(SEASON==='snow'||SEASON==='petals'||SEASON==='leaves'){const n=SEASON==='snow'?55:36;for(let i=0;i<n;i++){const sz=4+(i*7)%7,du=12+(i*11)%13;o+=`<i class="xsnow" style="left:${(i*137)%100}%;--y:${(i*53)%100}%;--dx:${((i*29)%60)-30}px;width:${sz}px;height:${sz}px;animation-duration:${du}s;animation-delay:-${((i*2.3)%du).toFixed(1)}s${SEASON==='snow'?'':`;background:${sc[i%sc.length]};border-radius:${SEASON==='leaves'?'2px':'50% 0'}`}"></i>`}}
-    else if(SEASON==='rain'){for(let i=0;i<60;i++){o+=`<i class="xrain" style="left:${(i*137)%110}%;animation-duration:${(.8+(i%5)*.15).toFixed(2)}s;animation-delay:-${((i*.31)%1.4).toFixed(2)}s"></i>`}}
-    else if(SEASON==='fireflies'){for(let i=0;i<22;i++){o+=`<i class="xbokeh xfly" style="left:${(i*61)%96}%;top:${(i*37)%92}%;width:12px;height:12px;background:${sc[0]};--dx:${((i*53)%120)-60}px;--dy:${((i*41)%90)-45}px;animation-delay:-${(i*.7)%3.5}s,-${i%9}s"></i>`}}
-    if(LIGHTS){const c=['#ffd23f','#e04848','#2fae5c','#3a7bd5','#f08a24','#7d5cf0'];for(let i=0;i<16;i++){const sz=30+(i*17)%44;o+=`<i class="xbokeh" style="left:${(i*61)%96}%;top:${i<10?(i*7)%16:30+(i*23)%60}%;width:${sz}px;height:${sz}px;background:${c[i%6]};animation-delay:-${(i*.7)%3.5}s"></i>`}}
-    fx.innerHTML=o}
-}
 
 /* ======= Events ======= */
 function act(e){const st=e.target.closest('.st'),cn=e.target.closest('.coin'),qb=e.target.closest('.qb');
@@ -109,19 +41,8 @@ function act(e){const st=e.target.closest('.st'),cn=e.target.closest('.coin'),qb
 $('map').addEventListener('click',act);
 $('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCard();closePlanner();closeM();stopTour()}});
-$('expBtn').onclick=()=>toExpress(true);
-$('chipGo').onclick=()=>toExpress(true);
-$('chipX').onclick=()=>{$('chip').hidden=true};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='express'){setExpress(true);return}if(S.express)setExpress(false);if(BYSLUG[h]&&BYSLUG[h]!==S.at)go(BYSLUG[h])});
 setInterval(()=>{if(S.express)return;V.T--;if(V.T<=0){V.T=300;toast("Time's up! Short on time? Try the Express line.");if(!S.express)$('chip').hidden=false}hud()},1000);
-
-/* ======= Express: seasonal backdrop drifts with the mouse (mouse only, off for reduced motion) ======= */
-if(matchMedia('(pointer: fine)').matches&&!RM){
-  const fx=$('xfx');let tx=0,ty=0,cx=0,cy=0,xraf=0;
-  const drift=()=>{cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;fx.style.transform=`translate(${(-cx*30).toFixed(1)}px,${(-cy*20).toFixed(1)}px)`;xraf=Math.abs(tx-cx)+Math.abs(ty-cy)>.002?requestAnimationFrame(drift):0};
-  addEventListener('pointermove',e=>{if(!S.express||e.pointerType!=='mouse')return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;if(!xraf)xraf=requestAnimationFrame(drift)},{passive:true});
-  document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&S.express){tx=ty=0;if(!xraf)xraf=requestAnimationFrame(drift)}});
-}
 
 function boot(saved){
   const pref=loadSaved();   /* checked saved data: only the parts that are valid */
@@ -138,4 +59,3 @@ function boot(saved){
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 
-export { setExpress, toExpress };

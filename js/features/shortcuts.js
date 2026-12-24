@@ -7,7 +7,7 @@ import { openPlanner } from './search.js';
 import { startTour, stopTour } from './tour.js';
 import { openPassport } from './passport.js';
 import { toNight } from './day-night.js';
-import { toExpress } from '../app.js';
+import { toExpress } from '../express/express.js';
 
 /* ======= Keyboard shortcuts ======= */
 function openKeys(){openM('Keyboard shortcuts',`<dl class="keys">${[['/','Search stops'],['T','Start or stop the tour'],['P','Open your passport'],['N','Day or night'],['M','Sound on or off'],['E','Express mode'],['?','This list'],['Esc','Close whatever is open']].map(([k,v])=>`<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join('')}</dl><p class="note">There might be one more secret code. Old gamers will know it.</p>`)}
