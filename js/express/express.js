@@ -38,7 +38,7 @@ function fitBar(){const bar=document.querySelector('.xbar'),nav=bar?.querySelect
 function renderX(){
   const by=k=>Object.entries(D.st).filter(([i,t])=>(t.line===k||(k==='p'&&t.line==='u'))&&t.kind!=='hub'&&t.kind!=='end');
   const C=k=>D.lines[k][1];
-  const secs=[['xprojects','Projects','p'],['xjourney','Journey','j'],['xskills','Skills','s'],['xactivity','Activity','s'],['xcontact','Contact','j']];
+  const secs=[['xprojects','Projects','p'],['xlabs','Labs','l'],['xjourney','Journey','j'],['xskills','Skills','s'],['xactivity','Activity','s'],['xcontact','Contact','j']];
   if(D.reviews.length)secs.splice(4,0,['xreviews','Reviews','p']);
   const head=(id,k)=>{const sc=secs.find(x=>x[0]===id);return `<h2 class="rv"><i class="xst" style="--c:${C(k)}"></i>${esc(sc[1])}<span class="xline" style="--c:${C(k)}"></span></h2>`};
   const stat=([n,l])=>{const m=String(n).match(/^(\d+)(.*)$/);const cnt=m&&+m[1]<1000;return `<div><b${cnt?` data-n="${m[1]}" data-s="${esc(m[2])}"`:''}>${esc(n)}</b><span>${esc(l)}</span></div>`};
@@ -56,13 +56,14 @@ function renderX(){
   </section>
   <div class="xstats rv">${D.stats.map(stat).join('')}</div>
   <section class="xsec" id="xprojects">${head('xprojects','p')}<div class="xgrid">${by('p').map(([i,t],n)=>`<article class="xcard rv${t.kind==='soon'?' soon':''}" data-d="${n}" style="--c:${C(t.line)}"><div class="xcat"><i></i>${t.kind==='soon'?'Under construction':'Projects line'}</div><h3>${esc(t.title)}</h3><div class="xmeta">${esc(t.date||'')}</div><p>${esc(t.text)}</p>${tags(t)}${t.demo?`<div class="xlinks"><a href="${t.demo}">Live demo <span class="xar">↗</span></a><a href="${t.code}">Code <span class="xar">↗</span></a></div>`:''}</article>`).join('')}</div></section>
+  <section class="xsec" id="xlabs">${head('xlabs','l')}<div class="xgrid">${by('l').map(([i,t],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('l')}"><div class="xcat"><i></i>Labs line</div><h3>${esc(t.title)}</h3>${t.date?`<div class="xmeta">${esc(t.date)}</div>`:''}<p>${esc(t.text)}</p>${tags(t)}</article>`).join('')}</div></section>
   <section class="xsec" id="xjourney">${head('xjourney','j')}<ol class="tl rv">${by('j').reverse().map(([i,t],n)=>`<li class="rv" data-d="${n+1}"><h3>${esc(t.title)}</h3><div class="xmeta">${esc(t.date||'')}</div><p>${esc(t.text)}</p></li>`).join('')}</ol></section>
   <section class="xsec" id="xskills">${head('xskills','s')}<div class="xgrid">${by('s').map(([i,t],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><i></i>Skills line</div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${tags(t)}</article>`).join('')}</div></section>
   <section class="xsec" id="xactivity">${head('xactivity','s')}<div class="xgrid xact">${D.activity.map(([a,b,c],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><span class="xlive"></span>${esc(a)}</div><h3>${esc(b)}</h3><div class="xmeta">${esc(c)}</div></article>`).join('')}</div></section>
   ${D.reviews.length?`<section class="xsec" id="xreviews">${head('xreviews','p')}<div class="xgrid">${D.reviews.map(([q,n,w],k)=>`<figure class="xcard rv" data-d="${k}" style="margin:0;--c:${C('p')}"><p>“${esc(q)}”</p><figcaption class="xmeta">${esc(n)} · ${esc(w)}</figcaption></figure>`).join('')}</div></section>`:''}
   <section class="xsec" id="xcontact">${head('xcontact','j')}<div class="xcontact"><div class="rv"><p>${esc(D.contactText||D.st.contact.text)}</p><p class="xmail"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p><div class="xrow">${D.links.map(([n,u])=>`<a class="xbtn" href="${u}">${esc(n)} <span class="xar">↗</span></a>`).join('')}</div></div>
   <form class="xform rv" data-d="1" id="xf" novalidate><input id="xn" placeholder="Your name" aria-label="Your name"><input id="xe" type="email" placeholder="Your email" aria-label="Your email"><textarea id="xm" rows="4" placeholder="Message" aria-label="Message"></textarea><button class="xbtn pri">Send message <span class="xar">→</span></button><div class="xmeta" id="xfn"></div></form></div></section>
-  <footer class="xfoot"><div class="xrail">${rail}</div><div class="xfrow"><span>Sample content, swap in your own · Activity figures go live from GitHub and LeetCode in the full build.</span><button class="xlinkbtn" id="xback2">Ride the scenic route ↗</button></div></footer>
+  <footer class="xfoot"><div class="xrail">${rail}</div><div class="xfrow"><span>Hand-built in plain HTML, CSS and JavaScript · no frameworks, no build step.</span><button class="xlinkbtn" id="xback2">Ride the scenic route ↗</button></div></footer>
   </div>`;
   const X=$('xw');fitBar();
   $('xback').onclick=()=>toExpress(false);$('xback2').onclick=()=>toExpress(false);$('xnight').onclick=e=>toNight(!S.night,e.currentTarget);
