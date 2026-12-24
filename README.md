@@ -2,7 +2,7 @@
 
 An interactive portfolio drawn as a pixel-art metro map in a retro platformer sky.
 
-- **Scenic route:** click a station to ride the train there and read its station board. Projects, journey milestones and skills each have their own line. You can search stops by skill, take an auto-ride tour, collect passport stamps and coins, switch between day and night, and find hidden easter eggs and mini-games (Metro Dash, Snake).
+- **Scenic route:** click a station to ride the train there and read its station board. Featured projects, smaller lab builds, journey milestones and skills each have their own line. You can search stops by skill, take an auto-ride tour, collect passport stamps and coins, switch between day and night, and find hidden easter eggs and mini-games (Metro Dash, Snake).
 - **Express mode:** the same content as a clean, recruiter-friendly one-page résumé, with a section bar and gentle scroll-in animations. It opens from the **Express ▸** button or directly at `#express`.
 
 Live site: **https://adishenoy0807.github.io**
