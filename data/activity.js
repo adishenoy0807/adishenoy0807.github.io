@@ -2,7 +2,7 @@
    Each row is [destination, details, status]. */
 export default [
   ['NiftyBot', 'Paper-trading workflow', 'Building'],
-  ['Tuesday Tark', 'Weekly 40–45s tech reels', 'Every Tuesday'],
+  ['Projects', '7 builds on the map', 'On time'],
   ['LTCE', 'CSE (AI & ML) · second year', 'On track'],
   ['This site', 'Pixel metro map in plain JS', 'Live'],
   ['Next stop', 'A first internship', 'Boarding']

@@ -22,7 +22,7 @@ export default {
     ['9', 'Projects & experiments'],
     ['12', 'NiftyBot modules'],
     ['3', 'Arduino prototypes'],
-    ['Weekly', 'Tuesday Tark reels']
+    ['AI & ML', 'Specialisation']
   ],
   /* Secrets hint: a small note shown once to new visitors on the map, nudging them to click around and find the easter eggs.
      Set it to '' to turn it off. */
