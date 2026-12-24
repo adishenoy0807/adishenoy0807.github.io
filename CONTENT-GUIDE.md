@@ -137,7 +137,7 @@ The order of the entries is the order of the passport stamps.
 | `resume:1` | Optional: adds an "Open my résumé" button |
 | `slug` | Optional custom link name. Otherwise `name` becomes the link, e.g. `#project-two` |
 
-Some icons have an easter egg attached. For example, `snake` opens Snake, `arcade` opens Metro Dash and `brief` opens the résumé.
+Some icons have an easter egg attached. For example, `snake` opens Snake, `arcade` opens Metro Dash and `brief` opens the résumé. The labels screen readers read for these icons are `IL` in `js/eggs/icon-labels.js`; the eggs themselves are in `js/eggs/` and the games in `js/games/`.
 
 ### Add a station
 1. Add the entry to `data/stations.js` (as above), with an id that isn't used yet.

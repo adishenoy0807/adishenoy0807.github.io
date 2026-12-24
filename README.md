@@ -19,7 +19,7 @@ It is plain HTML, CSS and JavaScript. There is no build step, no framework and n
 
 ## Run locally
 
-The site's script is made of JavaScript modules (`js/app.js` loads the files in `js/` and `data/`). Browsers block modules on pages opened straight from disk (`file://`), so double-clicking `index.html` shows a blank map. Preview the site through a tiny local web server instead. From this folder, run one of these:
+The site's script is made of JavaScript modules (`js/main.js` loads the files in `js/` and `data/`). Browsers block modules on pages opened straight from disk (`file://`), so double-clicking `index.html` shows a blank map. Preview the site through a tiny local web server instead. From this folder, run one of these:
 
 ```powershell
 python -m http.server 8000
