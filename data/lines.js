@@ -3,6 +3,7 @@
 /* Line key → [display name, colour] */
 export const lines = {
   p: ['Projects', '#f0642e'],
+  l: ['Labs', '#2f80d8'],
   j: ['Journey', '#7d5cf0'],
   s: ['Skills', '#2fae5c'],
   u: ['Under construction', '#8a8f9c']
@@ -11,8 +12,9 @@ export const lines = {
 /* Tracks. pts lists station ids in riding order; an [x, y] pair is a bend or an end point with no station.
    Two tracks sharing a station make it an interchange. dash: 1 draws a dashed "under construction" track. */
 export const tracks = [
-  { k: 's', pts: ['py', 'club', 'ui', 'web'] },
-  { k: 'p', pts: [[110, 380], 'p1', 'central', 'hack'] },
-  { k: 'u', pts: ['hack', 'soon'], dash: 1 },
-  { k: 'j', pts: ['c12', 'club', 'central', 'intern', 'contact'] }
+  { k: 's', pts: ['py', 'gdg', 'ai', 'apis', 'web'] },
+  { k: 'l', pts: ['campus', 'discord', [200, 600], 'unity', 'arduino'] },
+  { k: 'p', pts: [[80, 380], 'campus', 'krishi', 'central', 'vibe', 'nifty'] },
+  { k: 'u', pts: ['nifty', 'soon'], dash: 1 },
+  { k: 'j', pts: ['c12', 'gdg', 'tark', 'central', 'intern', 'contact'] }
 ];

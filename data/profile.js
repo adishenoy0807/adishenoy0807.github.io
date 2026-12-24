@@ -1,17 +1,17 @@
 /* Your details: name, role and intro (HUD, Express mode, boarding pass), contact email, résumé link,
    link buttons and the number tiles in Express mode. See CONTENT-GUIDE.md, section 1. */
 export default {
-  name: 'Zych',
-  role: 'Computer engineering student · web & game developer',
-  summary: 'I build playful, fast web experiences and small games. Currently learning full-stack development and looking for internships and collaborations.',
-  email: 'zych@example.com',
+  name: 'Adi Shenoy',
+  role: 'CSE (AI & ML) student · software, automation & AI',
+  summary: 'Computer Science and Engineering student specialising in AI and ML. I build practical software (web apps, Python automation, bots and the odd hardware prototype) and enjoy turning ideas into working projects.',
+  /* Placeholder: replace with your real email */
+  email: 'adi@example.com',
   /* Link to your résumé PDF. '#' means not added yet. */
   resume: '#',
-  /* Buttons in Express mode: ['Label', 'URL'] */
+  /* Buttons in Express mode: ['Label', 'URL']. LinkedIn is a placeholder until the real profile URL is added. */
   links: [
-    ['GitHub', 'https://github.com/'],
-    ['LinkedIn', 'https://www.linkedin.com/'],
-    ['LeetCode', 'https://leetcode.com/']
+    ['GitHub', 'https://github.com/adishenoy0807'],
+    ['LinkedIn', 'https://www.linkedin.com/']
   ],
   /* Optional extras: delete the // at the start of a line to use it. */
   // available: 'Open to summer 2027 internships',   // green pill at the top of Express mode
@@ -19,10 +19,10 @@ export default {
   // season: 'rain',                                  // force one seasonal effect all year
   /* Number tiles in Express mode: ['value', 'label'] */
   stats: [
-    ['3', 'Projects built'],
-    ['1', 'Hackathon'],
-    ['150+', 'Problems solved'],
-    ['2027', 'Next stop: more']
+    ['9', 'Projects & experiments'],
+    ['12', 'NiftyBot modules'],
+    ['3', 'Arduino prototypes'],
+    ['Weekly', 'Tuesday Tark reels']
   ],
   /* Secrets hint: a small note shown once to new visitors on the map, nudging them to click around and find the easter eggs.
      Set it to '' to turn it off. */
