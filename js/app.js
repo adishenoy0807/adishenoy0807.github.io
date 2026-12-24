@@ -21,6 +21,8 @@ import './features/shortcuts.js';
 import './features/ticker.js';
 import './features/departures-board.js';
 import { hideHint } from './features/hint.js';
+import { collectCoin, resumeCoins } from './eggs/coins.js';
+import { honk, sunMoon, bumpBrick, questionBlock } from './eggs/map-eggs.js';
 
 /* ======= Express mode ======= */
 /* Going to Express stops the tour, closes whatever is open and drops any queued ride; a ride under way finishes silently */
@@ -91,23 +93,6 @@ function renderX(){
     fx.innerHTML=o}
 }
 
-/* ======= Easter egg: all coins ======= */
-const CT={};let roundT=0;
-function restoreCoin(i){S.got=S.got.filter(x=>x!==i);const el=document.querySelector(`.coin[data-c="${i}"]`);if(!el)return;el.classList.remove('got');el.classList.add('back');el.setAttribute('tabindex','0');setTimeout(()=>el.classList.remove('back'),600)}
-function respawnCoin(i,ms){clearTimeout(CT[i]);CT[i]=setTimeout(()=>{if(S.got.length<11&&S.got.includes(i)){restoreCoin(i);beep(1568,.05)}},ms)}
-function newRound(){Object.keys(CT).forEach(k=>clearTimeout(CT[k]));S.round=(S.round||1)+1;[...S.got].forEach(restoreCoin);S.got=[];beep(784,.08);setTimeout(()=>beep(1175,.12),100);toast('Round '+S.round+'! Fresh coins have arrived on the line.')}
-function celebrate(){
-  const first=!S.egg;if(first){S.egg=true;S.score+=1000}else S.score+=500;
-  const tr=$('train');tr.classList.add('gold');tr.innerHTML=train();place(...pt(S.at));
-  hud();toast(first?'All 11 coins! +1000 · your train is now a bullet train. New coins arrive soon.':'Round '+(S.round||1)+' cleared! +500 · more coins on the way.');boom();
-  clearTimeout(roundT);roundT=setTimeout(newRound,8000)}
-function boom(){
-  const cols=['#ffd23f','#e04848','#3a7bd5','#2fae5c','#f08a24','#ffffff','#8a5cd8'];
-  [[300,150,0],[620,110,250],[900,170,500],[460,230,750],[1040,110,1000],[200,260,1250]].forEach(([x,y,dl])=>setTimeout(()=>{
-    let h='<g class="fx">';for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=60+(i%3)*18;h+=`<rect class="fw" x="${x-4}" y="${y-4}" width="8" height="8" fill="${cols[(i+dl/250)%cols.length]}" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px"/>`}
-    h+='</g>';$('map').insertAdjacentHTML('beforeend',h);const g=$('map').lastElementChild;beep(400+dl/2,.12);setTimeout(()=>g.remove(),1200)},dl));
-}
-
 /* ======= Arcade: Metro Dash ======= */
 const G={on:false,raf:0,hi:0};
 try{G.hi=+localStorage.getItem('zmArcade')||0}catch(e){}
@@ -149,21 +134,17 @@ document.addEventListener('keydown',e=>{if($('arc').hidden)return;trapTab(e,$('a
 /* ======= Events ======= */
 function act(e){const st=e.target.closest('.st'),cn=e.target.closest('.coin'),qb=e.target.closest('.qb');
   if(st)go(st.dataset.id);
-  else if(cn){const i=+cn.dataset.c;if(S.got.includes(i))return;S.got.push(i);S.coins++;S.score+=200;cn.classList.add('got');cn.setAttribute('tabindex','-1');beep(988,.07);setTimeout(()=>beep(1319,.2),80);hud();if(S.got.length>=11)celebrate();else respawnCoin(i,40000)}
+  else if(cn)collectCoin(cn);
   else if(e.target.closest('.arcade'))openGame()
   else if(e.target.closest('.brief'))askResume()
   else if(e.target.closest('.ico'))iconEgg(e.target.closest('.ico'))
-  else if(e.target.closest('#train')){const h=$('th');h.classList.remove('hop');void h.getBBox();h.classList.add('hop');S.honk=(S.honk||0)+1;beep(330,.15);setTimeout(()=>beep(262,.2),160);if(S.honk===1){S.score+=150;hud()}toast(S.honk%5===0?'The driver politely asks you to stop poking the train.':'Choo choo! All aboard.')}
-  else if(e.target.closest('#sun,#moon')){toNight(!S.night);beep(S.night?440:880,.12);toast(S.night?'You switched off the sun. Night service begins.':'Good morning! Day service resumes.')}
-  else if(e.target.closest('.brick')){const bk=e.target.closest('.brick');bk.classList.remove('bump');void bk.getBBox();bk.classList.add('bump');beep(200,.06);const i=+bk.dataset.b;S.bk=S.bk||[];if(!S.bk.includes(i)){S.bk.push(i);S.score+=50;hud();if(S.bk.length===3){S.score+=500;hud();toast('All three bricks bumped! +500. You really do read every pixel.')}}}
-  else if(qb){qb.classList.remove('bump');void qb.getBBox();qb.classList.add('bump');if(!S.q){S.q=1;S.score+=500;hud()}beep(660,.1);toast('Fun fact: '+D.facts[Math.floor(Math.random()*D.facts.length)])}}
+  else if(e.target.closest('#train'))honk();
+  else if(e.target.closest('#sun,#moon'))sunMoon();
+  else if(e.target.closest('.brick'))bumpBrick(e.target.closest('.brick'));
+  else if(qb)questionBlock(qb)}
 $('map').addEventListener('click',act);
 $('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCard();closePlanner();closeM();stopTour()}});
-$('stage').onclick=()=>{beep(220,.12);toast('Stage 1-2 is locked. It opens when the next project ships.')};
-const KC=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
-document.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;kp=k===KC[kp]?kp+1:(k===KC[0]?1:0);if(kp===KC.length){kp=0;if(S.express)return;boom();if(!S.kon){S.kon=1;S.score+=3000;hud()}toast('Konami code! +30 lives… well, +3000 points.')}});
-try{console.log('%cZych Metro','font:16px monospace;color:#ffcf4a;background:#1b1b2f;padding:4px 8px','\nPeeking under the hood? You\'re my kind of person. Say hi at '+D.email)}catch(e){}
 $('expBtn').onclick=()=>toExpress(true);
 $('chipGo').onclick=()=>toExpress(true);
 $('chipX').onclick=()=>{$('chip').hidden=true};
@@ -233,7 +214,7 @@ function boot(saved){
   if(!saved||saved.night===undefined)S.night=pref.night??true; /* night mode by default; a visitor's own day/night choice is remembered */
   S.touring=false;const deep=BYSLUG[location.hash.slice(1)];if(deep)S.at=deep;
   draw();setNight(S.night);setSoundUI();hud();
-  if(S.got.length>=11)roundT=setTimeout(newRound,8000);else S.got.forEach((i,n)=>respawnCoin(i,15000+n*700));
+  resumeCoins();
   setExpress(location.hash==='#express'||!!(saved&&saved.express));
   /* Straight to the map: only a direct link (#python…) opens its station card; otherwise the route chooser shows (once per visit) */
   if(!S.express){if(deep)card(S.at);else splash();setTimeout(()=>{if(!S.express)$('chip').hidden=false},20000)}
@@ -241,4 +222,4 @@ function boot(saved){
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 
-export { setExpress, toExpress, boom, IL };
+export { setExpress, toExpress, IL };

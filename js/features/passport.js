@@ -4,7 +4,7 @@ import { $, esc } from '../core/utils.js';
 import { hud, toast } from '../core/hud.js';
 import { openM, closeM } from '../core/modal.js';
 import { go } from '../map/train.js';
-import { boom } from '../app.js';
+import { boom } from '../eggs/coins.js';
 
 /* ======= Passport and boarding pass ======= */
 const TOT=()=>Object.keys(D.st).length;
