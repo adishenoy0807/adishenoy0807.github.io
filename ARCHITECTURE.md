@@ -49,7 +49,7 @@ js/
     modal.js        shared pop-up window: openM(), closeM(), onCloseM() clean-up hooks; keeps Tab inside and returns focus to the opener
     links.js        station links: slug(), BYSLUG, setHash(), share()
   map/
-    map.js          draw() builds the whole map SVG, focusLine() highlights a line
+    map.js          draw() builds the whole map SVG, focusLine() highlights a line, COINS coin positions
     train.js        train sprite, place() with tilt, route(), go() eased ride, arrive()
     parallax.js     sky layers drift with the cursor
   features/
@@ -66,7 +66,7 @@ js/
     resume.js         askResume()
     hint.js           "Psst!" note shown once to new visitors, nudging them to look for secrets (text: secretsHint in data/profile.js)
   eggs/
-    coins.js          collect all 11 coins: collectCoin(), celebrate() bullet train, newRound(), resumeCoins(), boom() fireworks
+    coins.js          collect all the coins (COINS in map.js): collectCoin(), celebrate() bullet train, newRound(), resumeCoins(), boom() fireworks
     map-eggs.js       honk() train, sunMoon(), bumpBrick(), questionBlock() fun facts, locked stage, Konami code, console message
     icons.js          station icon eggs: iconEgg() → paint(), saveGame(), confetti(), cap toss, terminal(), inspect(), cone, Snake
     icon-labels.js    IL: the icons' labels (no imports, so the map can read them while the page is still loading)

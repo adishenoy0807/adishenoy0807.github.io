@@ -127,13 +127,13 @@ The order of the entries is the order of the passport stamps.
 |---|---|
 | `name` | Label on the map, and the stop name everywhere else |
 | `x`, `y` | Station position on the 1200 × 700 map |
-| `line` | `'p'` Projects, `'l'` Labs, `'j'` Journey, `'s'` Skills, `'u'` Under construction |
+| `line` | `'p'` Projects, `'j'` Journey, `'s'` Skills, `'u'` Under construction |
 | `kind` | Optional marker style: `'hub'` (the big central stop), `'inter'` (interchange), `'soon'` (dashed), `'end'` (end of line, which shows the contact form) |
 | `icon`, `ix`, `iy` | Optional pixel icon and its position. Icons: `floppy trophy cap brief palette window laptop snake arcade cone` |
 | `lx`, `ly`, `la` | Label position. `la:'end'` right-aligns the label. |
 | `title`, `date`, `text` | Station board heading, date line and description |
 | `tags` | Chips on the board. They are also what search finds and the quick-search tag buttons. |
-| `tl` | Optional heading above the tags. Default: "Built with" (Projects, Labs), "Highlights" (Journey), "Toolkit" (Skills). Use e.g. `tl:'Focus'` when the tags describe what a project does rather than its tech. |
+| `tl` | Optional heading above the tags. Default: "Built with" (Projects), "Highlights" (Journey), "Toolkit" (Skills). Use e.g. `tl:'Focus'` when the tags describe what a project does rather than its tech. |
 | `demo`, `code` | Optional "Live demo" / "Source code" links |
 | `resume:1` | Optional: adds an "Open my résumé" button |
 | `slug` | Optional custom link name. Otherwise `name` becomes the link, e.g. `#project-two` |
@@ -160,7 +160,6 @@ Both are in `data/lines.js`.
 ```js
 export const lines = {
   p: ['Projects', '#f0642e'],
-  l: ['Labs', '#2f80d8'],
   j: ['Journey', '#7d5cf0'],
   s: ['Skills', '#2fae5c'],
   u: ['Under construction', '#8a8f9c']
@@ -171,23 +170,22 @@ Change a line's display name or colour here.
 The tracks the train rides come just below:
 ```js
 export const tracks = [
-  { k: 's', pts: ['py', 'gdg', 'ai', 'apis', 'web'] },
-  { k: 'l', pts: ['campus', 'discord', [200, 600], 'unity', 'arduino'] },   // [x, y] = a bend or an end point with no station
-  { k: 'p', pts: [[80, 380], 'campus', 'krishi', 'central', 'vibe', 'nifty'] },
-  { k: 'u', pts: ['nifty', 'soon'], dash: 1 },               // dash: 1 = dashed "under construction" track
-  { k: 'j', pts: ['c12', 'gdg', 'tark', 'central', 'intern', 'contact'] }
+  { k: 's', pts: ['py', 'ai', 'c12', 'apis', 'web'] },
+  { k: 'p', pts: [[40, 380], 'arduino', 'discord', 'campus', 'krishi', 'central', 'vibe', 'nifty', 'unity'] },   // [x, y] = a bend or an end point with no station
+  { k: 'u', pts: ['unity', 'soon'], dash: 1 },               // dash: 1 = dashed "under construction" track
+  { k: 'j', pts: ['c12', 'central', 'intern', 'contact'] }
 ];
 ```
 - Two lines that share a station id become an interchange the train can change at.
 - Tracks are straight segments, so add `[x,y]` points to make bends.
 
-The Labs line (smaller builds and experiments) branches off the Projects line at Campus Connect.
+On the Projects line, labels alternate above and below the track so neighbouring names never collide. Keep that pattern when adding a stop (set `ly` to 350 for above, 424 for below).
 
-**A completely new line** (another colour) needs a little code as well as content: a button in the "Highlight a line" bar in `index.html`, and a section in `renderX()` in `js/express/express.js` (copy the Labs one). Changing the existing lines needs content edits only.
+**A completely new line** (another colour) needs a little code as well as content: a button in the "Highlight a line" bar in `index.html`, and a section in `renderX()` in `js/express/express.js` (copy the Skills one). Changing the existing lines needs content edits only.
 
 ## 5. Things that count stations or coins
 
-The passport counter and the "Inspect mode" toast count stations and lines by themselves. The coins are separate from stations: there are always 11.
+The passport counter and the "Inspect mode" toast count stations and lines by themselves. The coins are separate from stations: their positions are `COINS` in `js/map/map.js`, and the coin easter egg counts however many there are.
 
 ## 6. How the site looks when shared, and its icon
 
