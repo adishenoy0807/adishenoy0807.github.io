@@ -7,8 +7,8 @@ import { setSoundUI } from './core/sound.js';
 import { hud, toast } from './core/hud.js';
 import { closeM } from './core/modal.js';
 import { BYSLUG } from './core/links.js';
-import { draw } from './map/map.js';
-import { go } from './map/train.js';
+import { draw, focusLine } from './map/map.js';
+import { go, follow } from './map/train.js';
 import { closeCard, card } from './features/station-board.js';
 import { closePlanner } from './features/search.js';
 import { stopTour } from './features/tour.js';
@@ -37,7 +37,9 @@ function act(e){const st=e.target.closest('.st'),cn=e.target.closest('.coin'),qb
   else if(e.target.closest('#train'))honk();
   else if(e.target.closest('#sun,#moon'))sunMoon();
   else if(e.target.closest('.brick'))bumpBrick(e.target.closest('.brick'));
-  else if(qb)questionBlock(qb)}
+  else if(qb)questionBlock(qb)
+  else if(e.target.closest('.sign')){const k=e.target.closest('.sign').dataset.k;focusLine(k===S.focus?'':k)}
+  else if(S.focus)focusLine('')}   /* a click on empty sky shows every line again */
 $('map').addEventListener('click',act);
 $('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCard();closePlanner();closeM();stopTour()}});
@@ -50,7 +52,7 @@ function boot(saved){
   if(!saved){if(pref.visited)S.visited=pref.visited;if(pref.score!==undefined)S.score=pref.score;if(pref.coins!==undefined)S.coins=pref.coins;if(pref.sound!==undefined)S.sound=pref.sound}
   if(!saved||saved.night===undefined)S.night=pref.night??true; /* night mode by default; a visitor's own day/night choice is remembered */
   S.touring=false;const deep=BYSLUG[location.hash.slice(1)];if(deep)S.at=deep;
-  draw();setNight(S.night);setSoundUI();hud();
+  draw();follow(true);setNight(S.night);setSoundUI();hud();
   resumeCoins();
   setExpress(location.hash==='#express'||!!(saved&&saved.express));
   /* Straight to the map: only a direct link (#python…) opens its station card; otherwise the route chooser shows (once per visit) */

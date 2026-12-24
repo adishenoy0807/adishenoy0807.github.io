@@ -4,7 +4,8 @@ import { S } from '../core/state.js';
 import { $ } from '../core/utils.js';
 import { beep } from '../core/sound.js';
 import { hud, toast } from '../core/hud.js';
-import { pt, COINS } from '../map/map.js';
+import { COINS } from '../map/map.js';
+import { pt } from '../map/geometry.js';
 import { train, place } from '../map/train.js';
 
 /* ======= Easter egg: all coins ======= */
@@ -19,7 +20,7 @@ function celebrate(){
   clearTimeout(roundT);roundT=setTimeout(newRound,8000)}
 function boom(){
   const cols=['#ffd23f','#e04848','#3a7bd5','#2fae5c','#f08a24','#ffffff','#8a5cd8'];
-  [[300,150,0],[620,110,250],[900,170,500],[460,230,750],[1040,110,1000],[200,260,1250]].forEach(([x,y,dl])=>setTimeout(()=>{
+  [[400,170,0],[830,120,250],[1200,210,500],[620,280,750],[1390,130,1000],[270,300,1250]].forEach(([x,y,dl])=>setTimeout(()=>{
     let h='<g class="fx">';for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=60+(i%3)*18;h+=`<rect class="fw" x="${x-4}" y="${y-4}" width="8" height="8" fill="${cols[(i+dl/250)%cols.length]}" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px"/>`}
     h+='</g>';$('map').insertAdjacentHTML('beforeend',h);const g=$('map').lastElementChild;beep(400+dl/2,.12);setTimeout(()=>g.remove(),1200)},dl));
 }

@@ -1,4 +1,4 @@
-/* The "Now boarding" ticker under the HUD. */
+/* The "Now boarding" ticker on the platform sign under the map. */
 import { D } from '../core/state.js';
 import { $, esc } from '../core/utils.js';
 

@@ -15,7 +15,7 @@ function runQ(raw){const q=raw.trim().toLowerCase();
   $('map').classList.toggle('search',!!q);
   document.querySelectorAll('#map [data-sid]').forEach(e=>e.classList.toggle('hit',ids.includes(e.dataset.sid)));
   $('pltags').innerHTML=q?'':TAGS.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('');
-  $('plres').innerHTML=!q?'':ids.length?ids.map(id=>{const t=D.st[id];return `<li><button data-r="${id}"><i style="background:${D.lines[t.line][1]}"></i><span><b>${esc(t.name)}</b> · ${esc(t.title)}</span><small>${esc(D.lines[t.line][0])}</small></button></li>`}).join(''):`<li class="note">No stops match “${esc(raw.trim())}”. Try a skill like React or Python.</li>`}
+  $('plres').innerHTML=!q?'':ids.length?ids.map(id=>{const t=D.st[id];return `<li><button data-r="${id}"><i style="background:${D.lines[t.line][1]}"></i><span><b>${esc(t.name)}</b> · ${esc(t.title)}</span><small>${esc(D.lines[t.line][0])}</small></button></li>`}).join(''):`<li class="note">No stops match “${esc(raw.trim())}”. Try a skill like Python or JavaScript.</li>`}
 $('findBtn').onclick=openPlanner;$('plX').onclick=closePlanner;
 $('q').addEventListener('input',e=>runQ(e.target.value));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('plres').querySelector('[data-r]');if(b)b.click()}});

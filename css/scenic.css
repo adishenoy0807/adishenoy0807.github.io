@@ -1,20 +1,22 @@
 /* Scenic route: HUD, line buttons, ticker, the metro map, search panel, tour pill, station board, seasonal map effects and seasonal ground. */
 .scene{background:var(--sky);transition:background .4s}
-.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start;padding:14px 18px 0;max-width:1240px;margin:0 auto}
-.stat{font:14px/1.5 var(--px);color:var(--ink);text-shadow:2px 2px 0 var(--halo)}
-.stat b{display:block;font-weight:400}
-.hl{display:flex;gap:28px}
-.hr{display:flex;gap:18px;justify-content:flex-end;flex-wrap:wrap;align-items:flex-start}
-.banner{text-align:center;background:#ffcf4a;border:4px solid #1b1b2f;box-shadow:5px 5px 0 #1b1b2f;padding:10px 18px 8px;color:#1b1b2f}
-.banner h1{margin:0;font:400 clamp(14px,2.4vw,24px)/1.2 var(--px)}
-.banner p{margin:6px 0 0;font:700 15px/1.2 var(--rd)}
-.ctrls{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:16px 18px 0}
-.tools{display:flex;gap:10px;flex-wrap:wrap}
+/* Top bar: name, tools, small buttons and Express on one line */
+.topbar .pxbtn,.banner h1{white-space:nowrap}
+.topbar{display:flex;align-items:center;gap:14px;padding:12px 24px;position:relative;z-index:2}
+.tools{display:flex;gap:10px;margin-left:auto}
+.stat{font:12px/1.5 var(--px);color:#9a9ec4;display:flex;gap:10px}
+.stat b{font-weight:400;color:#fff}
+.banner{text-align:center;background:#ffcf4a;border:4px solid #1b1b2f;box-shadow:4px 4px 0 #1b1b2f;padding:9px 16px 7px;color:#1b1b2f}
+.banner h1{margin:0;font:400 18px/1.2 var(--px)}
+.banner p{margin:4px 0 0;font:700 14px/1.2 var(--rd)}
 .hbtns{display:flex;gap:8px}
 .ibtn{width:44px;height:44px;display:grid;place-items:center;background:#fff;color:#1b1b2f;border:3px solid #1b1b2f;box-shadow:3px 3px 0 #1b1b2f;font:600 20px var(--pf);padding:0}
 .ibtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1b2f}
-.ticker{display:flex;max-width:1204px;margin:16px auto 0;border:4px solid #1b1b2f;background:#111326;box-shadow:4px 4px 0 #1b1b2f}
-.tk-l{background:#ff6f3c;color:#1b1b2f;font:600 16px/1 var(--pf);padding:10px 12px;white-space:nowrap;border-right:4px solid #1b1b2f;display:flex;align-items:center}
+/* Platform sign under the map: the ticker, then the score */
+.platform{display:flex;align-items:stretch;background:#111326;border-block:4px solid #1b1b2f}
+.ticker{display:flex;flex:1}
+.stats{display:flex;align-items:center;gap:26px;padding:0 24px;border-left:4px solid #1b1b2f}
+.tk-l{background:#ff6f3c;color:#1b1b2f;font:600 16px/1 var(--pf);padding:14px 18px;white-space:nowrap;border-right:4px solid #1b1b2f;display:flex;align-items:center}
 .tk-w{overflow:hidden;flex:1;display:flex;align-items:center}
 .tk{display:flex;gap:56px;white-space:nowrap;color:#ffcf4a;font:600 18px var(--pf);padding-left:28px;animation:tick 45s linear infinite}
 .tk,.tk>span{flex:none}
@@ -35,11 +37,11 @@
 .tourpill{position:absolute;z-index:5;top:12px;left:12px;display:flex;gap:10px;align-items:center;background:#1b1b2f;color:#fff;font:600 17px var(--pf);padding:4px 4px 4px 14px;border:3px solid #ffcf4a}
 .tourpill[hidden]{display:none}
 .flake{animation:fall linear infinite}
-@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(720px)}}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(860px)}}
 .tumble{transform-box:fill-box;transform-origin:center;animation:tumble linear infinite}
-@keyframes tumble{from{transform:translate(0,-40px) rotate(0)}to{transform:translate(var(--dx),720px) rotate(var(--rot))}}
+@keyframes tumble{from{transform:translate(0,-40px) rotate(0)}to{transform:translate(var(--dx),860px) rotate(var(--rot))}}
 .drop{animation:rainfall linear infinite}
-@keyframes rainfall{from{transform:translate(0,-40px)}to{transform:translate(-60px,720px)}}
+@keyframes rainfall{from{transform:translate(0,-40px)}to{transform:translate(-60px,860px)}}
 .ffly{animation:ffly ease-in-out infinite alternate,ffglow ease-in-out infinite alternate}
 @keyframes ffly{to{transform:translate(var(--dx),var(--dy))}}
 @keyframes ffglow{from{opacity:.2}to{opacity:1}}
@@ -52,16 +54,23 @@ html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
 .bulb{animation:tw 1.2s steps(2) infinite}
 @keyframes tw{50%{opacity:.25}}
 .express-btn{background:#ff6f3c;color:#1b1b2f}
-.linesel{display:flex;gap:8px;flex-wrap:wrap}
-.linesel .pxbtn[aria-pressed="true"]{background:#ffcf4a}
-.linesel i{display:inline-block;width:18px;height:10px;border:2px solid #1b1b2f}
+/* Line name signs on the map */
+.sign{cursor:pointer;outline:none}
+.sign text{font:700 20px var(--pf);fill:#fff;letter-spacing:.5px}
+.sign[data-k="s"] text,.sign[data-k="p"] text{fill:#1b1b2f}
+.sign rect{transition:stroke .15s}
+.sign:hover rect,.sign:focus-visible rect,.sign[aria-pressed="true"] rect{stroke:#ffd23f}
 #map [data-ks]{transition:opacity .3s}
 #map .dim{opacity:.18}
-.mapwrap{position:relative;max-width:1240px;margin:0 auto}
-.mapscroll{overflow-x:auto}
-#map{display:block;width:100%;min-width:860px;height:auto;shape-rendering:crispEdges}
-.lbl{font:800 22px var(--pf);fill:var(--ink);stroke:var(--halo);stroke-width:6px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
-.lbl.big{font-size:26px}
+/* The map fills the window below the top bar; the SVG shows extra scenery at the sides on wide screens */
+.mapwrap{position:relative}
+.mapscroll{overflow-x:auto;overflow-y:hidden}
+#map{display:block;width:100%;height:max(500px,min(54vw,calc(100vh - 146px)));shape-rendering:crispEdges}
+.track path{fill:none;stroke-linejoin:round;stroke-linecap:round;shape-rendering:auto}
+.st,#train{shape-rendering:auto}
+.citylights{opacity:0;transition:opacity .4s}.night .citylights{opacity:.35}
+.lbl{font:800 25px var(--pf);fill:var(--ink);stroke:var(--halo);stroke-width:6px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.lbl.big{font-size:28px}
 .st{cursor:pointer;outline:none}
 .st .ring{transition:transform .15s;transform-box:fill-box;transform-origin:center}
 .st:hover .ring,.st:focus-visible .ring{transform:scale(1.25)}
@@ -112,7 +121,10 @@ html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
 .strip .cur .sd{background:#ffd23f;transform:scale(1.35);box-shadow:0 0 0 3px var(--card)}
 .strip button:hover .sd{transform:scale(1.2)}
 .sn{font:600 14px/1.2 var(--rd);color:var(--muted);max-width:100%;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.strip .cur .sn{color:var(--cardink);font-weight:600}
+/* Only the current stop is named; pointing at another stop shows that name instead */
+.strip .sn{opacity:0;overflow:visible;max-width:none}
+.strip .cur .sn{color:var(--cardink);font-weight:600;opacity:1}
+.strip:has(button:hover) .sn{opacity:0}.strip button:hover .sn,.strip button:focus-visible .sn{opacity:1}
 .bbody{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;padding:14px 22px 8px}
 .bbody.one{grid-template-columns:1fr}
 .bmain h3{margin:0;font:800 clamp(22px,3vw,28px)/1.2 var(--rd)}
@@ -139,30 +151,33 @@ html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
 .legend .samp{font-size:14px;opacity:.75}
 .bform .mail{color:inherit;text-decoration:underline dotted 2px;text-underline-offset:3px}.bform .mail:hover{text-decoration-style:solid}
 @media(max-width:760px){
-  /* Compact phone header: banner + buttons on one row, the four stats on the next, then one swipeable row of controls
-     with Express pinned to its right edge, so most of the map shows without scrolling */
-  .hud{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px;padding:8px 12px 0}
-  .hl,.hr{display:contents}
-  .banner{grid-column:1/3;grid-row:1;align-self:center;padding:7px 8px 6px;border-width:3px;box-shadow:3px 3px 0 #1b1b2f}
-  .banner h1{font-size:11px}.banner p{display:none}
-  .hbtns{grid-column:3/5;grid-row:1;justify-self:end;align-self:center}
-  .stat{grid-row:2;font-size:9px}
-  .ctrls{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:8px;padding:10px 12px 8px;scrollbar-width:none}
-  .ctrls::-webkit-scrollbar{display:none}
-  .linesel{flex-wrap:nowrap;flex:none}.tools{display:contents}
-  .ctrls .pxbtn{flex:none;white-space:nowrap;box-shadow:3px 3px 0 #1b1b2f}
-  #expBtn{position:sticky;right:4px;z-index:1;box-shadow:3px 3px 0 #1b1b2f,-12px 0 0 var(--sky),16px 0 0 var(--sky)}
-  .ticker{margin-top:4px;border-width:3px}.tk-l{font-size:14px;padding:6px 8px}.tk{font-size:15px}
   .swipe{font-size:13px;padding:2px 0 0}
-  .veil{position:fixed;z-index:6}.card{position:fixed;z-index:7;left:0;right:0;bottom:0;top:auto;transform:none;width:100%;max-height:86vh;border-width:4px 0 0;box-shadow:none;animation:sheet .25s}.bbody{grid-template-columns:1fr}.bside{padding:0;border:0}.strip .sn{display:none}.strip .cur .sn{display:block;overflow:visible}.swipe{display:block!important}
+  .veil{position:fixed;z-index:6}.card{position:fixed;z-index:7;left:0;right:0;bottom:0;top:auto;transform:none;width:100%;max-height:86vh;border-width:4px 0 0;box-shadow:none;animation:sheet .25s}.bbody{grid-template-columns:1fr}.bside{padding:0;border:0}.strip .sn{display:none}.strip .cur .sn{display:block;overflow:visible}
   /* Tour pill stays above the veil and card, at the top of the screen; the card is shortened so they never overlap */
   .tourpill{position:fixed;z-index:8;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:15px}
   .touring .card{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}
   /* Toasts sit at the top so they never cover the card's buttons (below the tour pill during the tour) */
   #toast{top:12px!important;bottom:auto!important}.touring #toast{top:72px!important}}
+/* Below 1000px the map keeps its size and scrolls sideways; it follows the train */
+@media(max-width:1000px){
+  #map{width:1180px;height:634px}.mapscroll{scrollbar-width:none}.swipe{display:block!important}
+  /* Compact header for phones and tablets: name + buttons on one row, then one swipeable row of tools with Express pinned to its right edge */
+  .topbar{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 0 8px 12px}
+  .banner{justify-self:start;padding:8px 10px 6px;border-width:3px;box-shadow:3px 3px 0 #1b1b2f}
+  .banner h1{font-size:12px}.banner p{display:none}
+  .hbtns{justify-self:end;padding-right:12px}
+  .tools{grid-row:2;grid-column:1/3;margin:0;overflow-x:auto;scrollbar-width:none;gap:8px;padding:0 130px 5px 0}
+  .tools::-webkit-scrollbar{display:none}
+  .topbar .pxbtn{flex:none;white-space:nowrap;box-shadow:3px 3px 0 #1b1b2f}
+  #expBtn{grid-row:2;grid-column:2;justify-self:end;align-self:start;margin-right:12px;box-shadow:3px 3px 0 #1b1b2f,-10px 0 0 var(--sky),15px 0 0 var(--sky)}
+  .platform{flex-direction:column}
+  .stats{order:-1;border:0;border-bottom:4px solid #1b1b2f;justify-content:space-between;padding:10px 14px;gap:8px}
+  .tk-l{font-size:14px;padding:9px 10px}.tk{font-size:15px}
+}
+@media(max-width:480px){.stat{font-size:9px;display:block}.stat b{display:block}}
 .swipe{display:none;text-align:center;font-size:15px;padding:4px 0 0;color:var(--ink)}
-/* Secrets hint (js/features/hint.js): a note in the corner of the map, shown once, nudging visitors to click around */
-.hint{position:absolute;z-index:5;left:12px;bottom:12px;max-width:min(380px,calc(100% - 24px));display:flex;gap:12px;align-items:center;background:#1b1b2f;color:#fff;font:600 16px/1.35 var(--pf);padding:10px 10px 10px 12px;border:3px solid #ffcf4a;box-shadow:4px 4px 0 rgba(0,0,0,.35);animation:hintIn .45s steps(5) both}
+/* Secrets hint (js/features/hint.js): a slim note over the ground at the bottom of the map, shown once, nudging visitors to click around */
+.hint{position:absolute;z-index:5;left:12px;right:12px;margin:0 auto;bottom:4px;width:fit-content;display:flex;gap:12px;align-items:center;background:#1b1b2f;color:#fff;font:600 16px/1.35 var(--pf);padding:6px 8px 6px 10px;border:3px solid #ffcf4a;box-shadow:4px 4px 0 rgba(0,0,0,.35);animation:hintIn .45s steps(5) both}
 .hint p{margin:0}.hint b{color:#ffcf4a}
 .hint .pxbtn{flex:none;min-height:36px;padding:6px 10px;font-size:14px}
 .hint-q{flex:none;width:30px;height:30px;display:grid;place-items:center;background:#ffcf4a;color:#1b1b2f;font:700 20px/1 var(--pf);border:3px solid #1b1b2f;box-shadow:inset -3px -3px 0 #e0a21c;animation:hintBob 1.4s steps(2) infinite}

@@ -11,21 +11,22 @@ const LIGHTS=SEASON==='lights'||(SEASON_Q==null&&D.season==null&&(D.lightsMonths
 if(SEASON)document.documentElement.classList.add('s-'+SEASON); /* seasonal grass/ground colours live in CSS (html.s-snow etc.) */
 /* Seasonal trees (palette swaps of the tree sprite) and ground props: [sprite, x, y, scale] */
 const TREE_PAL={snow:{G:'#2f7d44',L:'#f4f8ff'},petals:{G:'#ff9cc6',L:'#ffd6e6'},fireflies:{G:'#2f9a3a',L:'#7fd65a'},rain:{G:'#2c8a46',L:'#5fbf6f'},leaves:{G:'#e07a2a',L:'#f2b33d'}};
-const DECOR={snow:[['snowpile',330,645,5],['snowpile',470,646,4],['snowman',905,628,4],['snowpile',990,645,5]],
-  petals:[['tulips',420,638,4],['tulips',880,638,4],['tulips',985,638,4]],
-  fireflies:[['tulips',430,638,4],['sunflower',880,630,4],['sunflower',920,626,4],['sunflower',990,630,4]],
-  rain:[['puddle',420,658,5],['mushroom',870,638,4],['mushroom',898,642,3],['puddle',985,658,5]],
-  leaves:[['leafpile',410,642,5],['pumpkin',900,640,4],['leafpile',985,642,5]]};
+const DECOR={snow:[['snowpile',380,793,6],['snowman',1010,765,6],['snowpile',1230,793,6]],
+  petals:[['tulips',380,784,5],['tulips',1010,784,5],['tulips',1090,784,5]],
+  fireflies:[['tulips',380,784,5],['sunflower',1010,775,5],['sunflower',1060,770,5]],
+  rain:[['puddle',380,806,6],['mushroom',1010,784,5],['mushroom',1046,788,4],['puddle',1230,806,6]],
+  leaves:[['leafpile',380,790,6],['pumpkin',1010,784,5],['leafpile',1230,790,6]]};
 function groundDecor(){let o=(DECOR[SEASON]||[]).map(([n,x,y,s])=>spr(n,x,y,s)).join('');
-  if(LIGHTS)o+=[340,480,800,1040].map(x=>`<g class="flick">${spr('diya',x,640,4)}</g>`).join('');
+  if(LIGHTS)o+=[300,560,960,1140,1300].map(x=>`<g class="flick">${spr('diya',x,786,5)}</g>`).join('');
   return o?`<g aria-hidden="true" pointer-events="none">${o}</g>`:''}
 const SEASON_COLS={snow:['#ffffff'],petals:['#ffb7d5','#ff8fbf','#ffd6e6'],leaves:['#e8742a','#d94a2b','#c8932f','#b5651d'],rain:['#9fc6ff'],fireflies:['#fff27a']};
-function season(){const m=SEASON,c=SEASON_COLS[m],ry=i=>RM?(i*137)%600:0;let o='';
-  if(m==='snow'){for(let i=0;i<30;i++){const x=(i*263)%1200,sz=i%3?3:5,du=10+(i*7)%9;o+=`<rect class="flake" x="${x}" y="${ry(i)}" width="${sz}" height="${sz}" fill="#fff" opacity=".5" style="animation-duration:${du}s;animation-delay:-${(i*1.3)%du}s"/>`}}
-  else if(m==='petals'||m==='leaves'){for(let i=0;i<26;i++){const x=(i*263)%1200,lf=m==='leaves',du=12+(i*7)%10;o+=`<rect class="tumble" x="${x}" y="${ry(i)}" width="${lf?(i%2?7:6):5}" height="${lf?5:4}" fill="${c[i%c.length]}" style="--dx:${((i*53)%160)-80}px;--rot:${(i%2?1:-1)*(360+(i*97)%360)}deg;animation-duration:${du}s;animation-delay:-${((i*1.7)%du).toFixed(1)}s"/>`}}
-  else if(m==='rain'&&!RM){for(let i=0;i<60;i++){const du=.7+((i*13)%6)/10;o+=`<rect class="drop" x="${(i*97)%1260}" y="0" width="2" height="16" fill="${c[0]}" opacity=".45" style="animation-duration:${du.toFixed(1)}s;animation-delay:-${((i*.37)%du).toFixed(2)}s"/>`}}
-  else if(m==='fireflies'){for(let i=0;i<22;i++){const x=40+(i*271)%1120,y=180+(i*137)%440;o+=`<g class="ffly" style="--dx:${((i*61)%120)-60}px;--dy:${((i*43)%80)-40}px;animation-duration:${5+(i%5)}s,${(1.4+(i%4)*.4).toFixed(1)}s;animation-delay:-${i%5}s,-${((i*.3)%2).toFixed(1)}s"><rect x="${x-5}" y="${y-5}" width="15" height="15" fill="${c[0]}" opacity=".3"/><rect x="${x}" y="${y}" width="5" height="5" fill="${c[0]}"/></g>`}}
-  if(LIGHTS){o+='<path d="M0 6 Q300 40 600 6 T1200 6" stroke="#1b1b2f" stroke-width="3" fill="none"/>';const c=['#ffd23f','#e04848','#2fae5c','#3a7bd5','#f08a24'];for(let i=0;i<24;i++){const x=25+i*48,y=6+34*Math.sin(Math.PI*((x%600)/600))*0.9;o+=`<rect class="bulb" x="${x-5}" y="${y}" width="10" height="12" fill="${c[i%5]}" stroke="#1b1b2f" stroke-width="2" style="animation-delay:${(i%3)*.4}s"/>`}}
+function season(){const m=SEASON,c=SEASON_COLS[m],ry=i=>RM?(i*137)%780:0,rx=i=>(i*1063)%3000-700;let o='';
+  if(m==='snow'){for(let i=0;i<54;i++){const x=rx(i),sz=i%3?3:5,du=10+(i*7)%9;o+=`<rect class="flake" x="${x}" y="${ry(i)}" width="${sz}" height="${sz}" fill="#fff" opacity=".5" style="animation-duration:${du}s;animation-delay:-${(i*1.3)%du}s"/>`}}
+  else if(m==='petals'||m==='leaves'){for(let i=0;i<44;i++){const x=rx(i),lf=m==='leaves',du=12+(i*7)%10;o+=`<rect class="tumble" x="${x}" y="${ry(i)}" width="${lf?(i%2?7:6):5}" height="${lf?5:4}" fill="${c[i%c.length]}" style="--dx:${((i*53)%160)-80}px;--rot:${(i%2?1:-1)*(360+(i*97)%360)}deg;animation-duration:${du}s;animation-delay:-${((i*1.7)%du).toFixed(1)}s"/>`}}
+  else if(m==='rain'&&!RM){for(let i=0;i<120;i++){const du=.7+((i*13)%6)/10;o+=`<rect class="drop" x="${(i*197)%3000-700}" y="0" width="2" height="16" fill="${c[0]}" opacity=".45" style="animation-duration:${du.toFixed(1)}s;animation-delay:-${((i*.37)%du).toFixed(2)}s"/>`}}
+  else if(m==='fireflies'){for(let i=0;i<34;i++){const x=rx(i),y=220+(i*137)%540;o+=`<g class="ffly" style="--dx:${((i*61)%120)-60}px;--dy:${((i*43)%80)-40}px;animation-duration:${5+(i%5)}s,${(1.4+(i%4)*.4).toFixed(1)}s;animation-delay:-${i%5}s,-${((i*.3)%2).toFixed(1)}s"><rect x="${x-5}" y="${y-5}" width="15" height="15" fill="${c[0]}" opacity=".3"/><rect x="${x}" y="${y}" width="5" height="5" fill="${c[0]}"/></g>`}}
+  if(LIGHTS){const c=['#ffd23f','#e04848','#2fae5c','#3a7bd5','#f08a24'];let d='M-700 4';for(let x=-700;x<2300;x+=600)d+=` Q${x+300} 40 ${x+600} 4`;o+=`<path d="${d}" stroke="#1b1b2f" stroke-width="3" fill="none"/>`;
+    for(let i=0;i<50;i++){const x=-670+i*60,y=4+18*Math.sin(Math.PI*(((x+700)%600)/600));o+=`<rect class="bulb" x="${x-5}" y="${y}" width="10" height="12" fill="${c[i%5]}" stroke="#1b1b2f" stroke-width="2" style="animation-delay:${(i%3)*.4}s"/>`}}
   return o?`<g id="pSnow" pointer-events="none" aria-hidden="true">${o}</g>`:''}
 
 /* Departures seasonal effect: particles fall (or fly) behind the board on a canvas, collect along its top edge, and react to the cursor.

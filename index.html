@@ -36,37 +36,30 @@
 
 <div id="scenic">
 <section class="scene" aria-label="Scenic route metro map">
-  <header class="hud">
-    <div class="hl">
-      <div class="stat">1UP<b id="score">000000</b></div>
-      <div class="stat" id="stage">Stage<b>1-1</b></div>
+  <header class="topbar">
+    <div class="banner"><h1>Zych Metro</h1><p>Adi Shenoy's portfolio</p></div>
+    <div class="tools">
+      <button class="pxbtn" id="findBtn" aria-keyshortcuts="/">Search</button>
+      <button class="pxbtn" id="tourBtn" aria-keyshortcuts="t">Take the tour</button>
+      <button class="pxbtn" id="passBtn" aria-keyshortcuts="p">Passport <span id="stampN">0/16</span></button>
     </div>
-    <div class="banner"><h1>Zych Metro</h1><p>Transit network · portfolio edition</p></div>
-    <div class="hr">
-      <div class="stat">Coins<b id="coins">×00</b></div>
-      <div class="stat">Time<b id="time">300</b></div>
-      <div class="hbtns"><button class="ibtn" id="nightBtn" aria-pressed="false" aria-label="Switch to night"></button><button class="ibtn" id="soundBtn" aria-pressed="false" aria-label="Sound off"></button><button class="ibtn" id="keysBtn" aria-label="Keyboard shortcuts" aria-keyshortcuts="?">?</button></div>
-    </div>
-  </header>
-  <div class="ctrls">
-  <div class="linesel" role="group" aria-label="Highlight a line">
-    <button class="pxbtn" data-k="" aria-pressed="true">All lines</button>
-    <button class="pxbtn" data-k="p" aria-pressed="false"><i style="background:#f0642e"></i>Projects</button>
-    <button class="pxbtn" data-k="j" aria-pressed="false"><i style="background:#7d5cf0"></i>Journey</button>
-    <button class="pxbtn" data-k="s" aria-pressed="false"><i style="background:#2fae5c"></i>Skills</button>
-  </div>
-  <div class="tools">
-    <button class="pxbtn" id="findBtn" aria-keyshortcuts="/">Search stops</button>
-    <button class="pxbtn" id="tourBtn" aria-keyshortcuts="t">Take the tour</button>
-    <button class="pxbtn" id="passBtn" aria-keyshortcuts="p">Passport <span id="stampN">0/11</span></button>
+    <div class="hbtns"><button class="ibtn" id="nightBtn" aria-pressed="false" aria-label="Switch to night"></button><button class="ibtn" id="soundBtn" aria-pressed="false" aria-label="Sound off"></button><button class="ibtn" id="keysBtn" aria-label="Keyboard shortcuts" aria-keyshortcuts="?">?</button></div>
     <button class="pxbtn express-btn" id="expBtn">Express ▸</button>
-  </div>
-  </div>
-  <div class="ticker" role="marquee" aria-label="Now boarding"><span class="tk-l">Now boarding</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
+  </header>
   <p class="swipe">Swipe the map sideways to explore →</p>
   <div class="mapwrap">
-    <div class="mapscroll"><svg id="map" viewBox="0 0 1200 700" role="group" aria-label="Metro map with stations for projects, journey and skills"></svg></div>
-    <div id="planner" class="planner" role="search" hidden><div class="plhead"><label for="q">Journey planner</label><button class="x" id="plX" aria-label="Close search">×</button></div><input id="q" type="search" placeholder="Try React, Python, hackathon…" autocomplete="off"><div class="pltags" id="pltags"></div><ul class="plres" id="plres"></ul></div><div id="tourpill" class="tourpill" hidden></div><div id="veil" class="veil"></div><div id="card" class="card" role="dialog" aria-labelledby="bt" tabindex="-1" hidden></div>
+    <div class="mapscroll"><svg id="map" viewBox="0 0 1600 860" role="group" aria-label="Metro map with stations for projects, journey and skills"></svg></div>
+    <div id="planner" class="planner" role="search" hidden><div class="plhead"><label for="q">Journey planner</label><button class="x" id="plX" aria-label="Close search">×</button></div><input id="q" type="search" placeholder="Try Python, trading, Unity…" autocomplete="off"><div class="pltags" id="pltags"></div><ul class="plres" id="plres"></ul></div><div id="tourpill" class="tourpill" hidden></div><div id="veil" class="veil"></div><div id="card" class="card" role="dialog" aria-labelledby="bt" tabindex="-1" hidden></div>
+  </div>
+  <!-- Platform sign under the map: the ticker and the score -->
+  <div class="platform">
+    <div class="ticker" role="marquee" aria-label="Now boarding"><span class="tk-l">Now boarding</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
+    <div class="stats">
+      <div class="stat">1UP<b id="score">000000</b></div>
+      <div class="stat">Coins<b id="coins">×00</b></div>
+      <div class="stat" id="stage">Stage<b>1-1</b></div>
+      <div class="stat">Time<b id="time">300</b></div>
+    </div>
   </div>
 </section>
 <section class="dep" id="dep" aria-label="Live activity">

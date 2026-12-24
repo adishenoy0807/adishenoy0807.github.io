@@ -1,7 +1,7 @@
 /* Base: fonts and colour variables (day and night), page resets, pixel buttons, pop-up windows, passport and shortcut lists. */
-:root{--rd:'Nunito',system-ui,sans-serif;--sky:#7cc8ff;--ink:#1b1b2f;--halo:#ffffff;--cloud:#ffffff;--cloud2:#d6e6f5;--ground:#c8743a;--dirt:#9a5226;--grass:#4cbb3c;--band:#1b2140;--card:#fffaf0;--cardink:#1b1b2f;--muted:#5a5f73;--win:#2b4a8a;--px:'Press Start 2P',monospace;--pf:'Nunito',system-ui,sans-serif;
+:root{--rd:'Nunito',system-ui,sans-serif;--sky:#7cc8ff;--ink:#1b1b2f;--halo:#ffffff;--cloud:#ffffff;--cloud2:#d6e6f5;--ground:#c8743a;--dirt:#9a5226;--grass:#4cbb3c;--band:#1b2140;--card:#fffaf0;--cardink:#1b1b2f;--muted:#5a5f73;--win:#2b4a8a;--city:#a3d8ff;--px:'Press Start 2P',monospace;--pf:'Nunito',system-ui,sans-serif;
 --xbg:#f7f6f2;--xcard:#ffffff;--xink:#17171f;--xmuted:#5d6070;--xline:#e2e0da}
-.night{--sky:#141a3a;--ink:#f4f1ff;--halo:#0c1030;--cloud:#3a4272;--cloud2:#2a3160;--ground:#5a3420;--dirt:#3e2216;--grass:#2a7a2a;--band:#0b0f26;--card:#20264a;--cardink:#f4f1ff;--muted:#b9bcd8;--win:#ffe27a;
+.night{--sky:#141a3a;--ink:#f4f1ff;--halo:#0c1030;--cloud:#3a4272;--cloud2:#2a3160;--ground:#5a3420;--dirt:#3e2216;--grass:#2a7a2a;--band:#0b0f26;--card:#20264a;--cardink:#f4f1ff;--muted:#b9bcd8;--win:#ffe27a;--city:#1c2450;
 --xbg:#12131a;--xcard:#1b1d27;--xink:#ecebf3;--xmuted:#a3a5b8;--xline:#2c2f3d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.55 var(--rd);overflow-x:clip;transition:background .4s}
