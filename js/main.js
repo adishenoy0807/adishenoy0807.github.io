@@ -1,18 +1,18 @@
-/* Zych Metro app: entry point, loaded by index.html as an ES module. The parts already split out live in js/core/, js/map/ and js/features/;
-   this file holds the rest until it moves out too (see ARCHITECTURE.md) and starts everything with boot(). */
-import { D, S, V, loadSaved } from './core/state.js';
-import { $, RM, esc, trapTab } from './core/utils.js';
-import { beep, setSoundUI } from './core/sound.js';
+/* Zych Metro entry point, loaded by index.html as an ES module. It imports every part of the site (each sets up its own
+   buttons and listeners as it loads), handles clicks and keys on the map, deep links and the Express timer, then starts
+   everything with boot(). See ARCHITECTURE.md for the file map. */
+import { S, V, loadSaved } from './core/state.js';
+import { $ } from './core/utils.js';
+import { setSoundUI } from './core/sound.js';
 import { hud, toast } from './core/hud.js';
-import { openM, closeM, onCloseM } from './core/modal.js';
+import { closeM } from './core/modal.js';
 import { BYSLUG } from './core/links.js';
-import { pt, draw } from './map/map.js';
-import { train, place, go, dropRide } from './map/train.js';
-import { closeCard, card, sendForm } from './features/station-board.js';
+import { draw } from './map/map.js';
+import { go } from './map/train.js';
+import { closeCard, card } from './features/station-board.js';
 import { closePlanner } from './features/search.js';
 import { stopTour } from './features/tour.js';
-import { setNight, toNight } from './features/day-night.js';
-import { SEASON, LIGHTS, SEASON_COLS } from './features/seasonal.js';
+import { setNight } from './features/day-night.js';
 import { askResume } from './features/resume.js';
 import { splash } from './features/splash.js';
 import './map/parallax.js';
@@ -20,11 +20,11 @@ import './features/passport.js';
 import './features/shortcuts.js';
 import './features/ticker.js';
 import './features/departures-board.js';
-import { hideHint } from './features/hint.js';
-import { collectCoin, resumeCoins } from './eggs/coins.js';
-import { openGame, closeGame } from './games/metro-dash.js';
+import './features/hint.js';
 import { setExpress } from './express/express.js';
 import { iconEgg } from './eggs/icons.js';
+import { openGame } from './games/metro-dash.js';
+import { collectCoin, resumeCoins } from './eggs/coins.js';
 import { honk, sunMoon, bumpBrick, questionBlock } from './eggs/map-eggs.js';
 
 /* ======= Events ======= */
@@ -58,4 +58,3 @@ function boot(saved){
   window.claude?.hot?.snapshot?.(()=>S);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
-
