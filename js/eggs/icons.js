@@ -23,7 +23,7 @@ function confetti(el){if(RM){toast('The trophy shelf is still empty. The next ha
   for(let i=0;i<48;i++)h+=`<i class="conf" style="left:${cx}px;top:${cy}px;background:${cols[i%6]};--dx:${((Math.random()-.5)*360).toFixed(0)}px;--up:${(-60-Math.random()*120).toFixed(0)}px;animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`;
   const g=document.createElement('div');g.innerHTML=h;FXL.appendChild(g);replay(el,'wig');beep(784,.08);setTimeout(()=>beep(1047,.08),90);setTimeout(()=>beep(1568,.15),180);setTimeout(()=>g.remove(),2000);toast('The trophy shelf is still empty. The next hackathon might change that.')}
 let termT=0;function terminal(){document.querySelector('.term')?.remove();clearTimeout(termT);const t=document.createElement('div');t.className='term';t.setAttribute('role','status');document.body.appendChild(t);
-  const lines=['> python startup.py','loading strategy… paper mode','✓ 0 errors (rare)'],full=lines.join('\n');let i=0;
+  const lines=['> python startup.py','connecting to KiteConnect… ok','✓ 0 errors (rare)'],full=lines.join('\n');let i=0;
   const iv=setInterval(()=>{i+=RM?full.length:2;t.textContent=full.slice(0,i)+(i<full.length?'▌':'');if(i%6===0)beep(1200,.01);if(i>=full.length){clearInterval(iv);termT=setTimeout(()=>{t.style.opacity=0;setTimeout(()=>t.remove(),400)},2200)}},30)}
 let devT=0;function inspect(){const w=document.querySelector('.mapwrap');w.classList.add('devmode');clearTimeout(devT);devT=setTimeout(()=>w.classList.remove('devmode'),3000);beep(660,.06);toast('Inspect mode: '+Object.keys(D.st).length+' stations, '+Object.keys(D.lines).filter(k=>k!=='u').length+' lines, 0 bugs (today).')}
 

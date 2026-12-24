@@ -16,9 +16,9 @@ export default {
   },
   nifty: {
     name: 'NiftyBot', x: 1310, y: 430, line: 'p', icon: 'laptop',
-    title: 'NiftyBot: automated trading system', date: 'In development · paper trading',
-    text: 'A modular Python trading system for Indian markets and options workflows. It reads 15-minute candles through Zerodha KiteConnect, generates EMA 20/50 crossover signals, plans each trade with a stop-loss and target, and reports through a Telegram bot. Separate modules handle market data, signals, orders, risk and logging, and it runs in paper-trading mode while in development.',
-    tags: ['Python', 'Zerodha KiteConnect', 'Telegram Bot API']
+    title: 'NiftyBot: Python trading bot', date: 'In development',
+    text: 'A trading bot in Python. It connects to Zerodha through the KiteConnect API for market data and orders, and sends updates and takes commands over Telegram. A scheduler runs it, and each job lives in its own module.',
+    tags: ['Python', 'KiteConnect API', 'Telegram Bot API', 'Scheduler']
   },
   krishi: {
     name: 'KrishiSetu', x: 540, y: 430, line: 'p', icon: 'trophy',
@@ -93,8 +93,8 @@ export default {
   apis: {
     name: 'APIs & bots', x: 1060, y: 175, line: 's',
     title: 'APIs, bots & automation',
-    text: 'Connecting software to real services: a broker API with access-token handling, Telegram and Discord bots, and tasks scheduled around market candles.',
-    tags: ['REST APIs', 'KiteConnect', 'Telegram Bot API', 'Signal logic']
+    text: 'Connecting software to real services: a broker API with access-token handling, Telegram and Discord bots, and scheduled tasks.',
+    tags: ['REST APIs', 'KiteConnect', 'Telegram Bot API', 'Scheduling']
   },
   web: {
     name: 'Web & tools', x: 1400, y: 265, line: 's',
