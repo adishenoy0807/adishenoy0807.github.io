@@ -116,7 +116,7 @@ The order of the entries is the order of the passport stamps.
 
 ```js
   p2: {
-    name: 'Project two', x: 420, y: 380, line: 'p', icon: 'floppy', ix: 420, iy: 318, lx: 420, ly: 424,
+    name: 'Project two', x: 670, y: 430, line: 'p', icon: 'floppy',
     title: 'Weather pixel clock', date: '2026',
     text: 'A tiny pixel-art clock that changes with the weather.',
     tags: ['JavaScript', 'API'], demo: 'https://…', code: 'https://github.com/…'
@@ -126,11 +126,11 @@ The order of the entries is the order of the passport stamps.
 | Field | Meaning |
 |---|---|
 | `name` | Label on the map, and the stop name everywhere else |
-| `x`, `y` | Station position on the 1200 × 700 map |
+| `x`, `y` | Station position on the 1600 × 860 map |
 | `line` | `'p'` Projects, `'j'` Journey, `'s'` Skills, `'u'` Under construction |
 | `kind` | Optional marker style: `'hub'` (the big central stop), `'inter'` (interchange), `'soon'` (dashed), `'end'` (end of line, which shows the contact form) |
-| `icon`, `ix`, `iy` | Optional pixel icon and its position. Icons: `floppy trophy cap brief palette window laptop snake arcade cone` |
-| `lx`, `ly`, `la` | Label position. `la:'end'` right-aligns the label. |
+| `icon`, `ix`, `iy` | Optional pixel icon. It sits above the station; give `ix`/`iy` only to move it. Icons: `floppy trophy cap brief palette window laptop snake arcade cone` |
+| `lx`, `ly`, `la` | Optional. The label sits under the station; give `lx`/`ly` only to move it. `la:'end'` right-aligns it. |
 | `title`, `date`, `text` | Station board heading, date line and description |
 | `tags` | Chips on the board. They are also what search finds and the quick-search tag buttons. |
 | `tl` | Optional heading above the tags. Default: "Built with" (Projects), "Highlights" (Journey), "Toolkit" (Skills). Use e.g. `tl:'Focus'` when the tags describe what a project does rather than its tech. |
@@ -144,7 +144,7 @@ Some icons have an easter egg attached. For example, `snake` opens Snake, `arcad
 1. Add the entry to `data/stations.js` (as above), with an id that isn't used yet.
 2. Put its id on a track in `data/lines.js` (section 4), in the order the train should pass through it.
 3. Optional: add the id to `data/tour.js` at the point in the tour where it should appear.
-4. Preview. If the label overlaps something, nudge `lx`/`ly`. If the icon overlaps, nudge `ix`/`iy`.
+4. Preview. If the label overlaps something, add `lx`/`ly` to move it. If the icon overlaps, add `ix`/`iy`.
 
 ### Remove a station
 1. Delete its entry from `data/stations.js`.
@@ -170,18 +170,20 @@ Change a line's display name or colour here.
 The tracks the train rides come just below:
 ```js
 export const tracks = [
-  { k: 's', pts: ['py', 'ai', 'c12', 'apis', 'web'] },
-  { k: 'p', pts: [[40, 380], 'arduino', 'discord', 'campus', 'krishi', 'central', 'vibe', 'nifty', 'unity'] },   // [x, y] = a bend or an end point with no station
-  { k: 'u', pts: ['unity', 'soon'], dash: 1 },               // dash: 1 = dashed "under construction" track
-  { k: 'j', pts: ['c12', 'central', 'intern', 'contact'] }
+  { k: 's', pts: ['py', [300, 265], [390, 175], 'ai', 'c12', 'apis', [1210, 175], [1300, 265], 'web'], sign: [670, 175] },
+  { k: 'p', pts: ['arduino', 'discord', [110, 670], [110, 430], 'campus', 'krishi', 'central', 'vibe', 'nifty', [1490, 430], [1490, 670], 'unity'], sign: [110, 550] },
+  { k: 'u', pts: ['unity', 'soon'], dash: 1 },
+  { k: 'j', pts: ['c12', 'central', 'intern', 'contact'], sign: [800, 302] }
 ];
 ```
 - Two lines that share a station id become an interchange the train can change at.
-- Tracks are straight segments, so add `[x,y]` points to make bends.
+- An `[x, y]` point with no station is a turn. It is rounded by itself, and the train follows it.
+- `dash: 1` draws a dashed "under construction" track.
+- `sign: [x, y]` puts the line's name on the track. Clicking it highlights the line.
 
-On the Projects line, labels alternate above and below the track so neighbouring names never collide. Keep that pattern when adding a stop (set `ly` to 350 for above, 424 for below).
+Keep the map calm: leave about 200 units between stops on a row and keep the rows at y 175, 430 and 670.
 
-**A completely new line** (another colour) needs a little code as well as content: a button in the "Highlight a line" bar in `index.html`, and a section in `renderX()` in `js/express/express.js` (copy the Skills one). Changing the existing lines needs content edits only.
+**A completely new line** (another colour) needs a little code as well as content: a `sign` for its name on the map, and a section in `renderX()` in `js/express/express.js` (copy the Skills one). Changing the existing lines needs content edits only.
 
 ## 5. Things that count stations or coins
 
