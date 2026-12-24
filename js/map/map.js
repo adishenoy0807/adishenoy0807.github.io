@@ -4,7 +4,7 @@ import { $, esc } from '../core/utils.js';
 import { hit, spr } from '../core/sprites.js';
 import { train, place } from './train.js';
 import { SEASON, TREE_PAL, groundDecor, season } from '../features/seasonal.js';
-import { IL } from '../app.js';
+import { IL } from '../eggs/icon-labels.js';
 
 /* ======= Map drawing ======= */
 const pt=v=>typeof v==='string'?[D.st[v].x,D.st[v].y]:v;
