@@ -5,8 +5,8 @@ export default {
   name: 'Adi Shenoy',
   /* Your name on the Scenic route (boarding pass) */
   nick: 'Zych',
-  role: 'CSE (AI & ML) student · software, automation & AI',
-  summary: 'Computer Science and Engineering student specialising in AI and ML. I build practical software (web apps, Python automation, bots and the odd hardware prototype) and enjoy turning ideas into working projects.',
+  role: 'B.Tech CSE (AI & ML) student · Python, automation & web',
+  summary: 'I build Python bots and automation, including a trading bot that runs on Zerodha\'s KiteConnect API, plus web apps and Arduino hardware. Second-year B.Tech student in Computer Science and Engineering (AI & ML) at LTCE, Navi Mumbai.',
   /* Placeholder: replace with your real email */
   email: 'adi@example.com',
   /* Link to your résumé PDF. '#' means not added yet. */

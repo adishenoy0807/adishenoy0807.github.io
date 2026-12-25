@@ -11,8 +11,8 @@ export default {
   vibe: {
     name: 'VibeCheck', x: 1060, y: 430, line: 'p', icon: 'window',
     title: 'VibeCheck: website quality review',
-    text: 'A platform that reviews websites, especially ones built through vibe coding, and suggests how to make them better. It points out likely bugs and accessibility issues so developers can catch weak spots before they deploy.',
-    tl: 'Focus', tags: ['Bug spotting', 'Accessibility', 'Fix suggestions']
+    text: 'Reviews a website before it ships, with vibe-coded sites in mind. It points out likely bugs and accessibility problems, and suggests how to fix them.',
+    tl: 'What it checks', tags: ['Bugs', 'Accessibility', 'Overall quality']
   },
   nifty: {
     name: 'NiftyBot', x: 1310, y: 430, line: 'p', icon: 'laptop',
@@ -23,14 +23,14 @@ export default {
   krishi: {
     name: 'KrishiSetu', x: 540, y: 430, line: 'p', icon: 'trophy',
     title: 'KrishiSetu: market intelligence for farmers', date: 'Smart India Hackathon problem',
-    text: 'A farmer-focused platform for deciding where to sell. It is designed to compare selling opportunities using market prices and demand, factor in transport and logistics so the comparison is about profit rather than the quoted price, match farmers with suitable buyers, and back it all with AI-driven recommendations.',
-    tl: 'Focus', tags: ['Price & demand', 'Buyer matching', 'Logistics-aware profit']
+    text: 'Helps farmers decide where to sell. It compares offers by real profit, not just the quoted price, by counting transport costs and demand, and matches farmers with suitable buyers.',
+    tl: 'What it covers', tags: ['Market prices', 'Transport costs', 'Buyer matching']
   },
   campus: {
     name: 'Campus Connect', x: 290, y: 430, line: 'p', icon: 'palette',
     title: 'Campus Connect: college event discovery',
-    text: 'A college-focused platform that brings campus events into one place, so students can discover what\'s on and reach registration information without hunting through group chats.',
-    tl: 'Focus', tags: ['Event discovery', 'Campus life']
+    text: 'Puts college events in one place, so students can see what\'s on and find registration details without digging through group chats.',
+    tl: 'What it covers', tags: ['Event listings', 'Registration info']
   },
   site: {
     name: 'This site', x: 1490, y: 550, line: 'p', lx: 1456, ly: 559, la: 'end',
@@ -48,34 +48,34 @@ export default {
   discord: {
     name: 'Discord bot', x: 240, y: 670, line: 'p',
     title: 'Discord bot',
-    text: 'A bot for automating things on a Discord server, built while exploring bot development.',
-    tl: 'Area', tags: ['Bot development', 'Automation']
+    text: 'A bot that automates tasks on a Discord server.',
+    tags: ['Discord', 'Automation']
   },
   unity: {
     name: 'Survival game', x: 1370, y: 670, line: 'p', icon: 'floppy',
     title: 'Unity survival game',
-    text: 'A survival game made in Unity: my way into game development, interactive environments and gameplay code.',
+    text: 'A survival game made in Unity, and my way into game development.',
     tags: ['Unity']
   },
   arduino: {
     name: 'Arduino lab', x: 480, y: 670, line: 'p',
     title: 'Arduino prototypes',
-    text: 'Three hardware experiments on Arduino: a dehumidifier prototype, a mood display and a motion-detector alarm. Small builds for learning embedded systems hands-on.',
-    tags: ['Arduino', 'Embedded systems']
+    text: 'Three hardware builds: a motion-detector alarm, a mood display and a dehumidifier prototype.',
+    tags: ['Arduino', 'Electronics']
   },
 
   /* ---- Journey line: college and community ---- */
   c12: {
     name: 'LTCE', x: 800, y: 175, line: 'j', kind: 'inter', icon: 'cap', lx: 826, ly: 218,
-    title: 'Computer Science & Engineering (AI & ML)', date: 'Second year',
+    title: 'B.Tech, Computer Science & Engineering (AI & ML)', date: 'Second year',
     text: 'Lokmanya Tilak College of Engineering, Koparkhairane, Navi Mumbai (University of Mumbai), specialising in Artificial Intelligence and Machine Learning.',
     tags: ['AI & ML', 'University of Mumbai']
   },
   intern: {
     name: 'Internship', express: false, x: 800, y: 580, line: 'j', icon: 'brief', ix: 725, iy: 580, lx: 830, ly: 589,
     title: 'My résumé (first internship loading…)', date: 'Next stop',
-    text: 'This station is reserved for my first internship. Until then, my résumé waits here with my skills, projects and education on one page. Click the briefcase on the map to open it any time.',
-    tags: ['Résumé', 'Open to internships'], resume: 1
+    text: 'This stop is reserved for my first internship. My résumé lives here too: click the button, or the briefcase on the map.',
+    tags: ['Open to internships'], resume: 1
   },
   contact: {
     name: 'Contact', x: 800, y: 735, line: 'j', kind: 'end', icon: 'arcade', ix: 725, iy: 725, lx: 846, ly: 744,
@@ -87,25 +87,25 @@ export default {
   py: {
     name: 'Python', x: 200, y: 265, line: 's', icon: 'snake',
     title: 'Python',
-    text: 'My main language: modular applications, automation scripts, API integrations and bots. NiftyBot is the biggest thing I\'ve built with it.',
-    tags: ['Modular apps', 'Automation', 'Scheduled tasks']
+    text: 'My main language. I use it for bots, automation and working with APIs. NiftyBot is the biggest thing I\'ve built with it.',
+    tl: 'Used for', tags: ['Bots', 'Automation', 'API integrations']
   },
   ai: {
     name: 'AI & ML', x: 540, y: 175, line: 's',
     title: 'AI & machine learning',
-    text: 'My academic specialisation. I\'m interested in how AI can power useful products, like the recommendation side of KrishiSetu.',
-    tags: ['Specialisation', 'Recommendations', 'AI-assisted products']
+    text: 'What I\'m specialising in at college. I want to use it in useful products, like the recommendations planned for KrishiSetu.',
+    tl: 'Status', tags: ['Learning']
   },
   apis: {
-    name: 'APIs & bots', x: 1060, y: 175, line: 's',
+    name: 'APIs & automation', x: 1060, y: 175, line: 's',
     title: 'APIs, bots & automation',
-    text: 'Connecting software to real services: a broker API with access-token handling, Telegram and Discord bots, and scheduled tasks.',
-    tags: ['REST APIs', 'KiteConnect', 'Telegram Bot API', 'Scheduling']
+    text: 'Connecting code to real services: a broker API with access-token handling, a Telegram bot, a Discord bot and scheduled jobs.',
+    tags: ['REST APIs', 'KiteConnect', 'Telegram Bot API']
   },
   web: {
     name: 'Web & tools', x: 1400, y: 265, line: 's',
     title: 'Web development & tools',
-    text: 'Websites and web apps, including this portfolio: a pixel-art metro map in plain HTML, CSS and JavaScript. Day to day I work in VS Code with Git and GitHub, on Windows and Linux Mint.',
+    text: 'I build for the web in plain HTML, CSS and JavaScript, this site included. Day to day I use VS Code, Git and GitHub on Windows and Linux Mint.',
     tags: ['HTML', 'CSS', 'JavaScript', 'Git & GitHub']
   }
 };
