@@ -32,6 +32,12 @@ export default {
     text: 'A college-focused platform that brings campus events into one place, so students can discover what\'s on and reach registration information without hunting through group chats.',
     tl: 'Focus', tags: ['Event discovery', 'Campus life']
   },
+  site: {
+    name: 'This site', x: 1490, y: 550, line: 'p', lx: 1456, ly: 559, la: 'end',
+    title: 'Zych Metro: this portfolio', date: 'Live',
+    text: 'The site you\'re on: a metro map drawn in code, a train that follows every curve, two mini-games, hidden easter eggs and a one-page Express mode. Hand-built with no frameworks and no build step.',
+    tags: ['JavaScript', 'SVG', 'CSS', 'GitHub Pages'], code: 'https://github.com/adishenoy0807/adishenoy0807.github.io'
+  },
   soon: {
     name: 'Opening 2027', x: 1120, y: 670, line: 'u', kind: 'soon', icon: 'cone',
     title: 'Track under construction', date: 'Coming soon',
