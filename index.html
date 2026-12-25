@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zych Metro portfolio</title>
+<!-- Night or day before the first paint, so the page never flashes the wrong colours (js/features/day-night.js takes over) -->
+<script>try{if((JSON.parse(localStorage.getItem('zm'))||{}).night!==false)document.documentElement.classList.add('night')}catch(e){document.documentElement.classList.add('night')}</script>
 <meta name="description" content="A pixel-art metro map portfolio: ride the train to projects, journey milestones and skills, or take the Express for the one-page version.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
