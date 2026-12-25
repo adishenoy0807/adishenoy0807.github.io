@@ -22,6 +22,7 @@
 .xmeta{color:var(--xmuted);font-size:14px}
 .xtags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
 .xtags span{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--xline)}
+.xshot{display:block;width:100%;height:auto;border:1px solid var(--xline);border-radius:8px;margin:10px 0}
 .xlinks{display:flex;gap:14px;margin-top:12px;font-weight:600;font-size:14px}
 .xlinks a{color:var(--xink)}
 .tl{list-style:none;margin:0;padding:0;border-left:3px solid #7d5cf0}
