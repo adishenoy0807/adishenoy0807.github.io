@@ -49,6 +49,12 @@ Optional extras, already in the file as comments. Delete the `//` at the start o
 
 `secretsHint` is the little "Psst!" note shown once to new visitors in the corner of the map, nudging them to click around and find the secrets. Change the text, or set it to `''` to turn it off.
 
+**Names:** `name` is used in Express, `nick` on the Scenic route (boarding pass). The welcome text is in `central` in `data/stations.js`.
+
+**Résumé:** put the PDF in the project folder and set `resume: 'resume.pdf'`. The Download buttons stay hidden until then.
+
+**Activity note:** `activityNote` is the small line under the Departures board and Coding activity. Set it to `''` to hide it.
+
 ## 2. Ticker, fun facts, activity, reviews
 
 (Seasons are in section 2b below.) Each of these is its own file holding one list:
@@ -134,6 +140,9 @@ The order of the entries is the order of the passport stamps.
 | `title`, `date`, `text` | Station board heading, date line and description |
 | `tags` | Chips on the board. They are also what search finds and the quick-search tag buttons. |
 | `tl` | Optional heading above the tags. Default: "Built with" (Projects), "Highlights" (Journey), "Toolkit" (Skills). Use e.g. `tl:'Focus'` when the tags describe what a project does rather than its tech. |
+| `demo`, `code` | Optional links. Each shows its own button on the station card and in Express. |
+| `shot` | Optional screenshot path, e.g. `shot: 'img/niftybot.png'`. Shows on the card and in Express. |
+| `express: false` | Keeps a station on the map but leaves it out of Express. |
 | `demo`, `code` | Optional "Live demo" / "Source code" links |
 | `resume:1` | Optional: adds an "Open my résumé" button |
 | `slug` | Optional custom link name. Otherwise `name` becomes the link, e.g. `#project-two` |
@@ -171,7 +180,7 @@ The tracks the train rides come just below:
 ```js
 export const tracks = [
   { k: 's', pts: ['py', [300, 265], [390, 175], 'ai', 'c12', 'apis', [1210, 175], [1300, 265], 'web'], sign: [670, 175] },
-  { k: 'p', pts: ['arduino', 'discord', [110, 670], [110, 430], 'campus', 'krishi', 'central', 'vibe', 'nifty', [1490, 430], [1490, 670], 'unity'], sign: [110, 550] },
+  { k: 'p', pts: ['arduino', 'discord', [110, 670], [110, 430], 'campus', 'krishi', 'central', 'vibe', 'nifty', [1490, 430], 'site', [1490, 670], 'unity'], sign: [110, 550] },
   { k: 'u', pts: ['unity', 'soon'], dash: 1 },
   { k: 'j', pts: ['c12', 'central', 'intern', 'contact'], sign: [800, 302] }
 ];

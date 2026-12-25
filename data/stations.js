@@ -93,7 +93,7 @@ export default {
   ai: {
     name: 'AI & ML', x: 540, y: 175, line: 's',
     title: 'AI & machine learning',
-    text: 'What I\'m specialising in at college. I want to use it in useful products, like the recommendations planned for KrishiSetu.',
+    text: 'What I\'m specialising in at college. I want to use it in useful products, starting with ideas like KrishiSetu.',
     tl: 'Status', tags: ['Learning']
   },
   apis: {
