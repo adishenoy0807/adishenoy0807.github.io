@@ -4,7 +4,7 @@ export default {
   central: {
     name: 'Zych central', x: 800, y: 430, line: 'p', kind: 'hub', lx: 832, ly: 512,
     title: 'Welcome aboard',
-    text: 'Hi, I\'m Adi, a Computer Science and Engineering student specialising in AI and ML. I like building things, understanding how they work and making them better. Ride the Projects line for what I\'ve built, Journey for college and what\'s next, and Skills for what I work with. In a hurry? The Express button gives you the one-page version.'
+    text: 'Hi, I\'m Zych, a Computer Science and Engineering student specialising in AI and ML. I like building things, understanding how they work and making them better. Ride the Projects line for what I\'ve built, Journey for college and what\'s next, and Skills for what I work with. In a hurry? The Express button gives you the one-page version.'
   },
 
   /* ---- Projects line: featured builds ---- */

@@ -15,7 +15,7 @@ import { fillBackdrop } from './backdrop.js';
 
 /* ======= Express mode ======= */
 /* Going to Express stops the tour, closes whatever is open and drops any queued ride; a ride under way finishes silently */
-function setExpress(on){if(on){stopTour();closeM();closePlanner();closeCard(true);closeGame();hideHint();dropRide()}S.express=on;$('scenic').hidden=on;$('express').hidden=!on;$('chip').hidden=true;if(on)renderX();
+function setExpress(on){if(on){stopTour();closeM();closePlanner();closeCard(true);closeGame();hideHint();dropRide()}S.express=on;$('scenic').hidden=on;$('express').hidden=!on;$('chip').hidden=true;document.title=on?D.name+' · Portfolio':'Zych Metro portfolio';if(on)renderX();
   try{if(on)history.replaceState(null,'','#express');else if(location.hash==='#express')history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo(0,0)}
 /* Train wipe between Scenic and Express (css/extras.css) */
 let wiping=false;

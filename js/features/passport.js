@@ -17,7 +17,7 @@ function openPassport(){const n=S.visited.length,ids=Object.keys(D.st);
 function openPass(){const sk=Object.values(D.st).filter(t=>t.line==='s').map(t=>t.name).join(' · ');let x=0,bars='';
   [...(D.name+D.email)].forEach((ch,i)=>{const w=1+ch.charCodeAt(0)%3;bars+=`<rect x="${x}" y="0" width="${w}" height="40" fill="#1b1b2f"/>`;x+=w+1+(i%2)});
   openM('Boarding pass',`<div class="pass"><div class="passh">Zych Metro · boarding pass</div>
-  <div class="pf"><div><span>Passenger</span><b>${esc(D.name)}</b></div><div><span>Class</span><b>Scenic &amp; Express</b></div><div><span>From</span><b>${esc(D.st.c12.name)}</b></div><div><span>To</span><b>Your team</b></div><div style="grid-column:1/-1"><span>Route</span><b>${esc(sk)}</b></div><div style="grid-column:1/-1"><span>Role</span><b>${esc(D.role)}</b></div></div>
+  <div class="pf"><div><span>Passenger</span><b>${esc(D.nick||D.name)}</b></div><div><span>Class</span><b>Scenic &amp; Express</b></div><div><span>From</span><b>${esc(D.st.c12.name)}</b></div><div><span>To</span><b>Your team</b></div><div style="grid-column:1/-1"><span>Route</span><b>${esc(sk)}</b></div><div style="grid-column:1/-1"><span>Role</span><b>${esc(D.role)}</b></div></div>
   <div class="pstub"><div><span style="font:600 14px var(--pf);color:#5a5f73">Gate</span><br><b style="font:800 22px var(--rd)">Contact</b></div><svg viewBox="0 0 ${x} 40" width="100%" height="46" preserveAspectRatio="none" aria-hidden="true">${bars}</svg><a class="pxbtn express-btn" href="${D.resume}">Download résumé</a></div></div>
   <p class="note">Tip: open Express mode and print the page for a one-page résumé.</p>`)}
 $('passBtn').onclick=openPassport;

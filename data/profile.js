@@ -1,7 +1,10 @@
 /* Your details: name, role and intro (HUD, Express mode, boarding pass), contact email, résumé link,
    link buttons and the number tiles in Express mode. See CONTENT-GUIDE.md, section 1. */
 export default {
+  /* Your full name, used in Express */
   name: 'Adi Shenoy',
+  /* Your name on the Scenic route (boarding pass) */
+  nick: 'Zych',
   role: 'CSE (AI & ML) student · software, automation & AI',
   summary: 'Computer Science and Engineering student specialising in AI and ML. I build practical software (web apps, Python automation, bots and the odd hardware prototype) and enjoy turning ideas into working projects.',
   /* Placeholder: replace with your real email */
