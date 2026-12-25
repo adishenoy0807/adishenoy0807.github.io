@@ -10,4 +10,7 @@ function share(id){const h=slug(id);let framed=true;try{framed=window.top!==wind
   if(!framed&&navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>toast('Link copied! It opens straight at '+D.st[id].name+'.'),()=>toast('Copy the link from your address bar: it ends in #'+h))}
   else toast('This stop has its own link: add #'+h+' to the end of the site address.')}
 
-export { slug, BYSLUG, setHash, share };
+/* Résumé buttons only show once a real link is set in data/profile.js */
+const hasResume=()=>!!D.resume&&D.resume!=='#';
+
+export { slug, BYSLUG, setHash, share, hasResume };

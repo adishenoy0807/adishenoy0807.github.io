@@ -39,7 +39,7 @@ export default {
     tags: ['JavaScript', 'SVG', 'CSS', 'GitHub Pages'], code: 'https://github.com/adishenoy0807/adishenoy0807.github.io'
   },
   soon: {
-    name: 'Opening 2027', x: 1120, y: 670, line: 'u', kind: 'soon', icon: 'cone',
+    name: 'Opening 2027', express: false, x: 1120, y: 670, line: 'u', kind: 'soon', icon: 'cone',
     title: 'Track under construction', date: 'Coming soon',
     text: 'New projects are being built on this stretch of line. Check back soon: this map grows with every build.'
   },
@@ -72,7 +72,7 @@ export default {
     tags: ['AI & ML', 'University of Mumbai']
   },
   intern: {
-    name: 'Internship', x: 800, y: 580, line: 'j', icon: 'brief', ix: 725, iy: 580, lx: 830, ly: 589,
+    name: 'Internship', express: false, x: 800, y: 580, line: 'j', icon: 'brief', ix: 725, iy: 580, lx: 830, ly: 589,
     title: 'My résumé (first internship loading…)', date: 'Next stop',
     text: 'This station is reserved for my first internship. Until then, my résumé waits here with my skills, projects and education on one page. Click the briefcase on the map to open it any time.',
     tags: ['Résumé', 'Open to internships'], resume: 1

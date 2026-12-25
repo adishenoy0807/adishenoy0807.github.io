@@ -22,11 +22,13 @@ export default {
   // season: 'rain',                                  // force one seasonal effect all year
   /* Number tiles in Express mode: ['value', 'label'] */
   stats: [
-    ['9', 'Projects & experiments'],
-    ['12', 'NiftyBot modules'],
+    ['10', 'Projects & experiments'],
     ['3', 'Arduino prototypes'],
-    ['AI & ML', 'Specialisation']
+    ['2', 'APIs behind NiftyBot'],
+    ['0', 'Frameworks used on this site']
   ],
+  /* Note under the Departures board and the Coding activity section in Express. Set it to '' to hide it. */
+  activityNote: 'Sample stats for now. Live GitHub and LeetCode data is being connected.',
   /* Secrets hint: a small note shown once to new visitors on the map, nudging them to click around and find the easter eggs.
      Set it to '' to turn it off. */
   secretsHint: 'Almost everything on this map does something. Click whatever catches your eye and see what happens.'
