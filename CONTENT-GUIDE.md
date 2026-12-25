@@ -34,7 +34,8 @@ In `data/profile.js`:
 
 | Field | What it is | Example |
 |---|---|---|
-| `name` | Your name (HUD, Express, boarding pass) | `name:'Zych',` |
+| `name` | Your full name, used in Express | `name:'Adi Shenoy',` |
+| `nick` | Your name on the Scenic route (boarding pass) | `nick:'Zych',` |
 | `role` | One-line title | `role:'Computer engineering student · web & game developer',` |
 | `summary` | Short intro paragraph in Express mode | `summary:'I build playful…',` |
 | `email` | Shown as a clickable mailto link on the contact stop and in Express | `email:'you@example.com',` |
@@ -143,7 +144,6 @@ The order of the entries is the order of the passport stamps.
 | `demo`, `code` | Optional links. Each shows its own button on the station card and in Express. |
 | `shot` | Optional screenshot path, e.g. `shot: 'img/niftybot.png'`. Shows on the card and in Express. |
 | `express: false` | Keeps a station on the map but leaves it out of Express. |
-| `demo`, `code` | Optional "Live demo" / "Source code" links |
 | `resume:1` | Optional: adds an "Open my résumé" button |
 | `slug` | Optional custom link name. Otherwise `name` becomes the link, e.g. `#project-two` |
 
