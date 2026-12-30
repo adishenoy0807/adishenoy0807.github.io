@@ -8,6 +8,12 @@ export default {
   },
 
   /* ---- Projects line: featured builds ---- */
+  gdg: {
+    name: 'GDG website', x: 110, y: 550, line: 'p', lx: 144, ly: 559, la: 'start',
+    title: 'GDG on Campus LTCE: official website', date: 'Live · frontend UI/UX designer',
+    text: 'My college\'s Google Developer Group site, made by a team of eight. I worked on frontend and UI/UX design, and I\'m credited on 8 of its 17 pages, including Partners and The website team, which I made on my own.',
+    tl: 'My part', tags: ['UI/UX design', 'Frontend', '8 pages', 'Teamwork'], demo: 'https://gdg.ltce.live/'
+  },
   vibe: {
     name: 'VibeCheck', x: 1060, y: 430, line: 'p', icon: 'window',
     title: 'VibeCheck: website quality review',
@@ -105,7 +111,7 @@ export default {
   web: {
     name: 'Web & tools', x: 1400, y: 265, line: 's',
     title: 'Web development & tools',
-    text: 'I build for the web in plain HTML, CSS and JavaScript, this site included. Day to day I use VS Code, Git and GitHub on Windows and Linux Mint.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Git & GitHub']
+    text: 'I design and build for the web: UI/UX and frontend on the GDG LTCE website, and this site in plain HTML, CSS and JavaScript. Day to day I use VS Code, Git and GitHub on Windows and Linux Mint.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'UI/UX design', 'Git & GitHub']
   }
 };

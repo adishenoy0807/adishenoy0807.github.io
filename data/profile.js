@@ -22,7 +22,7 @@ export default {
   // season: 'rain',                                  // force one seasonal effect all year
   /* Number tiles in Express mode: ['value', 'label'] */
   stats: [
-    ['10', 'Projects & experiments'],
+    ['11', 'Projects & experiments'],
     ['3', 'Arduino prototypes'],
     ['2', 'APIs behind NiftyBot'],
     ['0', 'Frameworks used on this site']

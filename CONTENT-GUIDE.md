@@ -181,7 +181,7 @@ The tracks the train rides come just below:
 ```js
 export const tracks = [
   { k: 's', pts: ['py', [300, 265], [390, 175], 'ai', 'c12', 'apis', [1210, 175], [1300, 265], 'web'], sign: [670, 175] },
-  { k: 'p', pts: ['arduino', 'discord', [110, 670], [110, 430], 'campus', 'krishi', 'central', 'vibe', 'nifty', [1490, 430], 'site', [1490, 670], 'unity'], sign: [110, 550] },
+  { k: 'p', pts: ['arduino', 'discord', [110, 670], 'gdg', [110, 430], 'campus', 'krishi', 'central', 'vibe', 'nifty', [1490, 430], 'site', [1490, 670], 'unity'], sign: [415, 430] },
   { k: 'u', pts: ['unity', 'soon'], dash: 1 },
   { k: 'j', pts: ['c12', 'central', 'intern', 'contact'], sign: [800, 302] }
 ];
