@@ -7,14 +7,14 @@ export default {
   nick: 'Zych',
   role: 'B.Tech CSE (AI & ML) student · Python, automation & web',
   summary: 'I build Python bots and automation, including a trading bot built on Zerodha\'s KiteConnect API, plus web apps and Arduino hardware. Second-year B.Tech student in Computer Science and Engineering (AI & ML) at LTCE, Navi Mumbai.',
-  /* Placeholder: replace with your real email */
-  email: 'adi@example.com',
+  /* Public contact email */
+  email: 'adishenoy0807@gmail.com',
   /* Link to your résumé PDF. '#' means not added yet. */
   resume: '#',
-  /* Buttons in Express mode: ['Label', 'URL']. LinkedIn is a placeholder until the real profile URL is added. */
+  /* Buttons in Express mode: ['Label', 'URL']. */
   links: [
     ['GitHub', 'https://github.com/adishenoy0807'],
-    ['LinkedIn', 'https://www.linkedin.com/']
+    ['LinkedIn', 'https://www.linkedin.com/in/adishenoy0807/']
   ],
   /* Optional extras: delete the // at the start of a line to use it. */
   // available: 'Open to summer 2027 internships',   // green pill at the top of Express mode
