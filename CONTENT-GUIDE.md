@@ -73,8 +73,8 @@ export default [
 ];
 // data/activity.js
 export default [
-  ['GitHub', '512 contributions this year', 'On time'],
-  ['Streak', '23 days in a row', 'Running']
+  ['GitHub', 'Fetching contributions…', 'Loading', 'contributions'],   // live row
+  ['Now learning', 'Next.js and Three.js', 'Exams delay']              // your own text
 ];
 // data/reviews.js
 export default [
@@ -85,6 +85,8 @@ export default [
 - `ticker` is the scrolling "Now boarding" strip. Add or remove strings freely.
 - `facts` are what the **?** question block on the map shows, one picked at random.
 - `activity` rows feed the Departures board and the Express "Activity" cards, as `[destination, details, status]`.
+  A 4th item makes the row live: `'contributions'`, `'streak'`, `'commit'` or `'leetcode'`. Its details and status are then only shown while it loads. Rows can be reordered or removed.
+- The live rows read the accounts in `accounts` in `data/profile.js` (GitHub username, repo for the latest commit, LeetCode username). Results are kept in the visitor's browser for 30 minutes; if a source is down, the last saved result (up to a week old) or "Not available right now" is shown.
 - `reviews` are `[quote, name, role · where you worked together]`. When the list is empty (`export default [];`), the reviews sections are hidden. Only add real testimonials.
 
 ## 2b. Seasons

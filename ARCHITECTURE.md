@@ -61,6 +61,7 @@ js/
     shortcuts.js      shortcut keys and openKeys()
     ticker.js         "Now boarding" ticker
     departures-board.js  departures board with split-flap flap(), clock, reviews
+    live-activity.js  fetches the live GitHub and LeetCode rows: rows, onLive() (imports only core/state.js)
     day-night.js      setNight(), toNight() sunset/sunrise, lamp on/off in Express
     seasonal.js       SEASON, LIGHTS, season() map effect, TREE_PAL, DECOR + groundDecor(), DFX + depFx() departures canvas
     splash.js         route chooser on arrival (once per visit); choosing Scenic goes straight to the map and focuses the train's station
@@ -106,6 +107,7 @@ How the files talk to each other:
 - Each file `export`s what others need and `import`s what it uses, e.g. `map.js` imports `train()` from `train.js`.
 - Shared values that change live in objects so every file sees the same thing: `S` (progress, mode, sound…) and `V` (the HUD timer).
 - Saved between visits in localStorage `zm`: day/night, sound, visited stations, score and coins, with a format version `v`.
+- Live activity results are cached in localStorage `zmLive` (30 minutes fresh, reused for up to 7 days if a source is down). Contributions come from github-contributions-api.jogruber.de, the latest commit from GitHub's API, LeetCode from two community APIs.
   `save()` runs from `hud()` and only writes when something changed; `loadSaved()` ignores anything missing, corrupt,
   outdated or for stations that no longer exist. (`zmHint`, `zmArcade` and `zmSnake` hold the hint and high scores; `zmRoute` in sessionStorage
   means the route chooser was already shown this visit.)
