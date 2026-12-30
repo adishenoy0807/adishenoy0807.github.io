@@ -32,7 +32,13 @@ const SOURCES={
     async load(){const [c]=await getJSON(`https://api.github.com/repos/${encodeURIComponent(A.github)}/${encodeURIComponent(A.repo)}/commits?per_page=1`);
       const at=Date.parse(c.commit.author.date),msg=c.commit.message.split('\n')[0];if(!at||!msg)throw Error('unexpected data');
       return {msg:msg.length>72?msg.slice(0,71)+'…':msg,at}},
-    show(d){setRow('commit',d.msg,ago(d.at))}}
+    show(d){setRow('commit',d.msg,ago(d.at))}},
+  /* LeetCode has no public API for browsers, so this uses two community ones: the second only if the first fails */
+  leetcode:{rows:['leetcode'],on:A.leetcode,
+    async load(){const u=encodeURIComponent(A.leetcode),pick=(all,e,m,h)=>({all:count(all),e:count(e),m:count(m),h:count(h)});
+      try{const j=await getJSON(`https://leetcode-api-faisalshohag.vercel.app/${u}`);return pick(j.totalSolved,j.easySolved,j.mediumSolved,j.hardSolved)}
+      catch(e){const j=await getJSON(`https://alfa-leetcode-api.onrender.com/${u}/solved`);return pick(j.solvedProblem,j.easySolved,j.mediumSolved,j.hardSolved)}},
+    show(d){setRow('leetcode',[d.all+' solved',d.e&&d.e+' easy',d.m&&d.m+' medium',d.h&&d.h+' hard'].filter(Boolean).join(' · '),'Boarding')}}
 };
 
 let cache={};try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&typeof c==='object')cache=c}catch(e){}

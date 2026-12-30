@@ -4,6 +4,7 @@
 export default [
   ['GitHub', 'Fetching contributions…', 'Loading', 'contributions'],
   ['Streak', 'Fetching contributions…', 'Loading', 'streak'],
+  ['LeetCode', 'Fetching solved problems…', 'Loading', 'leetcode'],
   ['Latest commit', 'Fetching the latest commit…', 'Loading', 'commit'],
   ['Now learning', 'Next.js and Three.js', 'Exams delay']
 ];
