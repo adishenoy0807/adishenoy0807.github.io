@@ -1,4 +1,4 @@
-/* Your details: name, role and intro (HUD, Express mode, boarding pass), contact email, résumé link,
+/* Your details: name, role and intro (HUD, Express mode, boarding pass), résumé link,
    link buttons and the number tiles in Express mode. See CONTENT-GUIDE.md, section 1. */
 export default {
   /* Your full name, used in Express */
@@ -7,11 +7,9 @@ export default {
   nick: 'Zych',
   role: 'B.Tech CSE (AI & ML) student · Python, automation & web',
   summary: 'I build Python bots and automation, including a trading bot built on Zerodha\'s KiteConnect API, plus web apps and Arduino hardware. Second-year B.Tech student in Computer Science and Engineering (AI & ML) at LTCE, Navi Mumbai.',
-  /* Public contact email */
-  email: 'adishenoy0807@gmail.com',
   /* Link to your résumé PDF. '#' means not added yet. */
   resume: '#',
-  /* Buttons in Express mode: ['Label', 'URL']. */
+  /* Buttons in Express mode: ['Label', 'URL']. The one called LinkedIn is also where every Contact button leads. */
   links: [
     ['GitHub', 'https://github.com/adishenoy0807'],
     ['LinkedIn', 'https://www.linkedin.com/in/adishenoy0807/']

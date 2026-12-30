@@ -13,4 +13,7 @@ function share(id){const h=slug(id);let framed=true;try{framed=window.top!==wind
 /* Résumé buttons only show once a real link is set in data/profile.js */
 const hasResume=()=>!!D.resume&&D.resume!=='#';
 
-export { slug, BYSLUG, setHash, share, hasResume };
+/* Where people get in touch: the LinkedIn link in data/profile.js ('' if there isn't one) */
+const linkedIn=()=>D.links.find(l=>l[0]==='LinkedIn')?.[1]||'';
+
+export { slug, BYSLUG, setHash, share, hasResume, linkedIn };

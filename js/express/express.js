@@ -5,8 +5,8 @@ import { $, RM, esc } from '../core/utils.js';
 import { beep } from '../core/sound.js';
 import { closeM } from '../core/modal.js';
 import { train, dropRide } from '../map/train.js';
-import { hasResume } from '../core/links.js';
-import { closeCard, sendForm } from '../features/station-board.js';
+import { hasResume, linkedIn } from '../core/links.js';
+import { closeCard } from '../features/station-board.js';
 import { closePlanner } from '../features/search.js';
 import { stopTour } from '../features/tour.js';
 import { toNight } from '../features/day-night.js';
@@ -62,13 +62,11 @@ function renderX(){
   <section class="xsec" id="xskills">${head('xskills','s')}<div class="xgrid">${by('s').map(([i,t],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><i></i>Skills line</div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${tags(t)}</article>`).join('')}</div></section>
   <section class="xsec" id="xactivity">${head('xactivity','s')}<div class="xgrid xact">${rows.map(([a,b,c],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><span class="xlive"></span>${esc(a)}</div><h3>${esc(b)}</h3><div class="xmeta">${esc(c)}</div></article>`).join('')}</div>${D.activityNote?`<p class="xmeta">${esc(D.activityNote)}</p>`:''}</section>
   ${D.reviews.length?`<section class="xsec" id="xreviews">${head('xreviews','p')}<div class="xgrid">${D.reviews.map(([q,n,w],k)=>`<figure class="xcard rv" data-d="${k}" style="margin:0;--c:${C('p')}"><p>“${esc(q)}”</p><figcaption class="xmeta">${esc(n)} · ${esc(w)}</figcaption></figure>`).join('')}</div></section>`:''}
-  <section class="xsec" id="xcontact">${head('xcontact','j')}<div class="xcontact"><div class="rv"><p>${esc(D.contactText||D.st.contact.text)}</p><p class="xmail"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p><div class="xrow">${D.links.map(([n,u])=>`<a class="xbtn" href="${u}">${esc(n)} <span class="xar">↗</span></a>`).join('')}</div></div>
-  <form class="xform rv" data-d="1" id="xf" novalidate><input id="xn" placeholder="Your name" aria-label="Your name"><input id="xe" type="email" placeholder="Your email" aria-label="Your email"><textarea id="xm" rows="4" placeholder="Message" aria-label="Message"></textarea><button class="xbtn pri">Send message <span class="xar">→</span></button><div class="xmeta" id="xfn"></div></form></div></section>
+  <section class="xsec" id="xcontact">${head('xcontact','j')}<div class="rv"><p>${esc(D.contactText||D.st.contact.text)}</p><div class="xrow">${linkedIn()?`<a class="xbtn pri" href="${esc(linkedIn())}">Message me on LinkedIn <span class="xar">↗</span></a>`:''}${D.links.filter(l=>l[0]!=='LinkedIn').map(([n,u])=>`<a class="xbtn" href="${u}">${esc(n)} <span class="xar">↗</span></a>`).join('')}</div></div></section>
   <footer class="xfoot"><div class="xrail">${rail}</div><div class="xfrow"><span>Hand-built in plain HTML, CSS and JavaScript · no frameworks, no build step.</span><button class="xlinkbtn" id="xback2">Ride the scenic route ↗</button></div></footer>
   </div>`;
   const X=$('xw');fitBar();
   $('xback').onclick=()=>toExpress(false);$('xback2').onclick=()=>toExpress(false);$('xnight').onclick=e=>toNight(!S.night,e.currentTarget);
-  $('xf').onsubmit=e=>{e.preventDefault();sendForm('xn','xe','xm','xfn')};
   X.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.to)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}));
   const countUp=b=>{const t=+b.dataset.n,suf=b.dataset.s||'';if(RM)return;const s0=performance.now();b.textContent='0'+suf;const f=now=>{const p=Math.min(1,(now-s0)/1000);b.textContent=Math.round(t*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target;setTimeout(()=>el.classList.add('in'),(+el.dataset.d||0)*90);if(el.matches('.xstats'))el.querySelectorAll('b[data-n]').forEach(countUp)}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});

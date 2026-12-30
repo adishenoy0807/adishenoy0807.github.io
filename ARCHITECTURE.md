@@ -28,7 +28,7 @@ css/
   departures.css  departures board, its seasonal effects, passenger reviews
   express.css     Express mode and its seasonal backdrop
 data/
-  profile.js      name, role, intro, email, résumé link, link buttons, number tiles
+  profile.js      name, role, intro, résumé link, link buttons, number tiles
   stations.js     every station (passport order)
   lines.js        line names and colours, and the tracks
   ticker.js       ticker messages
@@ -47,14 +47,14 @@ js/
     sound.js        beep() (silent until the visitor's first click, tap or key press), sound on/off button
     hud.js          hud() score/coins/timer/passport counter, toast()
     modal.js        shared pop-up window: openM(), closeM(), onCloseM() clean-up hooks; keeps Tab inside and returns focus to the opener
-    links.js        station links: slug(), BYSLUG, setHash(), share()
+    links.js        station links: slug(), BYSLUG, setHash(), share(); hasResume(), linkedIn()
   map/
     geometry.js     rounded track paths (TRACKS), the points between stations (EDGE) and neighbours (ADJ)
     map.js          draw() builds the whole map SVG, focusLine() highlights a line, COINS coin positions
     train.js        train sprite, place() with tilt, route(), go() eased ride, arrive()
     parallax.js     sky layers drift with the cursor
   features/
-    station-board.js  card(), closeCard(), sendForm() contact form
+    station-board.js  card(), closeCard()
     search.js         journey planner: openPlanner(), runQ()
     tour.js           auto-ride tour: startTour(), tourNext(), stopTour()
     passport.js       stamps, openPassport(), boarding pass openPass()

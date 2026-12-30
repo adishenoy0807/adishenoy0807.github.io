@@ -142,15 +142,12 @@ html.s-leaves{--grass:#b5a23a}html.night.s-leaves{--grass:#6e6424}
 .tag{font:600 15px/1.5 var(--rd);border:2px solid currentColor;padding:2px 9px}
 .cact{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .x{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;color:var(--cardink);font:16px var(--px)}
-.bform{display:grid;gap:8px;padding:0 22px 8px}
-.card input,.card textarea{font:16px var(--rd);padding:8px 10px;border:3px solid #1b1b2f;background:#fff;color:#1b1b2f;width:100%}
 .bfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 22px 18px;margin-top:8px;border-top:3px dashed rgba(127,127,150,.45)}
 .note{font-size:15px;color:var(--muted)}
 .legend{background:var(--band);color:#f4f1ff;padding:14px 18px;display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:17px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{display:inline-block;width:34px;height:10px;border:2px solid #000}
 .legend .samp{font-size:14px;opacity:.75}
-.bform .mail{color:inherit;text-decoration:underline dotted 2px;text-underline-offset:3px}.bform .mail:hover{text-decoration-style:solid}
 @media(max-width:760px){
   .swipe{font-size:13px;padding:2px 0 0}
   .veil{position:fixed;z-index:6}.card{position:fixed;z-index:7;left:0;right:0;bottom:0;top:auto;transform:none;width:100%;max-height:86vh;border-width:4px 0 0;box-shadow:none;animation:sheet .25s}.bbody{grid-template-columns:1fr}.bside{padding:0;border:0}.strip .sn{display:none}.strip .cur .sn{display:block;overflow:visible}

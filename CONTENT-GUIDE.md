@@ -7,7 +7,7 @@ How to change what the site says without touching how it works.
 >
 > | File | What's in it | Section |
 > |---|---|---|
-> | `data/profile.js` | Name, role, intro, email, résumé link, link buttons, number tiles | 1 |
+> | `data/profile.js` | Name, role, intro, résumé link, link buttons, number tiles | 1 |
 > | `data/ticker.js` | "Now boarding" ticker messages | 2 |
 > | `data/facts.js` | Fun facts for the **?** block | 2 |
 > | `data/activity.js` | Departures board rows | 2 |
@@ -38,9 +38,8 @@ In `data/profile.js`:
 | `nick` | Your name on the Scenic route (boarding pass) | `nick:'Zych',` |
 | `role` | One-line title | `role:'Computer engineering student · web & game developer',` |
 | `summary` | Short intro paragraph in Express mode | `summary:'I build playful…',` |
-| `email` | Shown as a clickable mailto link on the contact stop and in Express | `email:'you@example.com',` |
 | `resume` | Link to your résumé PDF (`'#'` = not added yet) | `resume:'https://…/resume.pdf',` |
-| `links` | Buttons in Express: `['Label','URL']` pairs | `links:[['GitHub','https://github.com/you'],['LinkedIn','https://…']],` |
+| `links` | Buttons in Express: `['Label','URL']` pairs. The one named exactly `LinkedIn` is also where the Contact stop and Express contact button lead | `links:[['GitHub','https://github.com/you'],['LinkedIn','https://…']],` |
 | `stats` | Number tiles in Express: `['value','label']` | `stats:[['3','Projects built'],['150+','Problems solved']],` |
 
 Optional extras, already in the file as comments. Delete the `//` at the start of a line to turn one on:
@@ -137,7 +136,7 @@ The order of the entries is the order of the passport stamps.
 | `name` | Label on the map, and the stop name everywhere else |
 | `x`, `y` | Station position on the 1600 × 860 map |
 | `line` | `'p'` Projects, `'j'` Journey, `'s'` Skills, `'u'` Under construction |
-| `kind` | Optional marker style: `'hub'` (the big central stop), `'inter'` (interchange), `'soon'` (dashed), `'end'` (end of line, which shows the contact form) |
+| `kind` | Optional marker style: `'hub'` (the big central stop), `'inter'` (interchange), `'soon'` (dashed), `'end'` (end of line, which shows the LinkedIn button) |
 | `icon`, `ix`, `iy` | Optional pixel icon. It sits above the station; give `ix`/`iy` only to move it. Icons: `floppy trophy cap brief palette window laptop snake arcade cone` |
 | `lx`, `ly`, `la` | Optional. The label sits under the station; give `lx`/`ly` only to move it. `la:'end'` right-aligns it. |
 | `title`, `date`, `text` | Station board heading, date line and description |
@@ -162,7 +161,7 @@ Some icons have an easter egg attached. For example, `snake` opens Snake, `arcad
 2. Delete its id from every track in `data/lines.js`.
 3. Delete its id from `data/tour.js`, if it's there.
 
-Keep these ids: **`central`** (start stop), **`contact`** (contact form, Express contact text) and **`c12`** (the "From" on the boarding pass). You can rename what they *say* freely. Just don't delete or rename the ids.
+Keep these ids: **`central`** (start stop), **`contact`** (LinkedIn button, Express contact text) and **`c12`** (the "From" on the boarding pass). You can rename what they *say* freely. Just don't delete or rename the ids.
 
 ## 4. Lines and tracks
 

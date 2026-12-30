@@ -13,7 +13,7 @@ import tour from '../../data/tour.js';
 const D={...profile,facts,ticker,activity,reviews,seasons,lightsMonths,lines,st:stations};
 /* ======= Track layout (data/lines.js) ======= */
 const L=tracks;
-const S={focus:'',night:false,express:false,sound:false,visited:[],got:[],coins:0,score:0,at:'central',q:0,f:{}};
+const S={focus:'',night:false,express:false,sound:false,visited:[],got:[],coins:0,score:0,at:'central',q:0};
 /* Runtime values shared between files: T = seconds left on the HUD timer */
 const V={T:300};
 /* Saved between visits (localStorage 'zm'): day/night, sound, visited stations, score and coins. v is the format version. */

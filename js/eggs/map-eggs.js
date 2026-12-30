@@ -4,6 +4,7 @@ import { D, S } from '../core/state.js';
 import { $ } from '../core/utils.js';
 import { beep } from '../core/sound.js';
 import { hud, toast } from '../core/hud.js';
+import { linkedIn } from '../core/links.js';
 import { toNight } from '../features/day-night.js';
 import { boom } from './coins.js';
 
@@ -15,6 +16,6 @@ function questionBlock(qb){qb.classList.remove('bump');void qb.getBBox();qb.clas
 $('stage').onclick=()=>{beep(220,.12);toast('Stage 1-2 is locked. It opens when the next project ships.')};
 const KC=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
 document.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;kp=k===KC[kp]?kp+1:(k===KC[0]?1:0);if(kp===KC.length){kp=0;if(S.express)return;boom();if(!S.kon){S.kon=1;S.score+=3000;hud()}toast('Konami code! +30 lives… well, +3000 points.')}});
-try{console.log('%cZych Metro','font:16px monospace;color:#ffcf4a;background:#1b1b2f;padding:4px 8px','\nPeeking under the hood? You\'re my kind of person. Say hi at '+D.email)}catch(e){}
+try{console.log('%cZych Metro','font:16px monospace;color:#ffcf4a;background:#1b1b2f;padding:4px 8px','\nPeeking under the hood? You\'re my kind of person. Say hi on LinkedIn: '+linkedIn())}catch(e){}
 
 export { honk, sunMoon, bumpBrick, questionBlock };
