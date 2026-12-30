@@ -11,8 +11,8 @@ export default {
   gdg: {
     name: 'GDG website', x: 110, y: 550, line: 'p', lx: 144, ly: 559, la: 'start',
     title: 'GDG on Campus LTCE: official website', date: 'Live · frontend UI/UX designer',
-    text: 'My college\'s Google Developer Group site, made by a team of eight. I worked on frontend and UI/UX design, and I\'m credited on 8 of its 17 pages, including Partners and The website team, which I made on my own.',
-    tl: 'My part', tags: ['UI/UX design', 'Frontend', '8 pages', 'Teamwork'], demo: 'https://gdg.ltce.live/'
+    text: 'The website for my college\'s Google Developer Group. I worked on the frontend and UI/UX with a great team of eight. Have a look around, and try the claw machine.',
+    tl: 'My part', tags: ['UI/UX design', 'Frontend', 'Teamwork'], demo: 'https://gdg.ltce.live/'
   },
   vibe: {
     name: 'VibeCheck', x: 1060, y: 430, line: 'p', icon: 'window',
