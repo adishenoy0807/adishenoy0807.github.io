@@ -1,9 +1,9 @@
-/* Activity: rows on the Departures board and the Activity cards in Express mode.
-   Each row is [destination, details, status]. */
+/* Activity: rows on the Departures board and the Coding activity cards in Express mode.
+   Each row is [destination, details, status]. A 4th item names a live source (js/features/live-activity.js):
+   the details and status here then only show while it loads. Accounts are set in data/profile.js. */
 export default [
-  ['GitHub', '512 contributions this year', 'On time'],
-  ['Streak', '23 days in a row', 'Running'],
-  ['LeetCode', '172 solved · 150 easy · 21 medium · 1 hard', 'Boarding'],
-  ['Latest commit', 'fix: train honk volume', '2h ago'],
+  ['GitHub', 'Fetching contributions…', 'Loading', 'contributions'],
+  ['Streak', 'Fetching contributions…', 'Loading', 'streak'],
+  ['Latest commit', 'Fetching the latest commit…', 'Loading', 'commit'],
   ['Now learning', 'Next.js and Three.js', 'Exams delay']
 ];

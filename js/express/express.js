@@ -11,6 +11,7 @@ import { closePlanner } from '../features/search.js';
 import { stopTour } from '../features/tour.js';
 import { toNight } from '../features/day-night.js';
 import { hideHint } from '../features/hint.js';
+import { rows, onLive } from '../features/live-activity.js';
 import { closeGame } from '../games/metro-dash.js';
 import { fillBackdrop } from './backdrop.js';
 
@@ -59,7 +60,7 @@ function renderX(){
   <section class="xsec" id="xprojects">${head('xprojects','p')}<div class="xgrid">${by('p').map(([i,t],n)=>`<article class="xcard rv${t.kind==='soon'?' soon':''}" data-d="${n}" style="--c:${C(t.line)}"><div class="xcat"><i></i>${t.kind==='soon'?'Under construction':'Projects line'}</div><h3>${esc(t.title)}</h3><div class="xmeta">${esc(t.date||'')}</div>${t.shot?`<img class="xshot" src="${esc(t.shot)}" alt="${esc(t.name)} screenshot" loading="lazy">`:''}<p>${esc(t.text)}</p>${tags(t)}${t.demo||t.code?`<div class="xlinks">${t.demo?`<a href="${t.demo}">Live demo <span class="xar">↗</span></a>`:''}${t.code?`<a href="${t.code}">Code <span class="xar">↗</span></a>`:''}</div>`:''}</article>`).join('')}</div></section>
   <section class="xsec" id="xjourney">${head('xjourney','j')}<ol class="tl rv">${by('j').reverse().map(([i,t],n)=>`<li class="rv" data-d="${n+1}"><h3>${esc(t.title)}</h3><div class="xmeta">${esc(t.date||'')}</div><p>${esc(t.text)}</p></li>`).join('')}</ol></section>
   <section class="xsec" id="xskills">${head('xskills','s')}<div class="xgrid">${by('s').map(([i,t],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><i></i>Skills line</div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${tags(t)}</article>`).join('')}</div></section>
-  <section class="xsec" id="xactivity">${head('xactivity','s')}<div class="xgrid xact">${D.activity.map(([a,b,c],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><span class="xlive"></span>${esc(a)}</div><h3>${esc(b)}</h3><div class="xmeta">${esc(c)}</div></article>`).join('')}</div>${D.activityNote?`<p class="xmeta">${esc(D.activityNote)}</p>`:''}</section>
+  <section class="xsec" id="xactivity">${head('xactivity','s')}<div class="xgrid xact">${rows.map(([a,b,c],n)=>`<article class="xcard rv" data-d="${n}" style="--c:${C('s')}"><div class="xcat"><span class="xlive"></span>${esc(a)}</div><h3>${esc(b)}</h3><div class="xmeta">${esc(c)}</div></article>`).join('')}</div>${D.activityNote?`<p class="xmeta">${esc(D.activityNote)}</p>`:''}</section>
   ${D.reviews.length?`<section class="xsec" id="xreviews">${head('xreviews','p')}<div class="xgrid">${D.reviews.map(([q,n,w],k)=>`<figure class="xcard rv" data-d="${k}" style="margin:0;--c:${C('p')}"><p>“${esc(q)}”</p><figcaption class="xmeta">${esc(n)} · ${esc(w)}</figcaption></figure>`).join('')}</div></section>`:''}
   <section class="xsec" id="xcontact">${head('xcontact','j')}<div class="xcontact"><div class="rv"><p>${esc(D.contactText||D.st.contact.text)}</p><p class="xmail"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p><div class="xrow">${D.links.map(([n,u])=>`<a class="xbtn" href="${u}">${esc(n)} <span class="xar">↗</span></a>`).join('')}</div></div>
   <form class="xform rv" data-d="1" id="xf" novalidate><input id="xn" placeholder="Your name" aria-label="Your name"><input id="xe" type="email" placeholder="Your email" aria-label="Your email"><textarea id="xm" rows="4" placeholder="Message" aria-label="Message"></textarea><button class="xbtn pri">Send message <span class="xar">→</span></button><div class="xmeta" id="xfn"></div></form></div></section>
@@ -76,6 +77,8 @@ function renderX(){
   X.querySelectorAll('.xsec').forEach(sec=>spy.observe(sec));
   fillBackdrop();
 }
+/* Live data that arrives while Express is open goes straight into its card */
+onLive((i,r)=>{const c=document.querySelectorAll('#xactivity .xcard')[i];if(!c)return;c.querySelector('h3').textContent=r[1];c.querySelector('.xmeta').textContent=r[2]});
 $('expBtn').onclick=()=>toExpress(true);
 $('chipGo').onclick=()=>toExpress(true);
 $('chipX').onclick=()=>{$('chip').hidden=true};

@@ -16,6 +16,8 @@ export default {
     ['GitHub', 'https://github.com/adishenoy0807'],
     ['LinkedIn', 'https://www.linkedin.com/in/adishenoy0807/']
   ],
+  /* Accounts behind the live rows in data/activity.js. repo is the one shown as Latest commit. */
+  accounts: { github: 'adishenoy0807', repo: 'adishenoy0807.github.io' },
   /* Optional extras: delete the // at the start of a line to use it. */
   // available: 'Open to summer 2027 internships',   // green pill at the top of Express mode
   // contactText: 'Drop me a line…',                  // Express contact text (default: the Contact station's text)
@@ -28,7 +30,7 @@ export default {
     ['0', 'Frameworks used on this site']
   ],
   /* Note under the Departures board and the Coding activity section in Express. Set it to '' to hide it. */
-  activityNote: 'Sample stats for now. Live GitHub and LeetCode data is being connected.',
+  activityNote: 'Live from GitHub.',
   /* Secrets hint: a small note shown once to new visitors on the map, nudging them to click around and find the easter eggs.
      Set it to '' to turn it off. */
   secretsHint: 'Almost everything on this map does something. Click whatever catches your eye and see what happens.'
